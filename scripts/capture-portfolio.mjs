@@ -41,7 +41,13 @@ try {
   for (const name of selected) {
     const project = projects[name];
     for (const capture of project.captures) {
-      const page = await browser.newPage({ ...capture.viewport, reducedMotion: "reduce" });
+      const page = await browser.newPage({
+        viewport: { width: capture.viewport.width, height: capture.viewport.height },
+        deviceScaleFactor: capture.viewport.deviceScaleFactor,
+        isMobile: capture.viewport.isMobile,
+        hasTouch: Boolean(capture.viewport.hasTouch),
+        reducedMotion: "reduce",
+      });
       const url = new URL(capture.path, project.origin);
       try {
         const response = await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 45000 });
