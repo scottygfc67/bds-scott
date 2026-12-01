@@ -21,9 +21,9 @@ import {
   links,
   navItems,
   processSteps,
-  projectFeatures,
   proofMetrics,
 } from "@/lib/landing-content";
+import { featuredProject, otherProjects } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 
@@ -183,10 +183,10 @@ function FeatureIcon({ name }: { name: string }) {
   return <Globe2 {...props} />;
 }
 
-function ProjectActions() {
+function ProjectActions({ url }: { url: string }) {
   return (
     <div className={styles.projectActions}>
-      <a href={links.dbmWebsite} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>
         <span>View Project</span><ArrowUpRight aria-hidden="true" />
       </a>
     </div>
@@ -202,28 +202,59 @@ function SelectedWorkSection() {
           <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Designed<br />By Us<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p></Reveal>
           <Reveal className={styles.projectCopy} delay={0.1}>
-            <div className={styles.projectMeta}><span>01</span><i /><span>2026</span></div>
-            <h3>David Browne<br />Murray</h3>
-            <h4>Musician website +<br />Digital platform</h4>
-            <p>A custom artist website connected to the tools needed to manage gigs, releases, enquiries and an owned audience.</p>
-            <ProjectActions />
+            <div className={styles.projectMeta}><span>01</span><i /><span>{featuredProject.year}</span></div>
+            <h3>{featuredProject.titleLines.map((line, index) => <span key={line}>{line}{index < featuredProject.titleLines.length - 1 && <br />}</span>)}</h3>
+            <h4>{featuredProject.headline}</h4>
+            <p>{featuredProject.description}</p>
+            <ProjectActions url={featuredProject.url} />
           </Reveal>
         </div>
         <div className={styles.workVisuals}>
-          <Reveal className={styles.publicVisual} delay={0.08}><span className={styles.visualLabel}>01 / Public Website</span><DesktopDevice src="/dbm_desktop_hero.png" alt="David Browne Murray musician website shown on desktop" /></Reveal>
-          <Reveal className={styles.adminVisual} delay={0.16}><span className={styles.visualLabel}>02 / Artist CMS</span><DesktopDevice src="/dbm_desktop_admin.png" alt="David Browne Murray artist management dashboard" /></Reveal>
+          <Reveal className={styles.publicVisual} delay={0.08}>
+            <span className={styles.visualLabel}>01 / Public Website</span>
+            <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
+          </Reveal>
+          <Reveal className={styles.adminVisual} delay={0.16}>
+            <span className={styles.visualLabel}>02 / Treatments</span>
+            <DesktopDevice src={featuredProject.secondaryImage} alt={featuredProject.name + " treatments and prices page"} />
+          </Reveal>
           <Reveal className={styles.phoneVisual} delay={0.22}>
-            <div className={styles.phoneShell}><Image src="/dbm_mobile_mockup.png" alt="David Browne Murray musician website shown on mobile" width={863} height={1822} sizes="(max-width: 767px) 42vw, 15vw" /></div>
+            <div className={styles.phoneShell}>
+              <Image src={featuredProject.mobileImage} alt={featuredProject.name + " website on mobile"} width={390} height={844} sizes="(max-width: 767px) 42vw, 15vw" />
+            </div>
             <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>Responsive /<br className={styles.phoneLabelBreak} /> Mobile</span>
           </Reveal>
         </div>
-        <div className={styles.mobileProjectActions}><ProjectActions /></div>
+        <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} /></div>
         <div className={styles.featureStrip}>
-          {projectFeatures.map((feature) => (
+          {featuredProject.features.map((feature) => (
             <div key={feature.title} className={styles.featureItem}>
               <FeatureIcon name={feature.icon} /><div><strong>{feature.title}</strong><span>{feature.detail}</span></div>
             </div>
           ))}
+        </div>
+        <div className={styles.portfolioMore}>
+          <div className={styles.portfolioMoreHeading}>
+            <h3>More of our work<span aria-hidden="true">.</span></h3>
+            <p>Different industries. Different needs. Built for the business behind each website.</p>
+          </div>
+          <div className={styles.portfolioGrid}>
+            {otherProjects.map((project, index) => (
+              <article className={styles.portfolioCard} key={project.slug}>
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.portfolioPreview} aria-label={`View ${project.name} website (opens in a new tab)`}>
+                  <div className={styles.portfolioBrowserBar} aria-hidden="true"><i /><i /><i /></div>
+                  <div className={styles.portfolioScreenshot}>
+                    <Image src={project.desktopImage} alt={`${project.name} homepage screenshot`} fill sizes="(max-width: 767px) 92vw, 44vw" />
+                  </div>
+                </a>
+                <div className={styles.portfolioCardMeta}><span>{String(index + 2).padStart(2, "0")} / {project.year}</span><span>{project.category}</span></div>
+                <div className={styles.portfolioCardBottom}>
+                  <div><h4>{project.name}</h4><p>{project.description}</p></div>
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,37 @@
+name: Refresh portfolio screenshots
+on:
+  push:
+    paths:
+      - "lib/portfolio.ts"
+      - "scripts/capture-portfolio.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: github.ref != 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run portfolio:capture -- --all
+      - run: npm run lint && npm run build
+      - name: Commit verified captures to this feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/work
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh live portfolio captures"
+            git push
+          fi
