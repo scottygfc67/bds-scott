@@ -5,7 +5,6 @@ export const links = {
   work: "#work",
   whatWeBuild: "/what-we-build",
   howWeWork: "/how-we-work",
-  dbmWebsite: "https://dbm-website-ebon.vercel.app/",
   email: CONTACT_EMAIL_HREF,
   privacy: "/privacy",
   terms: "/terms",
@@ -21,14 +20,6 @@ export const proofMetrics = [
   { number: "01", title: "Custom Built", detail: "No templates" },
   { number: "02", title: "Mobile First", detail: "Beautiful everywhere" },
   { number: "03", title: "Design + Development", detail: "All in-house" },
-] as const;
-
-export const projectFeatures = [
-  { icon: "globe", title: "Custom Website", detail: "Bespoke design" },
-  { icon: "file", title: "Content Management", detail: "Gigs, releases, media" },
-  { icon: "calendar", title: "Enquiries", detail: "Booking requests" },
-  { icon: "mail", title: "Fan Mailing List", detail: "Own your audience" },
-  { icon: "chart", title: "Scalable Platform", detail: "Built for growth" },
 ] as const;
 
 export const buildAreas = [
