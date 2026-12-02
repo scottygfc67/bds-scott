@@ -8,6 +8,7 @@ import {
   SOCIAL_IMAGE,
 } from "@/lib/seo";
 import "./globals.css";
+import PageTransition from "./PageTransition";
 
 const inter = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const interTight = Inter_Tight({ variable: "--font-display", subsets: ["latin"], display: "swap" });
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
-      <body>{children}</body>
+      <body>{children}<PageTransition /></body>
     </html>
   );
 }
