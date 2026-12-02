@@ -1,69 +1,362 @@
 {
   "featuredProject": "lustra",
-  "viewports": { "desktop": { "width": 1440, "height": 900 }, "mobile": { "width": 390, "height": 844 } },
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
   "projects": [
     {
-      "slug": "lustra", "name": "Lustra Beauty Clinic", "titleLines": ["Lustra", "Beauty Clinic"],
-      "category": "Beauty & aesthetics / Armagh", "headline": "Clinic website + bespoke management system",
-      "description": "A bespoke clinic platform with a custom management system for treatments, prices, results, skincare products, reviews, photography and website content.",
-      "url": "https://www.lustrabeautyclinic.com/", "year": "2026",
-      "desktopImage": "/work/lustra-desktop.jpg", "secondaryImage": "/work/lustra-treatments.jpg", "mobileImage": "/work/lustra-mobile.jpg",
+      "slug": "lustra",
+      "name": "Lustra Beauty Clinic",
+      "titleLines": [
+        "Lustra",
+        "Beauty Clinic"
+      ],
+      "category": "Beauty & aesthetics / Armagh",
+      "headline": "Bespoke clinic website + content management system",
+      "description": "Lustra can introduce treatments, update prices, manage skincare ranges and control what appears on its website from a dedicated admin dashboard.",
+      "url": "https://www.lustrabeautyclinic.com/",
+      "year": "2026",
+      "desktopImage": "/work/lustra-desktop.jpg",
+      "secondaryImage": "/work/lustra-treatments.jpg",
+      "mobileImage": "/work/lustra-mobile.jpg",
       "features": [
-        { "icon": "globe", "title": "Custom Website", "detail": "Clinic brand and content" },
-        { "icon": "file", "title": "Custom Admin Panel", "detail": "Manage the full website" },
-        { "icon": "chart", "title": "Results Gallery", "detail": "Review and publish work" },
-        { "icon": "mail", "title": "Product Management", "detail": "Products and imagery" },
-        { "icon": "calendar", "title": "Treatment Management", "detail": "Services, prices and media" }
+        {
+          "icon": "globe",
+          "title": "Custom Website",
+          "detail": "Clinic brand & enquiries"
+        },
+        {
+          "icon": "file",
+          "title": "Treatment Management",
+          "detail": "Services, prices & categories"
+        },
+        {
+          "icon": "chart",
+          "title": "Results Publishing",
+          "detail": "Private review & approval"
+        },
+        {
+          "icon": "mail",
+          "title": "Reviews & Marketing",
+          "detail": "Curated reviews & newsletter tools"
+        },
+        {
+          "icon": "calendar",
+          "title": "Product & Content Management",
+          "detail": "Skincare, photos & About"
+        }
       ],
       "publicCapture": {
-        "desktop": { "path": "/", "output": "lustra-desktop.jpg" },
-        "secondary": { "path": "/treatments", "output": "lustra-treatments.jpg" },
-        "mobile": { "path": "/", "output": "lustra-mobile.jpg" }
+        "desktop": {
+          "path": "/",
+          "output": "lustra-desktop.jpg"
+        },
+        "secondary": {
+          "path": "/treatments",
+          "output": "lustra-treatments.jpg"
+        },
+        "mobile": {
+          "path": "/",
+          "output": "lustra-mobile.jpg"
+        }
       },
       "adminCapture": {
-        "loginUrl": "https://www.lustrabeautyclinic.com/admin/login", "storageState": ".portfolio-auth/lustra.json",
+        "loginUrl": "https://www.lustrabeautyclinic.com/admin/login",
+        "storageState": ".portfolio-auth/lustra.json",
         "screens": [
-          { "id": "dashboard", "label": "Admin overview", "path": "/admin", "output": "lustra-admin-dashboard.jpg", "published": false },
-          { "id": "treatments", "label": "Treatments & prices", "path": "/admin/treatments", "output": "lustra-admin-treatments.jpg", "published": false },
-          { "id": "products", "label": "Skincare products", "path": "/admin/products", "output": "lustra-admin-products.jpg", "published": false },
-          { "id": "results", "label": "Results publishing", "path": "/admin/results", "output": "lustra-admin-results.jpg", "published": false, "redactSelectors": ["img"] }
+          {
+            "id": "dashboard",
+            "label": "Admin overview",
+            "path": "/admin",
+            "output": "lustra-admin-dashboard.jpg",
+            "published": false
+          },
+          {
+            "id": "treatments",
+            "label": "Treatments & prices",
+            "path": "/admin/treatments",
+            "output": "lustra-admin-treatments.jpg",
+            "published": false
+          },
+          {
+            "id": "products",
+            "label": "Skincare products",
+            "path": "/admin/products",
+            "output": "lustra-admin-products.jpg",
+            "published": false
+          },
+          {
+            "id": "results",
+            "label": "Results publishing",
+            "path": "/admin/results",
+            "output": "lustra-admin-results.jpg",
+            "published": false,
+            "redactSelectors": [
+              "img"
+            ]
+          }
         ]
+      },
+      "caseStudy": {
+        "intro": "A clinic website built to evolve with the business. The public site presents treatments, guide prices, skincare products and results, with direct enquiry and external booking routes. Behind it, a bespoke management dashboard gives the clinic control over routine content updates without changing website code.",
+        "modules": [
+          {
+            "title": "Treatments, pricing & service organisation",
+            "body": "Create treatments and categories, edit names, prices, durations and descriptions, move services between sections and subsections, set visibility and manage category-specific notices."
+          },
+          {
+            "title": "Skincare & clinic content",
+            "body": "Add, edit, hide and remove skincare products and ranges, manage and reorder product images, and update the About story, homepage introduction and clinic photographs."
+          },
+          {
+            "title": "Controlled results & treatment photography",
+            "body": "Upload images as private drafts, associate them with treatments, review and publish approved results, unpublish outdated material and manage individual treatment galleries."
+          },
+          {
+            "title": "Reviews & audience marketing",
+            "body": "Import eligible Google reviews for manual approval or exclusion. Configure consent-based newsletter signup and optional popup, with newsletter composition and sending tools subject to delivery setup."
+          }
+        ],
+        "workflow": [
+          {
+            "title": "Create or update",
+            "body": "Add a service, adjust a price or upload new content from the dashboard."
+          },
+          {
+            "title": "Organise and review",
+            "body": "Assign categories, images and visibility; review photographs and permission before publication."
+          },
+          {
+            "title": "Publish",
+            "body": "Save approved content to update the public website without routine developer intervention."
+          }
+        ],
+        "benefit": "The clinic can keep its digital presence aligned with its evolving services, manage its own content and control what is published. Enquiries and appointment booking remain connected to external channels; the platform is not a patient record or checkout system."
       }
     },
     {
-      "slug": "arbworx", "name": "ArbWorx NI", "titleLines": ["ArbWorx", "NI"],
-      "category": "Arboriculture training / Northern Ireland", "headline": "Training platform + course operations system",
-      "description": "A practical training platform backed by a custom operations system for courses, dates, applications, website content, photography and social assets.",
-      "url": "https://www.arbworxni.com/", "year": "2026",
-      "desktopImage": "/work/arbworx-desktop.jpg", "mobileImage": "/work/arbworx-mobile.jpg",
-      "features": [
-        { "icon": "globe", "title": "Training Website", "detail": "Courses and upcoming dates" },
-        { "icon": "file", "title": "Course Management", "detail": "Courses, dates and content" },
-        { "icon": "calendar", "title": "Booking Operations", "detail": "Applications and registers" },
-        { "icon": "chart", "title": "Media Library", "detail": "Course photography" }
+      "slug": "arbworx",
+      "name": "ArbWorx NI",
+      "titleLines": [
+        "ArbWorx",
+        "NI"
       ],
-      "publicCapture": { "desktop": { "path": "/", "output": "arbworx-desktop.jpg" }, "mobile": { "path": "/", "output": "arbworx-mobile.jpg" } },
+      "category": "Arboriculture training / Northern Ireland",
+      "headline": "Training website + course and learner administration",
+      "description": "A connected training platform for publishing courses, scheduling dates, receiving signed applications, confirming learners and preparing course records.",
+      "url": "https://www.arbworxni.com/",
+      "year": "2026",
+      "desktopImage": "/work/arbworx-desktop.jpg",
+      "mobileImage": "/work/arbworx-mobile.jpg",
+      "features": [
+        {
+          "icon": "globe",
+          "title": "Training Website",
+          "detail": "Course catalogue & dates"
+        },
+        {
+          "icon": "calendar",
+          "title": "Course Scheduling",
+          "detail": "Dates, venues & capacity"
+        },
+        {
+          "icon": "file",
+          "title": "Learner Applications",
+          "detail": "Signed forms & confirmations"
+        },
+        {
+          "icon": "chart",
+          "title": "Training Administration",
+          "detail": "Registers, exports & records"
+        },
+        {
+          "icon": "mail",
+          "title": "Content & Promotion",
+          "detail": "Media library & social posts"
+        }
+      ],
+      "publicCapture": {
+        "desktop": {
+          "path": "/",
+          "output": "arbworx-desktop.jpg"
+        },
+        "mobile": {
+          "path": "/",
+          "output": "arbworx-mobile.jpg"
+        }
+      },
       "adminCapture": {
-        "loginUrl": "https://www.arbworxni.com/admin/login", "storageState": ".portfolio-auth/arbworx.json",
+        "loginUrl": "https://www.arbworxni.com/admin/login",
+        "storageState": ".portfolio-auth/arbworx.json",
         "screens": [
-          { "id": "dashboard", "label": "Course operations overview", "path": "/admin", "output": "arbworx-admin-dashboard.jpg", "published": false, "redactSelectors": [".ad-unified-roster", ".ad-unified-group-email", ".ad-unified-add"] },
-          { "id": "courses", "label": "Course management", "path": "/admin/courses", "output": "arbworx-admin-courses.jpg", "published": false },
-          { "id": "website", "label": "Website content", "path": "/admin/website", "output": "arbworx-admin-website.jpg", "published": false },
-          { "id": "photos", "label": "Photo library", "path": "/admin/photos", "output": "arbworx-admin-photos.jpg", "published": false, "redactSelectors": ["img"] }
+          {
+            "id": "dashboard",
+            "label": "Course operations overview",
+            "path": "/admin",
+            "output": "arbworx-admin-dashboard.jpg",
+            "published": false,
+            "redactSelectors": [
+              ".ad-unified-roster",
+              ".ad-unified-group-email",
+              ".ad-unified-add"
+            ]
+          },
+          {
+            "id": "courses",
+            "label": "Course management",
+            "path": "/admin/courses",
+            "output": "arbworx-admin-courses.jpg",
+            "published": false
+          },
+          {
+            "id": "website",
+            "label": "Website content",
+            "path": "/admin/website",
+            "output": "arbworx-admin-website.jpg",
+            "published": false
+          },
+          {
+            "id": "photos",
+            "label": "Photo library",
+            "path": "/admin/photos",
+            "output": "arbworx-admin-photos.jpg",
+            "published": false,
+            "redactSelectors": [
+              "img"
+            ]
+          }
         ]
+      },
+      "caseStudy": {
+        "intro": "From advertising training to organising its delivery. A public course catalogue and upcoming dates are connected to a dedicated operations dashboard, bringing the training provider’s course information, scheduling and learner administration into one place.",
+        "modules": [
+          {
+            "title": "Course catalogue & scheduling",
+            "body": "Create, edit, categorise and publish training courses with descriptions, photography and official resource links. Schedule dates with times, venues, prices and capacity, manage applications and cancel or retain past dates."
+          },
+          {
+            "title": "Signed applications & learner management",
+            "body": "Receive signed online applications, review learner information by course date, add learners manually, control application status and confirm places within available capacity. Confidential disclosures are separated from routine learner information."
+          },
+          {
+            "title": "Course preparation & records",
+            "body": "Download individual signed application PDFs or a ZIP for a course date, export contact CSVs and print attendance registers. Contact learners by phone or email, prepare group BCC emails and optionally record payments manually."
+          },
+          {
+            "title": "Website, media & promotion",
+            "body": "Maintain homepage imagery and About content, upload and tag photographs, select course covers, manage publishing visibility and generate promotional social post content for training dates."
+          }
+        ],
+        "workflow": [
+          {
+            "title": "Publish training",
+            "body": "Create or select a course, schedule a date and set available places."
+          },
+          {
+            "title": "Receive & review applications",
+            "body": "Learners submit signed forms; the owner reviews applications, contacts learners and arranges invoicing independently."
+          },
+          {
+            "title": "Confirm & prepare",
+            "body": "Confirm places within capacity, export signed documents and contact lists, and produce attendance registers."
+          },
+          {
+            "title": "Retain history",
+            "body": "Applications close when training begins; past dates and learner records remain available."
+          }
+        ],
+        "benefit": "ArbWorx can manage the journey from course publication to training preparation in one structured workspace, rather than coordinating every step across separate channels. Invoicing and collection of payments remain under the owner’s control."
       }
     },
     {
-      "slug": "dbm", "name": "David Browne Murray", "titleLines": ["David Browne", "Murray"],
-      "category": "Music / Ireland", "headline": "Musician website + digital platform",
-      "description": "An artist platform designed around music, gigs, releases, booking enquiries and direct fan connections.",
-      "url": "https://dbm-website-ebon.vercel.app/", "year": "2026",
-      "desktopImage": "/dbm_desktop_hero.png", "mobileImage": "/dbm_mobile_mockup.png",
-      "features": [
-        { "icon": "globe", "title": "Artist Platform", "detail": "Music, releases and gigs" },
-        { "icon": "mail", "title": "Booking Enquiries", "detail": "Direct industry contact" }
+      "slug": "dbm",
+      "name": "David Browne Murray",
+      "titleLines": [
+        "David Browne",
+        "Murray"
       ],
-      "publicCapture": { "desktop": { "path": "/", "output": "dbm-desktop.jpg" }, "mobile": { "path": "/", "output": "dbm-mobile.jpg" } }
+      "category": "Music / Ireland",
+      "headline": "Independent artist website + audience marketing platform",
+      "description": "An artist management system for performances, recurring gigs, music releases, website content and direct-to-fan email marketing.",
+      "url": "https://dbm-website-ebon.vercel.app/",
+      "year": "2026",
+      "desktopImage": "/dbm_desktop_hero.png",
+      "mobileImage": "/dbm_mobile_mockup.png",
+      "features": [
+        {
+          "icon": "calendar",
+          "title": "Gig Management",
+          "detail": "Recurring shows & venues"
+        },
+        {
+          "icon": "file",
+          "title": "Music Releases",
+          "detail": "Spotify metadata & publishing"
+        },
+        {
+          "icon": "globe",
+          "title": "Artist Content",
+          "detail": "Biography, videos & testimonials"
+        },
+        {
+          "icon": "mail",
+          "title": "Audience Marketing",
+          "detail": "Subscribers, campaigns & reminders"
+        }
+      ],
+      "publicCapture": {
+        "desktop": {
+          "path": "/",
+          "output": "dbm-desktop.jpg"
+        },
+        "mobile": {
+          "path": "/",
+          "output": "dbm-mobile.jpg"
+        }
+      },
+      "caseStudy": {
+        "intro": "An independent artist platform built for life on and off the stage. The public website presents performances, releases, video content and booking enquiries, with a dedicated artist dashboard for managing the underlying schedule, content and audience.",
+        "modules": [
+          {
+            "title": "Performances & venues",
+            "body": "Create and publish gigs, reuse venue records, schedule recurring shows and residencies, cancel or reschedule individual occurrences, and manage ticket links, entry information and sold-out status."
+          },
+          {
+            "title": "Music releases & Spotify",
+            "body": "Create and organise releases, import Spotify metadata and artwork references as drafts, review release information and publish with streaming and purchase links."
+          },
+          {
+            "title": "Artist content & media",
+            "body": "Update biography, homepage introduction, logo and social links; manage videos, thumbnails, featured content and testimonials with visibility and display order controls."
+          },
+          {
+            "title": "Direct-to-fan marketing",
+            "body": "Manage consenting subscribers, edit branded email templates, preview and test custom campaigns, generate gig and release announcements, configure gig reminders and handle unsubscribes. Sending and delivery reporting depend on provider configuration."
+          }
+        ],
+        "workflow": [
+          {
+            "title": "Plan performances",
+            "body": "Set up a one-off gig or recurring residency, select a venue and enter ticket information."
+          },
+          {
+            "title": "Publish music & updates",
+            "body": "Review imported or manually entered releases and publish approved content to the website."
+          },
+          {
+            "title": "Communicate with fans",
+            "body": "Use announcement, reminder and custom campaign tools to reach consenting subscribers when delivery is configured."
+          }
+        ],
+        "benefit": "David can maintain his performance schedule, music catalogue and online presence from a single workspace, with tools for building a direct audience relationship without relying exclusively on social platforms."
+      }
     }
   ]
 }

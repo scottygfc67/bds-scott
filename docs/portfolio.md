@@ -77,3 +77,7 @@ Choose representative read-only pages such as an overview, content editor, servi
 Before requesting approval, run lint, type checks, the production build and Playwright responsive checks at 320, 375, 390, 768, 1024, 1440 and 1920 pixels. Tests must inspect each device mockup's bounding box against its viewport, confirm no horizontal overflow, verify all local images load, and exercise desktop/mobile navigation, footer links and project links.
 
 Publishing is a separate approval step. Do not commit, merge to `main`, or deploy authenticated screenshots until the client-safe images and page changes have been approved.
+
+## Case study content
+
+Each project includes a `caseStudy` object with an introduction, functional modules, operational workflow and business benefit. Keep short homepage copy and the detailed Work page in the same JSON catalogue. Verify claims against the current client source, not earlier product plans. Source references: Lustra `docs/client-handover/FEATURES.md` and `docs/PROJECT_CONTEXT.md`; ArbWorx `docs/ADMIN_CONTENT_GUIDE.md`, `docs/CHANGELOG.md` and `docs/qa/ARBWORX_FINAL_ACCEPTANCE_REPORT.md`; DBM admin managers under `src/components/admin/`, `docs/spotify-import.md` and `docs/email-marketing.md` in the respective client repositories. Do not claim live email delivery without verification, or automatic ArbWorx invoicing/payment collection. Do not claim Lustra patient records or checkout. Admin images stay unpublished until locally reviewed and explicitly approved.
