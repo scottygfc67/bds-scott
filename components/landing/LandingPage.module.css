@@ -537,3 +537,28 @@
   .portfolioPreview, .portfolioVisit { transition: none; }
   .portfolioPreview:hover { transform: none; }
 }
+
+/* Portfolio devices remain inside the content grid, including narrow screens. */
+.selectedInner { grid-template-columns: minmax(0,38fr) minmax(0,62fr); }
+.workVisuals { min-width:0; min-height:0; aspect-ratio: 1.17; margin: 50px 0 0; align-self:start; perspective:none; }
+.publicVisual { width:84%; left:0; top:23%; transform:none; }
+.adminVisual { width:68%; left:auto; right:0; top:5%; transform:none; }
+.phoneVisual { width:22%; right:5%; bottom:0; transform:none; }
+.publicVisual .visualLabel,.adminVisual .visualLabel { left:0; top:-26px; font-size:10px; letter-spacing:.12em; }
+.visualLabel::before { height:18px; transform:none; }
+.phoneLabel { display:none; }
+.featureItem strong,.featureItem span { white-space:normal; overflow-wrap:anywhere; }
+.featureItem svg { flex-shrink:0; }
+@media(max-width:1199px) { .selectedInner { grid-template-columns:minmax(0,42fr) minmax(0,58fr); } }
+@media(max-width:900px) { .selectedInner { grid-template-columns:minmax(0,1fr); } .featureItem:nth-child(5) { display:flex; } }
+@media(max-width:767px) {
+ .workVisuals { margin:28px 0 0; aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.38fr); gap:30px 12px; align-items:start; }
+ .publicVisual,.adminVisual,.phoneVisual { position:relative; inset:auto; width:100%; transform:none; }
+ .publicVisual { grid-column:1/-1; grid-row:1; }
+ .adminVisual { grid-column:1; grid-row:2; }
+ .phoneVisual { grid-column:2; grid-row:2; }
+ .publicVisual .visualLabel,.adminVisual .visualLabel { top:-22px; font-size:8px; letter-spacing:.08em; white-space:normal; }
+ .phoneShell { border-width:4px; border-radius:16px; }
+ .projectCopy > p { display:block; }
+ .featureItem:nth-child(5) { display:flex; }
+}

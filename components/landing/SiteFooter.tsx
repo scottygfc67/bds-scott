@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className={styles.footerWordmark} aria-label="Briggs">BRIGGS<span className={styles.footerDot}>.</span></div>
         <div className={styles.footerBottom}>
           <span>© 2026 Briggs Digital Solutions. All rights reserved.</span>
-          <nav aria-label="Legal"><Link href={links.privacy}>Privacy</Link><i /><Link href={links.terms}>Terms</Link></nav>
+          <nav aria-label="Footer"><Link href={links.work}>Our Work</Link><i /><Link href={links.privacy}>Privacy</Link><i /><Link href={links.terms}>Terms</Link></nav>
         </div>
       </div>
     </footer>

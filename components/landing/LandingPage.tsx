@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
@@ -150,7 +149,7 @@ function HeroSection() {
         </motion.p>
         <motion.div className={styles.heroActions} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.58, ease: easing }}>
           <PrimaryLink href={links.startProject}>Start a Project</PrimaryLink>
-          <Link href={links.work} className={styles.secondaryButton}>See Our Work <ArrowDown aria-hidden="true" /></Link>
+          <Link href={links.work} className={styles.secondaryButton}>See Our Work <ArrowUpRight aria-hidden="true" /></Link>
         </motion.div>
       </div>
       <div className={styles.heroMicrocopy}>Design<br />Development<br />Systems</div>
@@ -215,8 +214,8 @@ function SelectedWorkSection() {
             <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
           </Reveal>
           <Reveal className={styles.adminVisual} delay={0.16}>
-            <span className={styles.visualLabel}>02 / Treatments</span>
-            <DesktopDevice src={featuredProject.secondaryImage} alt={featuredProject.name + " treatments and prices page"} />
+            <span className={styles.visualLabel}>02 / Public Treatments Page</span>
+            <DesktopDevice src={featuredProject.secondaryImage} alt={featuredProject.name + " public treatments and prices page"} />
           </Reveal>
           <Reveal className={styles.phoneVisual} delay={0.22}>
             <div className={styles.phoneShell}>
@@ -236,7 +235,7 @@ function SelectedWorkSection() {
         <div className={styles.portfolioMore}>
           <div className={styles.portfolioMoreHeading}>
             <h3>More of our work<span aria-hidden="true">.</span></h3>
-            <p>Different industries. Different needs. Built for the business behind each website.</p>
+            <p>Different industries. Different needs. Built for the business behind each website. <Link href={links.work} className={styles.projectTextLink}>View all work <ArrowUpRight aria-hidden="true" /></Link></p>
           </div>
           <div className={styles.portfolioGrid}>
             {otherProjects.map((project, index) => (
