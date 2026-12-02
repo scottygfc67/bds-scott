@@ -22,7 +22,7 @@ import {
   processSteps,
   proofMetrics,
 } from "@/lib/landing-content";
-import { featuredProject, otherProjects } from "@/lib/portfolio";
+import { featuredProject, otherProjects, publishedAdminScreens } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 
@@ -166,7 +166,7 @@ function HeroSection() {
 
 function DesktopDevice({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`${styles.desktopDevice} ${className}`}>
+    <div className={`${styles.desktopDevice} ${className}`} data-device-frame="desktop">
       <div className={styles.browserBar}><span /><span /><span /></div>
       <Image src={src} alt={alt} width={1522} height={692} sizes="(max-width: 767px) 94vw, 62vw" />
     </div>
@@ -193,6 +193,10 @@ function ProjectActions({ url }: { url: string }) {
 }
 
 function SelectedWorkSection() {
+  const featuredAdmin = publishedAdminScreens(featuredProject)[0];
+  const secondaryImage = featuredAdmin
+    ? `/work/${featuredAdmin.output}`
+    : ("secondaryImage" in featuredProject ? featuredProject.secondaryImage : undefined) ?? featuredProject.desktopImage;
   return (
     <section id="work" className={styles.selectedWork}>
       <div className={styles.selectedInner}>
@@ -214,14 +218,14 @@ function SelectedWorkSection() {
             <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
           </Reveal>
           <Reveal className={styles.adminVisual} delay={0.16}>
-            <span className={styles.visualLabel}>02 / Public Treatments Page</span>
-            <DesktopDevice src={featuredProject.secondaryImage} alt={featuredProject.name + " public treatments and prices page"} />
+            <span className={styles.visualLabel}>{featuredAdmin ? "02 / Custom Admin Dashboard" : "02 / Public Treatments Page"}</span>
+            <DesktopDevice src={secondaryImage} alt={featuredAdmin ? `${featuredProject.name} ${featuredAdmin.label}` : `${featuredProject.name} public treatments and prices page`} />
           </Reveal>
           <Reveal className={styles.phoneVisual} delay={0.22}>
-            <div className={styles.phoneShell}>
+            <div className={styles.phoneShell} data-device-frame="mobile">
               <Image src={featuredProject.mobileImage} alt={featuredProject.name + " website on mobile"} width={390} height={844} sizes="(max-width: 767px) 42vw, 15vw" />
             </div>
-            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>Responsive /<br className={styles.phoneLabelBreak} /> Mobile</span>
+            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>03 / Responsive Mobile</span>
           </Reveal>
         </div>
         <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} /></div>

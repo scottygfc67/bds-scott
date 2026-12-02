@@ -546,7 +546,8 @@
 .phoneVisual { width:22%; right:5%; bottom:0; transform:none; }
 .publicVisual .visualLabel,.adminVisual .visualLabel { left:0; top:-26px; font-size:10px; letter-spacing:.12em; }
 .visualLabel::before { height:18px; transform:none; }
-.phoneLabel { display:none; }
+.phoneLabel { display:block; left:0; right:auto; top:calc(100% + 10px); transform:none; white-space:nowrap; }
+.phoneLabel::before { display:none; }
 .featureItem strong,.featureItem span { white-space:normal; overflow-wrap:anywhere; }
 .featureItem svg { flex-shrink:0; }
 @media(max-width:1199px) { .selectedInner { grid-template-columns:minmax(0,42fr) minmax(0,58fr); } }
@@ -559,6 +560,7 @@
  .phoneVisual { grid-column:2; grid-row:2; }
  .publicVisual .visualLabel,.adminVisual .visualLabel { top:-22px; font-size:8px; letter-spacing:.08em; white-space:normal; }
  .phoneShell { border-width:4px; border-radius:16px; }
+ .phoneLabel { position:relative; inset:auto; margin-top:8px; font-size:7px; letter-spacing:.06em; white-space:normal; }
  .projectCopy > p { display:block; }
  .featureItem:nth-child(5) { display:flex; }
 }

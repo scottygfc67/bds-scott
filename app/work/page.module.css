@@ -8,13 +8,24 @@
 .intro h1 span,.cta h2 span { color: var(--blue); }
 .intro p { max-width: 680px; font-size: clamp(18px,2vw,26px); color: var(--text-muted-light); line-height: 1.45; margin: 0; }
 .project { border-top: 1px solid var(--line-light); display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: center; gap: clamp(28px,6vw,96px); padding: clamp(38px,5vw,75px) 0; }
-.visual { position: relative; min-width: 0; padding: 0 10% 8% 0; }
+.visual { position: relative; min-width: 0; padding-top:26px; }
+.visualLabel,.mobileLabel { display:block; color:var(--text-muted-light); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.visual > .visualLabel { position:absolute; top:0; left:0; }
+.publicDevices { position:relative; min-width:0; padding:0 10% 8% 0; }
 .desktop { display: block; overflow: hidden; border-radius: 12px; background: #181a1c; box-shadow: var(--shadow-device); }
 .browser { height: 25px; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
 .browser i { width: 6px; height: 6px; background: #666; border-radius: 50%; }
 .screen { position: relative; aspect-ratio: 1440 / 760; }
 .screen img,.mobile img { object-fit: cover; object-position: top center; }
 .mobile { width: 23%; aspect-ratio: 390 / 844; position: absolute; bottom: 0; right: 0; background: #111; border: clamp(3px,.5vw,7px) solid #111; border-radius: clamp(12px,2vw,28px); overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,.25); }
+.mobileLabel { position:absolute; right:0; bottom:-18px; font-size:8px; }
+.adminShowcase { margin-top:clamp(34px,4vw,58px); }
+.adminShowcase > .visualLabel { margin-bottom:12px; }
+.adminGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.adminScreen { min-width:0; overflow:hidden; border:1px solid #d1d5da; border-radius:10px; background:#181a1c; box-shadow:0 12px 28px rgba(9,13,20,.12); }
+.adminScreen .browser { height:20px; }
+.adminScreen .screen { aspect-ratio:1440 / 900; }
+.adminScreen > span { display:block; padding:9px 11px; background:var(--paper-bright); color:var(--text-muted-light); font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
 .copy { min-width: 0; }
 .meta { display:flex; align-items:center; gap: 15px; color: var(--text-muted-light); }
 .meta span:first-child { color: var(--blue); }
@@ -31,7 +42,8 @@
 @media(max-width:767px) {
   .main { padding-top:44px; }
   .project { grid-template-columns:1fr; gap:24px; padding:32px 0; }
-  .visual { padding-right:9%; }
+  .publicDevices { padding-right:9%; }
+  .adminGrid { grid-template-columns:1fr; }
   .copy h2 { font-size:clamp(36px,10vw,54px); }
   .description { font-size:15px; }
   .cta { align-items:flex-start; flex-direction:column; }

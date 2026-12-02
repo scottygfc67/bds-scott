@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "lib/portfolio.ts"
+      - "lib/portfolio.json"
       - "scripts/capture-portfolio.mjs"
   workflow_dispatch:
 

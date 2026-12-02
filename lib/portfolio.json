@@ -1,0 +1,69 @@
+{
+  "featuredProject": "lustra",
+  "viewports": { "desktop": { "width": 1440, "height": 900 }, "mobile": { "width": 390, "height": 844 } },
+  "projects": [
+    {
+      "slug": "lustra", "name": "Lustra Beauty Clinic", "titleLines": ["Lustra", "Beauty Clinic"],
+      "category": "Beauty & aesthetics / Armagh", "headline": "Clinic website + bespoke management system",
+      "description": "A bespoke clinic platform with a custom management system for treatments, prices, results, skincare products, reviews, photography and website content.",
+      "url": "https://www.lustrabeautyclinic.com/", "year": "2026",
+      "desktopImage": "/work/lustra-desktop.jpg", "secondaryImage": "/work/lustra-treatments.jpg", "mobileImage": "/work/lustra-mobile.jpg",
+      "features": [
+        { "icon": "globe", "title": "Custom Website", "detail": "Clinic brand and content" },
+        { "icon": "file", "title": "Custom Admin Panel", "detail": "Manage the full website" },
+        { "icon": "chart", "title": "Results Gallery", "detail": "Review and publish work" },
+        { "icon": "mail", "title": "Product Management", "detail": "Products and imagery" },
+        { "icon": "calendar", "title": "Treatment Management", "detail": "Services, prices and media" }
+      ],
+      "publicCapture": {
+        "desktop": { "path": "/", "output": "lustra-desktop.jpg" },
+        "secondary": { "path": "/treatments", "output": "lustra-treatments.jpg" },
+        "mobile": { "path": "/", "output": "lustra-mobile.jpg" }
+      },
+      "adminCapture": {
+        "loginUrl": "https://www.lustrabeautyclinic.com/admin/login", "storageState": ".portfolio-auth/lustra.json",
+        "screens": [
+          { "id": "dashboard", "label": "Admin overview", "path": "/admin", "output": "lustra-admin-dashboard.jpg", "published": false },
+          { "id": "treatments", "label": "Treatments & prices", "path": "/admin/treatments", "output": "lustra-admin-treatments.jpg", "published": false },
+          { "id": "products", "label": "Skincare products", "path": "/admin/products", "output": "lustra-admin-products.jpg", "published": false },
+          { "id": "results", "label": "Results publishing", "path": "/admin/results", "output": "lustra-admin-results.jpg", "published": false, "redactSelectors": ["img"] }
+        ]
+      }
+    },
+    {
+      "slug": "arbworx", "name": "ArbWorx NI", "titleLines": ["ArbWorx", "NI"],
+      "category": "Arboriculture training / Northern Ireland", "headline": "Training platform + course operations system",
+      "description": "A practical training platform backed by a custom operations system for courses, dates, applications, website content, photography and social assets.",
+      "url": "https://www.arbworxni.com/", "year": "2026",
+      "desktopImage": "/work/arbworx-desktop.jpg", "mobileImage": "/work/arbworx-mobile.jpg",
+      "features": [
+        { "icon": "globe", "title": "Training Website", "detail": "Courses and upcoming dates" },
+        { "icon": "file", "title": "Course Management", "detail": "Courses, dates and content" },
+        { "icon": "calendar", "title": "Booking Operations", "detail": "Applications and registers" },
+        { "icon": "chart", "title": "Media Library", "detail": "Course photography" }
+      ],
+      "publicCapture": { "desktop": { "path": "/", "output": "arbworx-desktop.jpg" }, "mobile": { "path": "/", "output": "arbworx-mobile.jpg" } },
+      "adminCapture": {
+        "loginUrl": "https://www.arbworxni.com/admin/login", "storageState": ".portfolio-auth/arbworx.json",
+        "screens": [
+          { "id": "dashboard", "label": "Course operations overview", "path": "/admin", "output": "arbworx-admin-dashboard.jpg", "published": false, "redactSelectors": [".ad-unified-roster", ".ad-unified-group-email", ".ad-unified-add"] },
+          { "id": "courses", "label": "Course management", "path": "/admin/courses", "output": "arbworx-admin-courses.jpg", "published": false },
+          { "id": "website", "label": "Website content", "path": "/admin/website", "output": "arbworx-admin-website.jpg", "published": false },
+          { "id": "photos", "label": "Photo library", "path": "/admin/photos", "output": "arbworx-admin-photos.jpg", "published": false, "redactSelectors": ["img"] }
+        ]
+      }
+    },
+    {
+      "slug": "dbm", "name": "David Browne Murray", "titleLines": ["David Browne", "Murray"],
+      "category": "Music / Ireland", "headline": "Musician website + digital platform",
+      "description": "An artist platform designed around music, gigs, releases, booking enquiries and direct fan connections.",
+      "url": "https://dbm-website-ebon.vercel.app/", "year": "2026",
+      "desktopImage": "/dbm_desktop_hero.png", "mobileImage": "/dbm_mobile_mockup.png",
+      "features": [
+        { "icon": "globe", "title": "Artist Platform", "detail": "Music, releases and gigs" },
+        { "icon": "mail", "title": "Booking Enquiries", "detail": "Direct industry contact" }
+      ],
+      "publicCapture": { "desktop": { "path": "/", "output": "dbm-desktop.jpg" }, "mobile": { "path": "/", "output": "dbm-mobile.jpg" } }
+    }
+  ]
+}

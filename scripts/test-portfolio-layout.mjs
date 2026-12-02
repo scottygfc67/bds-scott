@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+import { strict as assert } from "node:assert";
+import { spawn } from "node:child_process";
+import { resolve } from "node:path";
+import { chromium } from "playwright";
+import portfolio from "../lib/portfolio.json" with { type: "json" };
+
+const widths = [320, 375, 390, 768, 1024, 1440, 1920];
+const port = 3107;
+const origin = process.env.PORTFOLIO_TEST_URL ?? `http://127.0.0.1:${port}`;
+let server;
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    try {
+      const response = await fetch(origin);
+      if (response.ok) return;
+    } catch {}
+    await new Promise((resolveWait) => setTimeout(resolveWait, 1000));
+  }
+  throw new Error(`Portfolio server did not become ready at ${origin}`);
+}
+
+if (!process.env.PORTFOLIO_TEST_URL) {
+  server = spawn(process.execPath, [resolve("node_modules/next/dist/bin/next"), "start", "-p", String(port)], {
+    cwd: process.cwd(),
+    stdio: "inherit",
+  });
+}
+
+try {
+  await waitForServer();
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const width of widths) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      try {
+        for (const pathname of ["/", "/work"]) {
+          const page = await context.newPage();
+          await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
+          await page.evaluate(async () => {
+            const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
+            for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+              window.scrollTo(0, y);
+              await new Promise((done) => setTimeout(done, 120));
+            }
+            await new Promise((done) => setTimeout(done, 500));
+            window.scrollTo(0, 0);
+          });
+          await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete), undefined, { timeout: 15000 });
+          await page.waitForTimeout(250);
+
+          const metrics = await page.evaluate(() => ({
+            viewport: window.innerWidth,
+            documentWidth: document.documentElement.scrollWidth,
+            bodyWidth: document.body.scrollWidth,
+            brokenImages: Array.from(document.images).filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
+            devices: Array.from(document.querySelectorAll("[data-device-frame]")).map((element) => {
+              const box = element.getBoundingClientRect();
+              return { kind: element.getAttribute("data-device-frame"), left: box.left, right: box.right, width: box.width };
+            }),
+          }));
+
+          assert(metrics.documentWidth <= metrics.viewport + 1, `${pathname} at ${width}px has document overflow (${metrics.documentWidth}px)`);
+          assert(metrics.bodyWidth <= metrics.viewport + 1, `${pathname} at ${width}px has body overflow (${metrics.bodyWidth}px)`);
+          assert.deepEqual(metrics.brokenImages, [], `${pathname} at ${width}px has broken images: ${metrics.brokenImages.join(", ")}`);
+          for (const device of metrics.devices) {
+            assert(device.width > 0, `${pathname} at ${width}px has a zero-width ${device.kind} device`);
+            assert(device.left >= -1, `${pathname} at ${width}px crops the left of a ${device.kind} device (${device.left}px)`);
+            assert(device.right <= width + 1, `${pathname} at ${width}px crops the right of a ${device.kind} device (${device.right}px)`);
+          }
+
+          const menuButton = page.getByRole("button", { name: "Open menu" });
+          if (await menuButton.isVisible()) {
+            await menuButton.click();
+            await assertVisible(page.getByRole("navigation", { name: "Mobile primary" }), `${pathname} at ${width}px mobile navigation`);
+            await page.getByRole("button", { name: "Close menu" }).click();
+          } else {
+            await assertVisible(page.getByRole("navigation", { name: "Primary" }), `${pathname} at ${width}px desktop navigation`);
+          }
+          await assertVisible(page.getByRole("navigation", { name: "Footer" }), `${pathname} at ${width}px footer navigation`);
+          await page.close();
+        }
+
+        const work = await context.newPage();
+        await work.goto(origin + "/work", { waitUntil: "domcontentloaded" });
+        for (const project of portfolio.projects) {
+          assert(await work.locator(`a[href="${project.url}"]`).count() > 0, `/work is missing the ${project.name} project link`);
+        }
+        await work.close();
+      } finally {
+        await context.close();
+      }
+      console.log(`Portfolio layout passed at ${width}px`);
+    }
+  } finally {
+    await browser.close();
+  }
+} finally {
+  server?.kill();
+}
+
+async function assertVisible(locator, label) {
+  assert(await locator.first().isVisible(), `${label} is not visible`);
+}

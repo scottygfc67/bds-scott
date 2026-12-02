@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# Local portfolio authentication and review captures
+/.portfolio-auth/
+/.portfolio-review/
+
 # next.js
 /.next/
 /out/

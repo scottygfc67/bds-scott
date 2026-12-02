@@ -1,16 +1,79 @@
 # Briggs portfolio maintenance
 
-The homepage **Selected Work** section is driven by `lib/portfolio.ts`. The first project is the homepage feature; subsequent projects appear below. When a new project launches, move it to the top of that array and keep earlier clients in the archive. Only publish confirmed client facts and working links.
+The homepage and `/work` page are driven by `lib/portfolio.json`, with typed helpers in `lib/portfolio.ts`. The `featuredProject` slug selects the homepage feature; array order controls the archive. Keep client claims, production URLs and management features factual.
 
-## Repeatable screenshot capture
+## Screenshot locations and privacy
 
-`scripts/capture-portfolio.mjs` uses Playwright Chromium to capture the live websites at desktop **1440 × 760** and mobile **390 × 844**. Screenshots are committed to `public/work/` and served locally with the site: the portfolio does not depend on third-party services being online at page-view time.
+- Public captures are written directly to `public/work/` and may be refreshed in GitHub Actions.
+- Authentication states are written to `.portfolio-auth/` and are excluded from Git. Treat these files like credentials: do not copy, share or commit them.
+- Admin captures are written to `.portfolio-review/<project>/` first. This folder is also excluded from Git.
+- A management screenshot is only copied into `public/work/` after it has been reviewed, approved and its `published` flag is set to `true` in `lib/portfolio.json`.
+- Never capture booking applications, patient information, customer records, credentials or confidential business data. Use safe routes and `redactSelectors` for any element that might contain personal information. Captures must not change live data.
 
-1. Run `npm ci`, then `npm install --no-save --no-package-lock playwright` and `npx playwright install chromium`. On Ubuntu use `npx playwright install --with-deps chromium`.
-2. Capture everything with `npm run portfolio:capture -- --all`, or one client with `npm run portfolio:capture -- --project lustra` (also supports `arbworx`).
-3. Inspect all generated screenshots before committing. Check for loading placeholders, cookie overlays, broken images and sensitive/private information.
-4. Run `npm run lint && npm run build`, review mobile/desktop layout and external links, and commit data + screenshots together.
+All desktop captures use 1440 × 900. Mobile public captures use 390 × 844. The workflow waits for fonts, images, network activity and lazy-loaded content before taking a screenshot, and hides transient status notifications.
 
-The GitHub Actions workflow `.github/workflows/portfolio-screenshots.yml` refreshes screenshots on feature-branch edits to the portfolio data/capture script, and can also be started manually on a non-main branch. It commits the generated images to that branch for review. Main is never auto-mutated by this workflow.
+## Install Playwright
 
-To add a client, register its HTTPS origin and desired pages in the capture script, capture the real screens, and add its metadata to `lib/portfolio.ts`. Do not crawl arbitrary domains or capture private/admin screens without permission. Avoid invented metrics, claims and imagery.
+Run `npm ci`, followed by `npx playwright install chromium`. Playwright is a development dependency, so no additional temporary package installation is required. On Linux CI, use `npx playwright install --with-deps chromium`.
+
+## Public website captures
+
+Public capture remains independent of authentication:
+
+```text
+npm run portfolio:capture
+npm run portfolio:capture -- lustra
+npm run portfolio:capture -- arbworx
+npm run portfolio:capture -- dbm
+```
+
+The GitHub Actions workflow refreshes only these public images on a non-main branch. It never receives or uses local authentication state.
+
+## Authenticated admin captures
+
+1. Start a headed browser for one client:
+
+   ```text
+   npm run portfolio:auth -- lustra
+   npm run portfolio:auth -- arbworx
+   ```
+
+2. Enter the credentials directly into the client login page. The script never reads or logs them. After the site redirects to an authenticated `/admin` route, Playwright saves the browser state locally and closes.
+3. Capture the configured safe management routes into the review folder:
+
+   ```text
+   npm run portfolio:capture:admin -- lustra
+   npm run portfolio:capture:admin -- arbworx
+   ```
+
+   Add `--headed` if visual debugging is useful.
+
+   To recapture one configured view, pass its id after the project, for example `npm run portfolio:capture:admin -- lustra results`.
+4. Review every image in `.portfolio-review/<project>/`. Check every visible name, email address, telephone number, customer record, clinical image, notification and business figure. Delete or recapture anything questionable.
+5. Set `published: true` only on specifically approved screens in `lib/portfolio.json`, then run:
+
+   ```text
+   npm run portfolio:approve -- lustra
+   ```
+
+   This copies only approved screens to `public/work/`. Commit the approved image, configuration and UI changes together.
+
+If the session expires, repeat the headed authentication command. To revoke all locally saved sessions, delete the relevant file from `.portfolio-auth/` and sign out of the client system if required.
+
+## Adding another client
+
+Add one project object to `lib/portfolio.json` with:
+
+- public URL, project copy, features and featured-project eligibility;
+- `desktopImage` and `mobileImage` paths;
+- `publicCapture.desktop` and `publicCapture.mobile` routes and outputs;
+- optional `adminCapture.loginUrl`, local `storageState` path and one or more safe admin screens;
+- a label, route, output filename, default `published: false`, and any required `redactSelectors` for each admin screen.
+
+Choose representative read-only pages such as an overview, content editor, service/course manager or media library. Do not add destructive URLs or automate form submissions. Inspect the client repository to confirm routes instead of guessing them.
+
+## Release checks
+
+Before requesting approval, run lint, type checks, the production build and Playwright responsive checks at 320, 375, 390, 768, 1024, 1440 and 1920 pixels. Tests must inspect each device mockup's bounding box against its viewport, confirm no horizontal overflow, verify all local images load, and exercise desktop/mobile navigation, footer links and project links.
+
+Publishing is a separate approval step. Do not commit, merge to `main`, or deploy authenticated screenshots until the client-safe images and page changes have been approved.
