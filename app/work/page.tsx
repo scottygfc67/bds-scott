@@ -45,6 +45,7 @@ export default function WorkPage() {
                   <h2>{project.name}</h2>
                   <h3>{project.headline}</h3>
                   <p className={styles.description}>{project.description}</p>
+                  {"features" in project && <ul className={styles.features}>{project.features.map(feature => <li key={feature.title}>{feature.title} — {feature.detail}</li>)}</ul>}
                   <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.button}>View project <ArrowUpRight aria-hidden="true" /></a>
                 </div>
               </article>

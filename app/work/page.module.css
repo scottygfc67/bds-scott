@@ -36,3 +36,5 @@
   .description { font-size:15px; }
   .cta { align-items:flex-start; flex-direction:column; }
 }
+
+.features { margin:0 0 24px; padding-left:18px; font-size:14px; line-height:1.65; color:var(--text-muted-light); }

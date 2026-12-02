@@ -5,8 +5,8 @@ export const portfolioProjects = [
     name: "Lustra Beauty Clinic",
     titleLines: ["Lustra", "Beauty Clinic"],
     category: "Beauty & aesthetics / Armagh",
-    headline: "Clinic website + treatment catalogue",
-    description: "An elegant clinic website bringing treatments, guide prices, results and clear enquiry routes together in one place.",
+    headline: "Custom website + content management system",
+    description: "A bespoke clinic website with a custom admin dashboard, giving the clinic control over treatments, prices, results, skincare products and website content.",
     url: "https://www.lustrabeautyclinic.com/",
     year: "2026",
     desktopImage: "/work/lustra-desktop.jpg",
@@ -14,10 +14,10 @@ export const portfolioProjects = [
     mobileImage: "/work/lustra-mobile.jpg",
     features: [
       { icon: "globe", title: "Custom Website", detail: "Clinic branding" },
-      { icon: "file", title: "Treatments", detail: "Services & prices" },
+      { icon: "file", title: "Custom Admin Panel", detail: "Manage website content" },
       { icon: "chart", title: "Results Gallery", detail: "Real clinic work" },
       { icon: "mail", title: "Enquiries", detail: "Direct contact" },
-      { icon: "calendar", title: "Find the Clinic", detail: "Contact & directions" },
+      { icon: "calendar", title: "Treatment Management", detail: "Edit services & prices" },
     ],
   },
   {
