@@ -67,6 +67,10 @@ try {
             assert(device.right <= width + 1, `${pathname} at ${width}px crops the right of a ${device.kind} device (${device.right}px)`);
           }
 
+          if (pathname.startsWith("/work/") && width >= 1024) {
+            const firstDevice = await page.locator("main [data-device-frame=desktop]").first().boundingBox();
+            assert(firstDevice && firstDevice.y < 600, `${pathname} at ${width}px pushes the main visual too far down (${firstDevice?.y}px)`);
+          }
           const menuButton = page.getByRole("button", { name: "Open menu" });
           if (await menuButton.isVisible()) {
             await menuButton.click();

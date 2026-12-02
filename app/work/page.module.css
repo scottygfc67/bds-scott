@@ -95,3 +95,36 @@
 .related a { text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:900px){.detailHero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){.detailSection .adminGrid{grid-template-columns:minmax(0,1fr)}.textLink{margin-left:0;display:flex;width:max-content}.project{grid-template-columns:minmax(0,1fr)}}
+
+/* Compact editorial case-study template; scoped away from /work index. */
+.compactCase { padding-top:clamp(24px,3vw,44px); box-sizing:border-box; }
+.compactCase .breadcrumb { margin-bottom:22px; }
+.compactCase .detailHero { grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:clamp(24px,4vw,60px); align-items:center; margin-bottom:28px; }
+.compactCase .detailIntro { margin:0; min-width:0; max-width:none; }
+.compactCase .detailIntro h1 { font-size:clamp(38px,4.5vw,72px); line-height:.98; letter-spacing:-.045em; margin:16px 0; }
+.compactCase .detailIntro h2 { font-size:clamp(17px,1.5vw,22px); line-height:1.35; margin:0 0 12px; }
+.compactCase .detailIntro p { font-size:16px; line-height:1.6; margin:0 0 20px; max-width:52ch; }
+.compactCase .detailHero .visual { padding-top:22px; }
+.compactCase .button { min-height:46px; padding:10px 18px; gap:20px; font-size:14px; }
+.projectFacts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.4fr) minmax(0,1.2fr); gap:16px; padding:16px 0; border-block:1px solid var(--line-light); margin-bottom:24px; }
+.projectFacts > div { display:grid; gap:6px; min-width:0; }
+.projectFacts span { font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--text-muted-light); font-weight:600; }
+.projectFacts strong { font-size:14px; font-weight:600; line-height:1.4; }
+.compactCase .narrative { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,44px); margin-bottom:24px; }
+.compactCase .narrative section { border:0; padding:0; }
+.compactCase .narrative h2 { font-size:clamp(22px,2vw,30px); line-height:1.1; margin-bottom:10px; }
+.compactCase .narrative p,.compactCase .detailSection > p { font-size:15px; line-height:1.6; margin:0 0 12px; }
+.compactCase .detailSection { padding:clamp(24px,3.2vw,44px) 0; }
+.compactCase .detailSection h2 { font-size:clamp(28px,3vw,44px); margin-bottom:14px; }
+.compactCase .adminShowcase { margin:20px 0 24px; }
+.compactCase .adminGrid { gap:14px; }
+.compactCase .modules { gap:18px 32px; }
+.compactCase .modules h3,.compactCase .workflow h3 { font-size:17px; line-height:1.35; }
+.compactCase .modules p,.compactCase .workflow p { font-size:15px; line-height:1.6; }
+.compactCase .workflow { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 32px; margin-top:18px; }
+.outcomeGrid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(20px,4vw,60px); border-top:1px solid var(--line-light); }
+.outcomeGrid .detailSection { border-top:0; }
+.compactCase .cta { padding:32px 0 42px; }
+.compactCase .cta h2 { font-size:clamp(32px,4vw,56px); }
+@media(max-width:900px){.compactCase .detailHero{grid-template-columns:minmax(0,1fr);gap:24px}.compactCase .narrative{grid-template-columns:repeat(2,minmax(0,1fr))}.compactCase .detailIntro h1{font-size:clamp(38px,7vw,60px)}}
+@media(max-width:600px){.compactCase{padding-top:22px}.compactCase .breadcrumb{margin-bottom:18px}.compactCase .detailIntro h1{font-size:clamp(34px,9vw,48px)}.projectFacts{grid-template-columns:repeat(2,minmax(0,1fr))}.projectFacts > div:last-child{grid-column:1/-1}.compactCase .narrative,.compactCase .workflow,.outcomeGrid{grid-template-columns:minmax(0,1fr)}.compactCase .narrative{gap:18px}.outcomeGrid{gap:0}.outcomeGrid .detailSection + .detailSection{border-top:1px solid var(--line-light)}}
