@@ -22,7 +22,7 @@ import {
   processSteps,
   proofMetrics,
 } from "@/lib/landing-content";
-import { featuredProject, otherProjects, publishedAdminScreens } from "@/lib/portfolio";
+import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 
@@ -182,12 +182,13 @@ function FeatureIcon({ name }: { name: string }) {
   return <Globe2 {...props} />;
 }
 
-function ProjectActions({ url }: { url: string }) {
+function ProjectActions({ url, slug }: { url: string; slug: string }) {
   return (
     <div className={styles.projectActions}>
       <a href={url} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>
         <span>View Project</span><ArrowUpRight aria-hidden="true" />
       </a>
+      <Link href={`/work/${slug}`} className={styles.projectTextLink}>Explore the system <ArrowRight aria-hidden="true" /></Link>
     </div>
   );
 }
@@ -209,7 +210,7 @@ function SelectedWorkSection() {
             <h3>{featuredProject.titleLines.map((line, index) => <span key={line}>{line}{index < featuredProject.titleLines.length - 1 && <br />}</span>)}</h3>
             <h4>{featuredProject.headline}</h4>
             <p>{featuredProject.description}</p>
-            <ProjectActions url={featuredProject.url} />
+            <ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} />
           </Reveal>
         </div>
         <div className={styles.workVisuals}>
@@ -228,7 +229,7 @@ function SelectedWorkSection() {
             <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>03 / Responsive Mobile</span>
           </Reveal>
         </div>
-        <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} /></div>
+        <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} /></div>
         <div className={styles.featureStrip}>
           {featuredProject.features.map((feature) => (
             <div key={feature.title} className={styles.featureItem}>
@@ -253,7 +254,7 @@ function SelectedWorkSection() {
                 <div className={styles.portfolioCardMeta}><span>{String(index + 2).padStart(2, "0")} / {project.year}</span><span>{project.category}</span></div>
                 <div className={styles.portfolioCardBottom}>
                   <div><h4>{project.name}</h4><p>{project.description}</p></div>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></a>
+                  <Link href={caseStudyPath(project)} aria-label={`Explore ${project.name} case study`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></Link>
                 </div>
               </article>
             ))}

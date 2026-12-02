@@ -20,3 +20,5 @@ export function publishedAdminScreens(project: PortfolioProject): PortfolioAdmin
   if (!("adminCapture" in project) || !project.adminCapture) return [];
   return project.adminCapture.screens.filter((screen) => screen.published) as PortfolioAdminScreen[];
 }
+
+export function caseStudyPath(project: PortfolioProject): `/work/${string}` { return `/work/${project.caseSlug}`; }

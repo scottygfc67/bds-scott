@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
 import { SiteFooter } from "@/components/landing/SiteFooter";
-import { portfolioProjects, publishedAdminScreens } from "@/lib/portfolio";
+import { portfolioProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -27,9 +27,9 @@ export default function WorkPage() {
           </header>
           <div className={styles.projects}>
             {portfolioProjects.map((project, index) => {
-              const adminScreens = publishedAdminScreens(project);
+              const adminScreens = publishedAdminScreens(project).slice(0, 1);
               return (
-                <article className={styles.project} key={project.slug}>
+                <article className={styles.project} key={project.slug} id={project.slug}>
                   <div className={styles.visual}>
                     <span className={styles.visualLabel}>01 / Public website</span>
                     <div className={styles.publicDevices}>
@@ -42,20 +42,20 @@ export default function WorkPage() {
                       <div className={styles.mobile} data-device-frame="mobile">
                         <Image src={project.mobileImage} alt={`${project.name} mobile website`} fill sizes="(max-width: 767px) 24vw, 12vw" />
                       </div>
-                      <span className={styles.mobileLabel}>03 / Responsive mobile</span>
+                      <span className={styles.mobileLabel}>{adminScreens.length ? "03" : "02"} / Responsive mobile</span>
                     </div>
                     {adminScreens.length > 0 && (
                       <div className={styles.adminShowcase}>
                         <span className={styles.visualLabel}>02 / Custom admin system</span>
                         <div className={styles.adminGrid}>
                           {adminScreens.map((screen) => (
-                            <div className={styles.adminScreen} data-device-frame="admin" key={screen.id}>
+                            <a className={styles.adminScreen} data-device-frame="admin" key={screen.id} href={`/work/${screen.output}`} target="_blank" rel="noopener noreferrer" aria-label={`View full-size ${project.name} ${screen.label} (opens in a new tab)`}>
                               <div className={styles.browser} aria-hidden="true"><i /><i /><i /></div>
                               <div className={styles.screen}>
                                 <Image src={`/work/${screen.output}`} alt={`${project.name} ${screen.label}`} fill sizes="(max-width: 767px) 88vw, 28vw" />
                               </div>
                               <span>{screen.label}</span>
-                            </div>
+                            </a>
                           ))}
                         </div>
                       </div>
@@ -67,8 +67,9 @@ export default function WorkPage() {
                     <h2>{project.name}</h2>
                     <h3>{project.headline}</h3>
                     <p className={styles.description}>{project.description}</p>
-                    <ul className={styles.features}>{project.features.map((feature) => <li key={feature.title}>{feature.title} — {feature.detail}</li>)}</ul>
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.button}>View project <ArrowUpRight aria-hidden="true" /></a>
+                    <ul className={styles.features}>{project.features.map(feature => <li key={feature.title}>{feature.title} — {feature.detail}</li>)}</ul>
+                    <Link href={caseStudyPath(project)} className={styles.button}>Read case study <ArrowUpRight aria-hidden="true" /></Link>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Visit website <ArrowUpRight aria-hidden="true" /></a>
                   </div>
                 </article>
               );
