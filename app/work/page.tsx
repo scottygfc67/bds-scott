@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
 import { SiteFooter } from "@/components/landing/SiteFooter";
-import { portfolioProjects, publishedAdminScreens } from "@/lib/portfolio";
+import { portfolioProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -27,7 +27,7 @@ export default function WorkPage() {
           </header>
           <div className={styles.projects}>
             {portfolioProjects.map((project, index) => {
-              const adminScreens = publishedAdminScreens(project);
+              const adminScreens = publishedAdminScreens(project).slice(0, 1);
               return (
                 <article className={styles.project} key={project.slug} id={project.slug}>
                   <div className={styles.visual}>
@@ -67,21 +67,9 @@ export default function WorkPage() {
                     <h2>{project.name}</h2>
                     <h3>{project.headline}</h3>
                     <p className={styles.description}>{project.description}</p>
-                    <p className={styles.systemIntro}>{project.caseStudy.intro}</p>
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.button}>View project <ArrowUpRight aria-hidden="true" /></a>
-                  </div>
-                  <div className={styles.caseStudy}>
-                    <section aria-label={`What ${project.name} can manage`}>
-                      <p className={styles.caseLabel}>01 / The system</p>
-                      <h3>What the business can manage.</h3>
-                      <div className={styles.modules}>{project.caseStudy.modules.map(module => <div key={module.title}><h4>{module.title}</h4><p>{module.body}</p></div>)}</div>
-                    </section>
-                    <section aria-label={`${project.name} operational workflow`}>
-                      <p className={styles.caseLabel}>02 / Day-to-day operations</p>
-                      <h3>How it works in practice.</h3>
-                      <ol className={styles.workflow}>{project.caseStudy.workflow.map((step, i) => <li key={step.title}><span>{String(i+1).padStart(2,"0")}</span><div><h4>{step.title}</h4><p>{step.body}</p></div></li>)}</ol>
-                      <p className={styles.benefit}>{project.caseStudy.benefit}</p>
-                    </section>
+                    <ul className={styles.features}>{project.features.map(feature => <li key={feature.title}>{feature.title} — {feature.detail}</li>)}</ul>
+                    <Link href={caseStudyPath(project)} className={styles.button}>Read case study <ArrowUpRight aria-hidden="true" /></Link>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Visit website <ArrowUpRight aria-hidden="true" /></a>
                   </div>
                 </article>
               );

@@ -35,7 +35,7 @@ try {
     for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
       try {
-        for (const pathname of ["/", "/work"]) {
+        for (const pathname of ["/", "/work", ...portfolio.projects.map(project => `/work/${project.caseSlug}`)]) {
           const page = await context.newPage();
           await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
           await page.evaluate(async () => {
@@ -86,6 +86,7 @@ try {
         await work.goto(origin + "/work", { waitUntil: "domcontentloaded" });
         for (const project of portfolio.projects) {
           assert(await work.locator(`a[href="${project.url}"]`).count() > 0, `/work is missing the ${project.name} project link`);
+          assert(await work.locator(`a[href="/work/${project.caseSlug}"]`).count() > 0, `/work is missing the ${project.name} case study link`);
         }
         await work.close();
       } finally {

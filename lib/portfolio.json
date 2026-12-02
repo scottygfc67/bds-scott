@@ -139,7 +139,20 @@
           }
         ],
         "benefit": "The clinic can keep its digital presence aligned with its evolving services, manage its own content and control what is published. Enquiries and appointment booking remain connected to external channels; the platform is not a patient record or checkout system."
-      }
+      },
+      "caseSlug": "lustra-beauty-clinic",
+      "seoTitle": "Aesthetics Website Design & Custom CMS | Lustra",
+      "seoDescription": "See how Briggs built Lustra’s Armagh aesthetics website and bespoke CMS for treatments, pricing, skincare, results and clinic content.",
+      "brief": "The project needed to combine a distinctive aesthetics website with practical control over a changing service offering. Documented owner requests included creating new treatment sections and services, editing prices and reorganising treatments without developer assistance. The clinic also needed control over its imagery, product collection and the content it chose to publish.",
+      "approach": "We connected the public treatment directory and homepage to a structured content database and a dedicated protected admin. The interface reflects the clinic’s own categories and editing tasks rather than exposing a generic page builder. New result and treatment photographs enter a private review workflow; publication remains a deliberate decision.",
+      "publicExperience": "Visitors can explore treatments and guide prices, browse skincare and approved results, learn about the clinic and follow direct enquiry or external appointment booking links. The responsive design carries the clinic’s identity across devices.",
+      "integrations": "Supabase authentication, database and storage; Google review import and moderation; newsletter tools with Resend integration; external booking and enquiry links.",
+      "example": "When a new treatment is introduced, the owner creates a section if needed, adds the service with its price, duration and description, assigns the appropriate category and saves it as visible. The public treatment directory reflects the change. New photos can be reviewed separately before publication.",
+      "outcome": "Routine website maintenance becomes a task the clinic can carry out itself. Its service information, photography and product catalogue can evolve without commissioning a code change for each update.",
+      "sources": [
+        "https://github.com/scottygfc67/lustra/blob/main/docs/client-handover/FEATURES.md",
+        "https://github.com/scottygfc67/lustra/blob/main/docs/PROJECT_CONTEXT.md"
+      ]
     },
     {
       "slug": "arbworx",
@@ -273,7 +286,21 @@
           }
         ],
         "benefit": "ArbWorx can manage the journey from course publication to training preparation in one structured workspace, rather than coordinating every step across separate channels. Invoicing and collection of payments remain under the owner’s control."
-      }
+      },
+      "caseSlug": "arbworx-ni",
+      "seoTitle": "Bespoke Course Management Software | ArbWorx NI",
+      "seoDescription": "Explore the ArbWorx NI training website and bespoke course management software, from scheduling and signed applications to learner records and registers.",
+      "brief": "ArbWorx needed a training website that could support the administration behind its courses. The documented owner requirements cover editable courses and categories, published training dates, signed applications, capacity-controlled confirmations and practical records for delivery. The latest agreed workflow keeps invoicing and payment collection independent of the website.",
+      "approach": "We connected the public catalogue to course and session records and built an operations workspace organised around training dates. Applications are distinct from confirmed places; capacity checks prevent over-confirmation. Confidential application information is separated from routine contact views, and exports are tailored to the task rather than exposing every field.",
+      "publicExperience": "Prospective learners can browse the approved course catalogue, view upcoming dates and official resources where available, apply for a scheduled place, or make a group enquiry. Submission is an application, not an automatic confirmed booking.",
+      "integrations": "Neon database and authentication; SES application notifications; managed image storage; signed application PDF and ZIP export; CSV and print registers.",
+      "example": "The owner publishes a course date with its venue and capacity. A learner submits a signed application, which is stored against that date. The owner reviews it, contacts the learner, arranges payment independently and confirms the place. Before delivery, the owner downloads applications and prints the register.",
+      "outcome": "The system brings the administrative journey from advertising a course to preparing for delivery into one workspace. Course data, applications and historical records remain connected, while the owner retains control of confirmations and payments.",
+      "sources": [
+        "https://github.com/scottygfc67/arbworx/blob/main/docs/ADMIN_CONTENT_GUIDE.md",
+        "https://github.com/scottygfc67/arbworx/blob/main/docs/qa/ARBWORX_FINAL_ACCEPTANCE_REPORT.md",
+        "https://github.com/scottygfc67/arbworx/blob/main/docs/CHANGELOG.md"
+      ]
     },
     {
       "slug": "dbm",
@@ -287,8 +314,8 @@
       "description": "An artist management system for performances, recurring gigs, music releases, website content and direct-to-fan email marketing.",
       "url": "https://dbm-website-ebon.vercel.app/",
       "year": "2026",
-      "desktopImage": "/dbm_desktop_hero.png",
-      "mobileImage": "/dbm_mobile_mockup.png",
+      "desktopImage": "/work/dbm-desktop.jpg",
+      "mobileImage": "/work/dbm-mobile.jpg",
       "features": [
         {
           "icon": "calendar",
@@ -356,7 +383,21 @@
           }
         ],
         "benefit": "David can maintain his performance schedule, music catalogue and online presence from a single workspace, with tools for building a direct audience relationship without relying exclusively on social platforms."
-      }
+      },
+      "caseSlug": "david-browne-murray",
+      "seoTitle": "Musician Website Design & Gig Management | David Browne Murray",
+      "seoDescription": "Discover David Browne Murray’s custom musician website, recurring gig management, Spotify release tools and direct-to-fan email marketing platform.",
+      "brief": "The implemented artist platform addresses the need to keep performances, releases, media and audience communications in one place. Recurring residencies require more than a static events list, and an independent mailing list provides a direct channel to fans. These requirements are inferred from the implemented functionality and project documentation, rather than a quoted client brief.",
+      "approach": "We built a protected artist CMS with structured gigs, reusable venues, recurrence rules and individual date exceptions. Release imports are reviewed as drafts before publication, and marketing is tied to publishing events with safeguards against duplicate announcements.",
+      "publicExperience": "Fans can discover upcoming performances, ticket or entry information, releases, videos and artist information, follow music platform links and subscribe for updates. Industry contacts can find booking enquiry routes.",
+      "integrations": "Neon and Drizzle data model; Neon Auth; Spotify metadata import; Postal email transport and delivery event reporting, where configured.",
+      "example": "For a recurring residency, David creates a series with the venue and frequency rather than entering every date separately. Individual dates can be changed or cancelled. A release can be imported from Spotify, reviewed and published, with announcement and reminder tools available to reach consenting subscribers.",
+      "outcome": "The platform gives the artist control of his performance calendar, music catalogue and digital presence, with tools to build an independent audience. Email sending and reporting depend on configured delivery infrastructure.",
+      "sources": [
+        "https://github.com/scottygfc67/dbm-website/blob/main/docs/spotify-import.md",
+        "https://github.com/scottygfc67/dbm-website/blob/main/docs/email-marketing.md",
+        "https://github.com/scottygfc67/dbm-website/tree/main/src/components/admin"
+      ]
     }
   ]
 }
