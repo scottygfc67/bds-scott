@@ -76,28 +76,28 @@
             "label": "Admin overview",
             "path": "/admin",
             "output": "lustra-admin-dashboard.jpg",
-            "published": false
+            "published": true
           },
           {
             "id": "treatments",
             "label": "Treatments & prices",
             "path": "/admin/treatments",
             "output": "lustra-admin-treatments.jpg",
-            "published": false
+            "published": true
           },
           {
             "id": "products",
             "label": "Skincare products",
             "path": "/admin/products",
             "output": "lustra-admin-products.jpg",
-            "published": false
+            "published": true
           },
           {
             "id": "results",
             "label": "Results publishing",
             "path": "/admin/results",
             "output": "lustra-admin-results.jpg",
-            "published": false,
+            "published": true,
             "redactSelectors": [
               "img"
             ]
@@ -226,21 +226,21 @@
             "label": "Course management",
             "path": "/admin/courses",
             "output": "arbworx-admin-courses.jpg",
-            "published": false
+            "published": true
           },
           {
             "id": "website",
             "label": "Website content",
             "path": "/admin/website",
             "output": "arbworx-admin-website.jpg",
-            "published": false
+            "published": true
           },
           {
             "id": "photos",
             "label": "Photo library",
             "path": "/admin/photos",
             "output": "arbworx-admin-photos.jpg",
-            "published": false,
+            "published": true,
             "redactSelectors": [
               "img"
             ]

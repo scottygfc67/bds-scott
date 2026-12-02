@@ -38,15 +38,12 @@ try {
         for (const pathname of ["/", "/work", ...portfolio.projects.map(project => `/work/${project.caseSlug}`)]) {
           const page = await context.newPage();
           await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
-          await page.evaluate(async () => {
-            const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
-            for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-              window.scrollTo(0, y);
-              await new Promise((done) => setTimeout(done, 120));
-            }
-            await new Promise((done) => setTimeout(done, 500));
-            window.scrollTo(0, 0);
-          });
+          const images = page.locator("img");
+          for (let index = 0; index < await images.count(); index += 1) {
+            await images.nth(index).scrollIntoViewIfNeeded();
+            await page.waitForTimeout(40);
+          }
+          await page.evaluate(() => window.scrollTo(0, 0));
           await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete), undefined, { timeout: 15000 });
           await page.waitForTimeout(250);
 
