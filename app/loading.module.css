@@ -10,7 +10,7 @@
 }
 
 .mark {
-  width: clamp(42px,4vw,54px);
+  width: clamp(60px,5.5vw,76px);
   aspect-ratio: 1;
   background: url('/favicon.ico') center / contain no-repeat;
   animation: markPulse 850ms ease-in-out infinite alternate;
@@ -33,7 +33,7 @@
 /* Persistent navigation overlay also covers prefetched routes. */
 .transition { z-index: 10000; pointer-events: auto; animation: loaderEnter 100ms ease-out both; }
 .transition .mark { animation: markPulse 450ms ease-in-out infinite alternate; }
-.track { position:absolute; top:calc(50% + 46px); left:50%; width:48px; height:2px; overflow:hidden; transform:translateX(-50%); background:rgba(255,255,255,.13); }
+.track { position:absolute; top:calc(50% + clamp(43px,3.8vw,54px)); left:50%; width:60px; height:2px; overflow:hidden; transform:translateX(-50%); background:rgba(255,255,255,.13); }
 .track i { display:block; width:100%; height:100%; background:var(--blue); transform-origin:left; animation: sweep 420ms cubic-bezier(.2,.7,.3,1) both; }
 .exit { pointer-events:none; animation: loaderExit 140ms ease-in both; }
 @keyframes sweep { from { transform:scaleX(0); } to { transform:scaleX(1); } }
