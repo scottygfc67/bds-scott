@@ -12,6 +12,148 @@
   },
   "projects": [
     {
+      "slug": "schoolofthought",
+      "name": "School of Thought NI",
+      "titleLines": [
+        "School of",
+        "Thought NI"
+      ],
+      "category": "Education & learning support / Strabane",
+      "headline": "Bespoke education website + school management platform",
+      "description": "A responsive learning support website with a bespoke administration system for learning areas, timetables, services, news, gallery content and parent communications, plus an integrated payment-management workflow.",
+      "url": "https://www.schoolofthoughtni.com/",
+      "year": "2026",
+      "desktopImage": "/work/schoolofthought-desktop.jpg",
+      "mobileImage": "/work/schoolofthought-mobile.jpg",
+      "features": [
+        {
+          "icon": "globe",
+          "title": "Custom Education Website",
+          "detail": "Learning areas, classes & enquiries"
+        },
+        {
+          "icon": "calendar",
+          "title": "Timetable & Services",
+          "detail": "Manage sessions, categories & service pricing"
+        },
+        {
+          "icon": "file",
+          "title": "Content Management",
+          "detail": "News, articles, gallery & testimonials"
+        },
+        {
+          "icon": "mail",
+          "title": "Communications",
+          "detail": "Consent-based updates & delivery history"
+        },
+        {
+          "icon": "chart",
+          "title": "Payment & Staff Tools",
+          "detail": "Service orders, staff roles & provider integration"
+        }
+      ],
+      "publicCapture": {
+        "desktop": {
+          "path": "/",
+          "output": "schoolofthought-desktop.jpg"
+        },
+        "mobile": {
+          "path": "/",
+          "output": "schoolofthought-mobile.jpg"
+        }
+      },
+      "adminCapture": {
+        "loginUrl": "https://www.schoolofthoughtni.com/admin/login",
+        "storageState": ".portfolio-auth/schoolofthought.json",
+        "screens": [
+          {
+            "id": "learning-areas",
+            "label": "Learning areas & categories",
+            "path": "/admin?section=areas",
+            "output": "schoolofthought-admin-learning-areas.jpg",
+            "published": false,
+            "redactSelectors": [
+              "img"
+            ]
+          },
+          {
+            "id": "timetable",
+            "label": "Class timetable",
+            "path": "/admin?section=classes",
+            "output": "schoolofthought-admin-timetable.jpg",
+            "published": false,
+            "redactSelectors": [
+              "img"
+            ]
+          },
+          {
+            "id": "services",
+            "label": "Service catalogue",
+            "path": "/admin/bookings",
+            "output": "schoolofthought-admin-services.jpg",
+            "published": false,
+            "redactSelectors": [
+              "img"
+            ]
+          }
+        ]
+      },
+      "caseSlug": "school-of-thought-ni",
+      "seoTitle": "Education Website Design & Custom CMS | School of Thought NI",
+      "seoDescription": "Explore Briggs Digital Solutions’ bespoke education website and school management system for School of Thought NI in Strabane, from timetables and content to payment workflows.",
+      "brief": "School of Thought NI provides personalised learning support in Strabane. The brief was to create a clear, reassuring public experience for families and education professionals, while giving staff a practical way to keep learning information, services, class timetables and school updates current without routine developer assistance. The platform also needed a structured route for managing agreed service payments and ongoing support.",
+      "approach": "We built an editorial, responsive website using the school's identity and connected it to a protected administration workspace. The public experience and admin share structured content records rather than relying on duplicate hardcoded pages. Staff can organise learning areas into categories, manage public services and maintain news, articles and gallery content. Payment management uses a separate service and order model with provider-confirmed status, rather than treating a timetable listing as a paid booking.",
+      "publicExperience": "Families can explore learning areas and dedicated service pages, browse the class timetable, read school notices, articles and testimonials, and get in touch about suitable learning support. A separate professional enquiries route serves schools and other education organisations. The timetable is informational rather than a live per-class checkout. Newsletter signup uses a consent-based confirmation flow.",
+      "integrations": "Next.js and TypeScript on Vercel, with Supabase authentication, relational content data and storage. AWS SES and delivery-event handling support the communications system. GoCardless integration is implemented for assessment and agreed service-payment workflows, with live collection gated pending merchant connection and provider acceptance.",
+      "example": "When the school introduces a new learning area, staff can create or select a category, add the area with descriptive content and an appropriate image, and publish it to the public website. The same records power the public learning directory and its detail pages. A new timetable entry, notice or article can be maintained from the administration workspace; eligible published updates can also be selected for subscriber email, subject to consent and delivery configuration.",
+      "outcome": "The school has a single, brand-consistent digital platform through which staff can maintain the website, organise learning services and manage routine communications. The payment-management infrastructure is designed to support the move from an assessment to agreed ongoing support without manually recreating the service information. Live collections and actual production email delivery are not claimed as verified outcomes.",
+      "caseStudy": {
+        "intro": "A dedicated administration workspace supports the school’s public information and day-to-day operations. The system is designed around the school's own learning taxonomy, services and editorial tasks rather than a generic page builder. The isolated acceptance suite documented successful content, authentication and permission tests; production payment and email acceptance remains a separate release gate.",
+        "modules": [
+          {
+            "title": "Learning areas, categories & timetable",
+            "body": "Create and organise learning categories and areas, maintain descriptions and imagery, and manage class dates and times. The public directory uses the shared CMS data and dedicated learning-area pages. Dated classes are informational, with direct enquiries rather than the retired class checkout."
+          },
+          {
+            "title": "Website content & photography",
+            "body": "Manage notices, blog articles, testimonials, gallery uploads, image captions and alt text, and gallery ordering. The founder biography and photo can be updated through an owner-only editor. Publication permissions remain important, especially for images of children."
+          },
+          {
+            "title": "Service catalogue & payment management",
+            "body": "Maintain assessment and ongoing support services, pricing, visibility and service detail pages. Staff can create private payment links for agreed one-off or monthly amounts, and the order model preserves the agreed price and service reference. GoCardless connection and live collection remain gated until acceptance is complete."
+          },
+          {
+            "title": "Subscriber communications",
+            "body": "Manage subscriber contacts and delivery history. Classes, notices and blog updates can trigger optional emails to confirmed, opted-in contacts, with unsubscribe and suppression handling. Transactional payment communications are separate from marketing. Production delivery verification remains outstanding."
+          },
+          {
+            "title": "Protected staff administration",
+            "body": "A shared authenticated admin workspace includes staff roles, invitations and account recovery, with owner-only controls and permission checks. The isolated acceptance suite tested authentication, permissions and core CMS operations against local Supabase."
+          }
+        ],
+        "workflow": [
+          {
+            "title": "Create and organise",
+            "body": "Add learning areas, services, timetable entries or news from the appropriate admin section."
+          },
+          {
+            "title": "Review and publish",
+            "body": "Check content, visibility, image permissions and pricing before saving; choose whether eligible updates should also be sent to subscribers."
+          },
+          {
+            "title": "Keep families informed",
+            "body": "Published records appear on the public website, while staff can manage enquiries, services and agreed payment workflows within the connected platform."
+          }
+        ],
+        "benefit": "The school's digital presence can evolve with its learning programmes. Content updates, structured services and communications are managed in one place, with clear boundaries around staff permissions, privacy and payment-provider readiness."
+      },
+      "sources": [
+        "https://github.com/scottygfc67/schoolofthought/blob/2fdd857586df342c0dd464247dbe1ca6f9b38e15/context/PROJECT_CONTEXT.md",
+        "https://github.com/scottygfc67/schoolofthought/blob/2fdd857586df342c0dd464247dbe1ca6f9b38e15/business/SOT_PRODUCTION_INTEGRATION_AUDIT.md",
+        "https://github.com/scottygfc67/schoolofthought/blob/2fdd857586df342c0dd464247dbe1ca6f9b38e15/app/page.tsx"
+      ]
+    },
+    {
       "slug": "lustra",
       "name": "Lustra Beauty Clinic",
       "titleLines": [
