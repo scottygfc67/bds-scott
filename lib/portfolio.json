@@ -71,9 +71,11 @@
             "label": "Learning areas & categories",
             "path": "/admin?section=areas",
             "output": "schoolofthought-admin-learning-areas.jpg",
-            "published": false,
+            "published": true,
             "redactSelectors": [
-              "img"
+              "img:not(.studio-side__brand img), video, canvas, iframe",
+              "#studio-admin-account, [role=alert]",
+              ".studio-entry-wrapper:not(:has(.studio-status--published)), .studio-entry__description, .studio-area-filter"
             ]
           },
           {
@@ -81,9 +83,11 @@
             "label": "Class timetable",
             "path": "/admin?section=classes",
             "output": "schoolofthought-admin-timetable.jpg",
-            "published": false,
+            "published": true,
             "redactSelectors": [
-              "img"
+              "img:not(.studio-side__brand img), video, canvas, iframe",
+              "#studio-admin-account, [role=alert]",
+              ".studio-entry-wrapper:not(:has(.studio-status--published)), .studio-entry__description"
             ]
           },
           {
@@ -91,9 +95,36 @@
             "label": "Service catalogue",
             "path": "/admin/bookings",
             "output": "schoolofthought-admin-services.jpg",
-            "published": false,
+            "published": true,
             "redactSelectors": [
-              "img"
+              "img:not(.studio-side__brand img), video, canvas, iframe",
+              "#studio-admin-account, [role=alert]",
+              ".studio-content > .studio-records, .studio-content > details",
+              ".sot-payment-record:not(:has(a[href^='/services/'])), .sot-payment-record__heading p, .sot-payment-record__heading > strong"
+            ]
+          },
+          {
+            "id": "content",
+            "label": "Website content management",
+            "path": "/admin?section=notices",
+            "output": "schoolofthought-admin-content.jpg",
+            "published": true,
+            "redactSelectors": [
+              "img:not(.studio-side__brand img), video, canvas, iframe",
+              "#studio-admin-account, [role=alert]",
+              ".studio-entry-wrapper:not(:has(.studio-status--published)), .studio-entry__description"
+            ]
+          },
+          {
+            "id": "communications",
+            "label": "Communications",
+            "path": "/admin/communications",
+            "output": "schoolofthought-admin-communications.jpg",
+            "published": true,
+            "redactSelectors": [
+              "img:not(.studio-side__brand img), video, canvas, iframe",
+              "#studio-admin-account, [role=alert]",
+              ".sot-comms__stats strong, .sot-comms__contacts small, .sot-comms__contact-row, .sot-comms__history-list, .sot-comms__payment-list"
             ]
           }
         ]
