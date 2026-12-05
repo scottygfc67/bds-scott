@@ -62,14 +62,18 @@ export default function WorkPage() {
                     )}
                   </div>
                   <div className={styles.copy}>
-                    <div className={styles.meta}><span>{String(index + 1).padStart(2, "0")}</span><i /><span>{project.year}</span></div>
-                    <p className={styles.category}>{project.category}</p>
-                    <h2>{project.name}</h2>
-                    <h3>{project.headline}</h3>
+                    <div className={styles.projectHeading}>
+                      <div className={styles.meta}><span>{String(index + 1).padStart(2, "0")}</span><i /><span>{project.year}</span></div>
+                      <p className={styles.category}>{project.category}</p>
+                      <h2>{project.name}</h2>
+                      <h3>{project.headline}</h3>
+                    </div>
+                    <div className={styles.projectBody}>
                     <p className={styles.description}>{project.description}</p>
                     <ul className={styles.features}>{project.features.map(feature => <li key={feature.title}>{feature.title} — {feature.detail}</li>)}</ul>
                     <Link href={caseStudyPath(project)} className={styles.button}>Read case study <ArrowUpRight aria-hidden="true" /></Link>
                     <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Visit website <ArrowUpRight aria-hidden="true" /></a>
+                    </div>
                   </div>
                 </article>
               );

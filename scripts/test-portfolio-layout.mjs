@@ -67,6 +67,15 @@ try {
             assert(device.right <= width + 1, `${pathname} at ${width}px crops the right of a ${device.kind} device (${device.right}px)`);
           }
 
+          if (pathname === "/work" && width <= 767) {
+            for (const project of portfolio.projects) {
+              const article = page.locator(`article[id="${project.slug}"]`);
+              const heading = await article.getByRole("heading", { level: 2 }).boundingBox();
+              const firstDevice = await article.locator("[data-device-frame=desktop]").boundingBox();
+              assert(heading && firstDevice && heading.y + heading.height <= firstDevice.y, `${project.name} title must appear above its screenshots at ${width}px`);
+            }
+          }
+
           if (pathname.startsWith("/work/") && width >= 1024) {
             const firstDevice = await page.locator("main [data-device-frame=desktop]").first().boundingBox();
             assert(firstDevice && firstDevice.y < 600, `${pathname} at ${width}px pushes the main visual too far down (${firstDevice?.y}px)`);
