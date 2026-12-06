@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <section className={styles.detailSection}><p className={styles.caseLabel}>04 / Business value</p><h2>What this means for the business.</h2><p>{project.outcome}</p><p>{project.caseStudy.benefit}</p></section>
         </div>
         <section className={styles.detailSection}><h2>Explore more of our work.</h2><div className={styles.related}>{portfolioProjects.filter(item=>item.slug!==project.slug).map(item=><Link key={item.slug} href={caseStudyPath(item)}>{item.name}</Link>)}<Link href="/what-we-build">What we build</Link><Link href="/work">All projects</Link></div></section>
-        <section className={styles.cta}><h2>Let&apos;s build yours<span>.</span></h2><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true"/></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true"/></Link></section>
+        <section className={styles.cta}><h2>Let&apos;s build yours<span>.</span></h2><div className={styles.ctaActions}><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true"/></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true"/></Link></div></section>
       </main>
     </div><SiteFooter/>
   </>;
