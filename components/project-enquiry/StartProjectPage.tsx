@@ -4,6 +4,10 @@ import Link from "next/link";
 import { FormEvent, KeyboardEvent, useRef, useState } from "react";
 import {
   ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  MessageSquareText,
+  Plus,
   ArrowRight,
   Box,
   Check,
@@ -220,15 +224,31 @@ function ChoiceGroup({ name, legend, options, selected, onSelect }: { name: "bud
   return <fieldset className={styles.choiceGroup}><legend>{legend}</legend><div>{options.map((option) => <label className={styles.compactChoice} key={option}><input type="radio" name={name} value={option} checked={selected === option} onChange={() => onSelect(option)} /><span>{option}</span><i aria-hidden="true">{selected === option && <Check />}</i></label>)}</div></fieldset>;
 }
 
-function ProjectIntro() {
+function ProjectIntro({ homepage = false }: { homepage?: boolean }) {
+  const Heading = homepage ? "h2" : "h1";
   return <aside className={styles.intro}>
-    <SectionLabel>START A PROJECT</SectionLabel>
-    <h1><span>TELL US</span><span>WHAT</span><span>YOU’RE</span><span>BUILDING<BlueDot /></span></h1>
-    <p>You don’t need a technical brief. Tell us what you’re trying to achieve and we’ll work out the right solution for your business.</p>
-    <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
-    <div className={styles.preferEmail}><span>Prefer to talk first?</span><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a 30-minute discovery call <ArrowRight aria-hidden="true" /></a></div>
+    <SectionLabel>{homepage ? "05 / START A PROJECT" : "START A PROJECT"}</SectionLabel>
+    <Heading className={styles.contactHeading}><span>LET’S TALK</span><span>ABOUT YOUR</span><span>PROJECT<BlueDot /></span></Heading>
+    <p>Tell us what you’re looking to achieve. Choose a discovery call or send us your project details in your own time.</p>
+    <div className={styles.bookingOption}>
+      <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> 01 / DISCOVERY CALL</div>
+      <h3>Talk it through with us.</h3>
+      <p>Choose a time for a 30-minute conversation about your business, requirements and next steps.</p>
+      <a className={styles.primaryButton} href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a discovery call <ArrowUpRight aria-hidden="true" /></a>
+    </div>
     <div className={styles.preferEmail}><span>Prefer email?</span><a href={CONTACT_EMAIL_HREF}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a></div>
+    <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
   </aside>;
+}
+
+export function ProjectContactSection({ homepage = false }: { homepage?: boolean }) {
+  return <section id="project-form" aria-label="Start a project" className={styles.projectSection}><div className={styles.projectShell}>
+    <ProjectIntro homepage={homepage} />
+    <div className={styles.enquiryOption}>
+      <div className={styles.enquiryIntro}><div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> 02 / PROJECT ENQUIRY</div><h2>Prefer to write to us?</h2><p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p></div>
+      <ProjectForm />
+    </div>
+  </div></section>;
 }
 
 function WhatHappensNext() {
@@ -245,7 +265,7 @@ function ProjectFaq() {
     <div className={styles.faqList}>{faqs.map((faq, index) => {
       const expanded = open === index;
       return <div className={`${styles.faqItem} ${expanded ? styles.faqOpen : ""}`} key={faq.question}>
-        <h3><button type="button" aria-expanded={expanded} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(expanded ? null : index)}><span>{faq.question}</span><i aria-hidden="true">{expanded ? <X /> : <span>+</span>}</i></button></h3>
+        <h3><button type="button" aria-expanded={expanded} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(expanded ? null : index)}><span>{faq.question}</span><i aria-hidden="true">{expanded ? <X aria-hidden="true" /> : <Plus aria-hidden="true" />}</i></button></h3>
         <div className={styles.faqAnswer} id={`faq-answer-${index}`}><div><p>{faq.answer}</p></div></div>
       </div>;
     })}</div>
@@ -256,7 +276,7 @@ export function StartProjectPage() {
   return <div className={styles.page}>
     <LightSiteHeader active="start-a-project" />
     <main>
-      <section id="project-form" className={styles.projectSection}><div className={styles.projectShell}><ProjectIntro /><ProjectForm /></div></section>
+      <ProjectContactSection />
       <WhatHappensNext />
       <ProjectFaq />
     </main>
