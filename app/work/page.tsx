@@ -30,7 +30,7 @@ export default function WorkPage() {
             {portfolioProjects.map((project, index) => {
               const adminScreens = publishedAdminScreens(project).slice(0, 1);
               return (
-                <article className={styles.project} key={project.slug} id={project.slug}>
+                <article className={styles.project+(index%2===0?" "+styles.darkBand:"")} key={project.slug} id={project.slug}>
                   <div className={styles.visual}>
                     <span className={styles.visualLabel}>01 / Public website</span>
                     <div className={styles.publicDevices}>
