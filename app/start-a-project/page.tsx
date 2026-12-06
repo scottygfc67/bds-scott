@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Start a Project",
-  description: "Tell Briggs Digital Solutions what you’re building and we’ll help define the right website, management system or digital solution.",
+  description: "Book a discovery call or send a project enquiry to Briggs Digital Solutions. Discuss your website, custom software or business management system.",
   path: "/start-a-project",
 });
 
