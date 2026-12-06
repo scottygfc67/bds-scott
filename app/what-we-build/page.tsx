@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
+import { SeoDirectory } from "@/components/seo/SeoDirectory";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { WhatWeBuildPage } from "@/components/what-we-build/WhatWeBuildPage";
@@ -18,6 +19,7 @@ export default function Page() {
       <LightSiteHeader active="what-we-build" compact />
       <WhatWeBuildPage />
       <WebsiteAdminDemo />
+      <SeoDirectory />
     </div>
     <SiteFooter />
   </>;
