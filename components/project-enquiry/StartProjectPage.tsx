@@ -1,5 +1,6 @@
 "use client";
 
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Link from "next/link";
 import { FormEvent, KeyboardEvent, useRef, useState } from "react";
 import {
@@ -30,7 +31,7 @@ import {
   ProjectEnquiry,
   timelineOptions,
 } from "@/lib/project-enquiry";
-import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, DISCOVERY_CALL_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF } from "@/lib/site";
 import { processSteps } from "@/lib/landing-content";
 import styles from "./StartProjectPage.module.css";
 
@@ -234,7 +235,7 @@ function ProjectIntro({ homepage = false }: { homepage?: boolean }) {
       <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> 01 / DISCOVERY CALL</div>
       <h3>Talk it through with us.</h3>
       <p>Choose a time for a 30-minute conversation about your business, requirements and next steps.</p>
-      <a className={styles.primaryButton} href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a discovery call <ArrowUpRight aria-hidden="true" /></a>
+      <DiscoveryCallLink className={styles.primaryButton}>Book a discovery call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
     </div>
     <div className={styles.preferEmail}><span>Prefer email?</span><a href={CONTACT_EMAIL_HREF}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a></div>
     <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
