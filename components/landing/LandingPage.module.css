@@ -564,3 +564,12 @@
  .projectCopy > p { display:block; }
  .featureItem:nth-child(5) { display:flex; }
 }
+
+/* Single semantic hero title; breakpoint-only line breaks preserve the original layout. */
+.heroSemanticTitle { display: block; animation: lineReveal .65s cubic-bezier(.22,1,.36,1) .22s both; }
+.mobileHeroBreak { display: none; }
+.desktopHeroBreak { display: initial; }
+@media (max-width: 767px) {
+  .mobileHeroBreak { display: initial; }
+  .desktopHeroBreak { display: none; }
+}
