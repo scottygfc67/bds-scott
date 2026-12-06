@@ -1,5 +1,6 @@
 "use client";
 
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -25,7 +26,6 @@ import {
 import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
-import { DISCOVERY_CALL_URL } from "@/lib/site";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -61,7 +61,7 @@ function Reveal({ children, className = "", delay = 0, amount = 0.18 }: { childr
 }
 
 function BookingLink({ className = "", children = "Book a Call" }: { className?: string; children?: React.ReactNode }) {
-  return <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={`${styles.primaryButton} ${className}`}><span>{children}</span><ArrowUpRight aria-hidden="true" /></a>;
+  return <DiscoveryCallLink className={`${styles.primaryButton} ${className}`}><span>{children}</span><ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>;
 }
 
 function LandingHeader() {
@@ -109,7 +109,7 @@ function LandingHeader() {
               <span>0{index + 1}</span>{item.label}<ArrowRight aria-hidden="true" />
             </Link>
           ))}
-          <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>{String(navItems.length+1).padStart(2,"0")}</span>Book a Call<ArrowUpRight aria-hidden="true" /></a>
+          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>{String(navItems.length+1).padStart(2,"0")}</span>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </nav>
       </div>
     </motion.header>

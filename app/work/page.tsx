@@ -1,3 +1,4 @@
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +7,6 @@ import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { portfolioProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import { createPageMetadata } from "@/lib/seo";
-import { DISCOVERY_CALL_URL } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = createPageMetadata({
@@ -82,7 +82,7 @@ export default function WorkPage() {
           </div>
           <section className={styles.cta}>
             <h2>Let&apos;s build yours<span>.</span></h2>
-            <div className={styles.ctaActions}><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true" /></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true" /></Link></div>
+            <div className={styles.ctaActions}><DiscoveryCallLink className={styles.button}>Book a call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true" /></Link></div>
           </section>
         </main>
       </div>

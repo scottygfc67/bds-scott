@@ -1,0 +1,39 @@
+/* Native modal: top-layer focus management, no global third-party script. */
+.dialog { position:fixed; inset:0; margin:auto; padding:0; border:1px solid var(--line-dark); border-radius:12px; background:var(--surface-paper-bright); color:var(--ink); width:min(1120px,calc(100% - 40px)); max-width:none; max-height:calc(100dvh - 40px); overflow:auto; overscroll-behavior:contain; box-shadow:0 25px 100px rgba(0,0,0,.38); }
+.dialog::backdrop { background:rgba(11,13,14,.82); backdrop-filter:blur(5px); }
+:global(html:has(dialog[data-booking-modal][open])), :global(body:has(dialog[data-booking-modal][open])) { overflow:hidden; }
+.shell { display:flex; flex-direction:column; min-width:0; }
+.header { position:relative; background:var(--surface-charcoal); color:var(--text-on-dark); padding:24px 72px 24px 30px; border-bottom:3px solid var(--blue); }
+.logo { display:block; width:145px; height:auto; margin-bottom:18px; }
+.label { display:flex; align-items:center; gap:8px; color:var(--accent-on-dark); font-size:11px; letter-spacing:.12em; font-weight:600; margin:0 0 8px; }
+.header h2 { font-family:var(--font-display),Arial,sans-serif; font-size:clamp(26px,3.5vw,44px); font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); margin:0 0 10px; }
+.header h2 span { color:var(--accent-on-dark); }
+.summary { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text-muted-dark); line-height:1.5; margin:0; }
+.summary svg { flex:none; }
+.close { position:absolute; top:20px; right:20px; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--line-dark); border-radius:2px; color:var(--text-on-dark); background:transparent; cursor:pointer; }
+.close:hover { background:rgba(255,255,255,.12); }
+.close:focus-visible { outline-color:var(--accent-on-dark); }
+.calendar { min-width:0; background:var(--surface-paper-bright); }
+.calendar iframe { display:block; width:100%; height:clamp(520px,65dvh,760px); min-width:0; border:0; }
+.footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; padding:15px 24px; border-top:1px solid var(--line-light); color:var(--text-muted-light); font-size:12px; }
+.footer a { color:var(--accent-on-light); text-decoration:underline; text-underline-offset:3px; }
+.footer > a { display:inline-flex; gap:6px; align-items:center; font-weight:600; }
+@media(max-width:600px) {
+ .dialog { width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
+ .header { padding:18px 62px 18px 18px; }
+ .logo { width:120px; margin-bottom:12px; }
+ .close { top:14px; right:12px; }
+ .header h2 { font-size:27px; }
+ .summary { font-size:12px; }
+ .calendar iframe { height:max(570px,calc(100dvh - 230px)); }
+ .footer { padding:14px 18px max(14px,env(safe-area-inset-bottom)); }
+}
+
+/* Keep dismissal and fallback visible while Calendly scrolls inside its own frame. */
+.dialog { height:min(940px,calc(100dvh - 40px)); overflow:hidden; }
+.shell { height:100%; }
+.header,.footer { flex:none; }
+.calendar { flex:1; min-height:0; }
+.calendar iframe { height:100%; }
+@media(max-width:600px){ .dialog { height:100dvh; } .header { padding-block:14px; } .logo { margin-bottom:8px; } .footer { gap:6px; font-size:11px; } }
+@media(max-height:480px){ .dialog[open] { overflow:auto; } .shell { height:auto; } .calendar iframe { height:570px; } }
