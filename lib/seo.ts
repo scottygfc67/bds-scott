@@ -4,9 +4,9 @@ export const SITE_NAME = "Briggs Digital Solutions";
 export const SITE_ORIGIN = "https://briggsdigitalsolutions.com";
 export const SITE_URL = new URL(SITE_ORIGIN);
 
-export const DEFAULT_TITLE = "Briggs Digital Solutions | Websites That Do More";
+export const DEFAULT_TITLE = "Web Design Belfast & Northern Ireland | Briggs Digital Solutions";
 export const DEFAULT_DESCRIPTION =
-  "Design-led websites, management systems and digital tools built around how your business actually works. Based in Belfast, working across the UK and Ireland.";
+  "Belfast web design and development agency building bespoke websites, custom software and business management systems across Northern Ireland, the UK and Ireland.";
 
 export const SOCIAL_IMAGE = {
   url: "/og-image.png",
