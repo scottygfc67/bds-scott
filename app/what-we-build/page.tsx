@@ -18,7 +18,7 @@ export default function Page() {
     <div className={styles.canvas}>
       <LightSiteHeader active="what-we-build" compact />
       <WhatWeBuildPage />
-      <WebsiteAdminDemo />
+      <WebsiteAdminDemo dark />
       <SeoDirectory />
     </div>
     <SiteFooter />
