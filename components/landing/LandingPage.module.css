@@ -573,3 +573,23 @@
   .mobileHeroBreak { display: initial; }
   .desktopHeroBreak { display: none; }
 }
+
+/* Expanded footer: preserve the Belfast signature, provide real navigation. */
+.footerTop { display:flex; justify-content:space-between; align-items:center; gap:28px; }
+.footerBooking { display:inline-flex; align-items:center; justify-content:space-between; gap:24px; padding:16px 20px; background:var(--blue); color:white; font-size:14px; font-weight:650; border-radius:var(--radius-button); flex-shrink:0; min-height:48px; }
+.footerBooking:hover { background:var(--blue-hover); }
+.footerBooking svg { width:19px; height:19px; flex:none; }
+.footerDirectory { display:grid; grid-template-columns:1.3fr 1fr 1.15fr .9fr; gap:32px; border-top:1px solid var(--line-dark); padding:32px 0 48px; }
+.footerGroup { min-width:0; }
+.footerGroup h2 { margin:0 0 18px; font-size:11px; line-height:1.4; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:#aab7ff; }
+.footerGroup ul { margin:0; padding:0; list-style:none; display:grid; gap:13px; }
+.footerGroup a { display:inline-block; font-size:14px; line-height:1.5; color:var(--text-on-dark); text-underline-offset:4px; }
+.footerGroup a:hover,.footerGroup a:focus-visible { text-decoration:underline; }
+.footerContact > a { min-width:0; }
+.footerContact > a span { overflow-wrap:anywhere; }
+.footerContact svg { flex-shrink:0; }
+.footerBottom { border-top:1px solid var(--line-dark); padding-top:20px; flex-wrap:wrap; gap:16px; }
+.footerBottom nav { flex-wrap:wrap; }
+@media(max-width:1000px) { .footerDirectory { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px; } }
+@media(max-width:767px) { .footerTop { align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:24px; } .footerTop .footerSignoff { padding-bottom:0; } .footerBooking { min-height:48px; } .footerDirectory { gap:30px 20px; padding:26px 0 38px; } .footerGroup h2 { margin-bottom:14px; } .footerGroup ul { gap:12px; } .footerGroup a { font-size:13px; } }
+@media(max-width:340px) { .footerDirectory { grid-template-columns:1fr; } }
