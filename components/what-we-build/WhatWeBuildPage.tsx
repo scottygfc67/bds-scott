@@ -1,5 +1,6 @@
 "use client";
 
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import { motion } from "motion/react";
 import {
@@ -19,7 +20,6 @@ import {
   ShoppingBag,
   Users,
 } from "lucide-react";
-import { DISCOVERY_CALL_URL } from "@/lib/site";
 import styles from "./WhatWeBuildPage.module.css";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -62,7 +62,7 @@ function Reveal({ children, className = "", delay = 0, amount = .14 }: { childre
 }
 
 function PrimaryLink({ children }: { children: React.ReactNode }) {
-  return <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}><span>{children}</span><ArrowRight aria-hidden="true" /></a>;
+  return <DiscoveryCallLink className={styles.primaryButton}><span>{children}</span><ArrowRight aria-hidden="true" /></DiscoveryCallLink>;
 }
 
 function HeroSystemStack() {
