@@ -17,10 +17,12 @@ Intro: Custom-built websites for businesses across Northern Ireland, the UK and 
 6. Annual website costs: explain £120 annual renewal scope once agreed; answer hosting, domains, ownership, support and cancellation truthfully. Maintenance cost search cluster supports separate guide later.
 7. FAQs: what affects price, what is included, can I edit my website, booking/e-commerce costs, ownership/renewals. Actual questions are editorial hypotheses, not claimed search-volume findings.
 8. CTA: existing /start-a-project enquiry, until real Calendly link and booking verification available. Label accurately, no fake scheduling.
-## Reference candidates (first batch, not approved)
+## Owner-approved direction (2026-12-06)
+A (Poch) for horizontal packages; D (Serge Studios, https://www.awwwards.com/inspiration/pricing-serge-studios) for vertical/editorial custom offerings. Reinterpret using Briggs tokens, not copy. Interactive generic website/admin demo: editable name, headline, introduction, service and price, explicit publish/reset, browser-local state. Calculator shares package data; unknown scopes are custom quote.
+## Reference candidates (earlier research)
 A — Poch via Unsection: https://www.unsection.com/section/poch-service-pricing-design — observed preview https://unsection.b-cdn.net/unsection/Poch%20Service%20Pricing%20Design.webp ; bold tier prices, contrast and short checklists; avoid irregular card heights and copying brand.
 B — BoldCreatives via Awwwards: https://www.awwwards.com/inspiration/pricing-section-boldcreatievs-agency — observed preview https://assets.awwwards.com/awards/element/2024/03/6606d0e421790460439614.jpg ; pale editorial comparison with blue actions and consistent columns; no SaaS-style monthly claims.
 C — Studio Nord/Lambda: https://astro.build/themes/details/lambda-minimal-template/ — observed preview (search image crop): restrained editorial typography, tier labels and thin borders; retain Briggs type and accent, not orange or serif.
 D — Collabas Dribbble: https://dribbble.com/shots/27716691-Agency-Pricing-Section-Web-Design-Service-Packages — text-observed, exact image not captured; scope/timing/price arrangement.
 Commercial comparison: https://nivo.co.uk/web-design-packages/ (text observed: inclusions and price drivers); https://nivo.co.uk/website-cost-calculator/ (tool intent), https://webdesignni.com/website-pricing/ (local comparison). No competitor prices copied.
-Need owner selection of section approach and actual visual contract, then responsive QA. Scope, normal price, VAT, renewals, deadline and booking provider not approved. No code for new pricing route yet.
+Implemented draft pricing route, reusable styles, demo, shared package data and calculator route. No timer or promotional discount activated. Scope, normal price, VAT, renewals, deadline and booking provider still need confirmation before release. Responsive QA pending.
