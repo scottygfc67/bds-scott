@@ -82,7 +82,7 @@ export default function WorkPage() {
           </div>
           <section className={styles.cta}>
             <h2>Let&apos;s build yours<span>.</span></h2>
-            <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true" /></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true" /></Link>
+            <div className={styles.ctaActions}><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true" /></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true" /></Link></div>
           </section>
         </main>
       </div>
