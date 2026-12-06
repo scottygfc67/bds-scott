@@ -11,7 +11,7 @@
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--ink); }
 .card { padding:clamp(23px,3vw,44px); display:flex; flex-direction:column; gap:20px; min-width:0; }
 .card + .card { border-left:1px solid var(--ink); }
-.cardDark { background:var(--ink); color:var(--paper); }
+.cardDark { background:var(--dark-deep); color:var(--paper); }
 .index { font-size:12px; letter-spacing:.13em; font-weight:700; color:var(--blue); }
 .cardDark .index { color:#aab7ff; }
 .card h2 { font:800 clamp(22px,2.6vw,38px)/1 var(--font-display),Arial,sans-serif; letter-spacing:-.035em; margin:0; }
@@ -48,7 +48,7 @@
 .faq p { line-height:1.6; max-width:780px; }
 .demoGrid { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); gap:14px; align-items:stretch; }
 .demoPanel { background:var(--paper-bright); border:1px solid var(--line-light); min-width:0; }
-.demoBar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; background:var(--ink); color:white; font-size:12px; font-weight:700; }
+.demoBar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; background:var(--dark-deep); color:white; font-size:12px; font-weight:700; }
 .demoForm { padding:22px; display:grid; gap:14px; }
 .field { display:grid; gap:6px; font-size:13px; font-weight:700; }
 .field input,.field textarea,.field select { width:100%; min-width:0; padding:12px; border:1px solid var(--line-light); background:white; color:var(--ink); border-radius:2px; font:inherit; font-weight:400; }
@@ -63,7 +63,7 @@
 .previewService { display:flex; justify-content:space-between; gap:12px; padding-top:14px; border-top:1px solid var(--line-light); }
 .calc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); border:1px solid var(--ink); }
 .calcForm { padding:clamp(22px,4vw,45px); display:grid; gap:20px; }
-.calcResult { background:var(--ink); color:var(--paper); padding:clamp(22px,4vw,45px); display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+.calcResult { background:var(--dark-deep); color:var(--paper); padding:clamp(22px,4vw,45px); display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
 .calcResult h2,.calcResult p { margin:0; }
 .calcResult .price { white-space:normal; }
 .option { display:flex; align-items:flex-start; gap:10px; padding:13px 0; border-bottom:1px solid var(--line-light); }
@@ -122,7 +122,7 @@
 .dark .demoPanel :focus-visible { outline-color:var(--accent-on-light); }
 .dark :focus-visible,.cardDark :focus-visible,.calcResult :focus-visible { outline-color:var(--accent-on-dark); }
 .card { background:var(--surface-paper-bright); }
-.cardDark,.calcResult { background:var(--ink); color:var(--text-on-dark); }
+.cardDark,.calcResult { background:var(--dark-deep); color:var(--text-on-dark); }
 .calcForm { background:var(--surface-paper-bright); color:var(--ink); }
 .calcResult .note { color:var(--text-muted-dark); }
 .calcResult .textLink { color:var(--accent-on-dark); }
