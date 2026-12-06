@@ -54,3 +54,6 @@
   .header { animation: none; }
   .mobileMenu, .mobileMenu nav { transition: none; }
 }
+
+@media(min-width:901px) { .desktopNav,.compact .desktopNav { gap:clamp(14px,1.8vw,30px); } .header,.compact { gap:clamp(16px,2vw,38px); } .headerCta { white-space:nowrap; } }
+@media(max-width:900px) { .mobileMenu { align-items:flex-start; } .mobileMenu nav { margin-block:auto; } .mobileMenu a { padding-block:clamp(13px,2.5vh,22px); } }
