@@ -14,7 +14,7 @@ export function potentialSchemes(v:GrantInputs):string[] {
  const hits:string[]=[];
  if(v.age==="18-30"&&v.barrier&&v.ownership&&v.bank&&v.project!=="software") {
   if(v.stage==="early") hits.push("swef-start");
-  if(v.stage==="young"||v.stage==="early") hits.push("swef-business");
+  if(v.stage==="young") hits.push("swef-business");
  }
  if(v.invest&&v.project==="software") hits.push("invest-ni");
  return hits;
@@ -24,6 +24,7 @@ export function illustration(scheme:string,cost:number) {
  if(scheme==="rural"&&(cost<1000||cost>30000))return null;
  if(scheme==="swef-start"&&cost>2000)return null;
  if(scheme==="swef-business"&&cost>10000)return null;
+ if(!["go-succeed","rural","swef-start","swef-business"].includes(scheme))return null;
  const amount=scheme==="rural"?Math.min(cost*.5,7500):scheme==="go-succeed"?Math.min(cost*.5,4000):scheme==="swef-start"?Math.min(cost,500):Math.min(cost,2000);
  return {amount,contribution:cost-amount};
 }

@@ -11,6 +11,7 @@ const footerGroups = [
     { label: "Bespoke software development", href: "/bespoke-software-development" },
     { label: "Bespoke CMS development", href: "/custom-cms-development" },
     { label: "Course management software", href: "/solutions/course-management" },
+    { label: "E-commerce web design", href: "/ecommerce-web-design" },
   ] },
   { heading: "Industries", links: [
     { label: "Construction", href: "/industries/construction" },
@@ -18,11 +19,18 @@ const footerGroups = [
     { label: "Aesthetic clinics", href: "/industries/aesthetics" },
     { label: "Schools & education", href: "/industries/education" },
     { label: "Musicians", href: "/industries/musicians" },
+    { label: "Plumbers", href: "/industries/plumbers" },
+    { label: "Electricians", href: "/industries/electricians" },
+    { label: "Roofers", href: "/industries/roofers" },
+    { label: "All industries", href: "/what-we-build#services-and-industries" },
   ] },
   { heading: "Pricing & resources", links: [
     { label: "Website design packages", href: links.pricing },
     { label: "Website cost guide", href: "/guides/website-design-cost" },
     { label: "Website cost calculator", href: "/website-cost-calculator" },
+    { label: "Northern Ireland business grants", href: "/business-grants" },
+    { label: "Website maintenance costs", href: "/guides/website-maintenance-cost" },
+    { label: "E-commerce website costs", href: "/guides/ecommerce-website-cost" },
   ] },
   { heading: "Briggs", links: [
     { label: "What we build", href: links.whatWeBuild },

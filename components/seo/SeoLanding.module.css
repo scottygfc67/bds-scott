@@ -131,3 +131,27 @@
 .calcResult .label::before { background:var(--accent-on-dark); }
 .sectionTitle span,.heading span { color:var(--accent-on-light); }
 .dark .sectionTitle span,.dark .heading span { color:var(--accent-on-dark); }
+
+/* Funding directory: editorial rows, not a collection of generic cards. */
+.grantDirectory { border-top:1px solid var(--line-dark); margin-top:32px; }
+.grantEntry { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(24px,5vw,80px); padding:clamp(28px,4vw,54px) 0; border-bottom:1px solid var(--line-dark); }
+.grantEntry h3 { font-family:var(--font-display),Arial,sans-serif; font-size:clamp(25px,3vw,40px); font-weight:var(--type-heading-weight); line-height:var(--type-heading-leading); margin:12px 0; }
+.grantEntry p { margin:0 0 12px; line-height:var(--type-body-leading); color:var(--text-muted-dark); }
+.grantEntry .grantStatus { display:flex; align-items:center; gap:8px; color:var(--accent-on-dark); font-size:13px; font-weight:600; }
+.grantAmount { display:block; font-family:var(--font-display); font-weight:650; font-size:clamp(24px,3vw,38px); }
+.fundingGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; margin-top:32px; }
+.fundingPanel { background:var(--surface-paper-bright); color:var(--ink); padding:clamp(20px,3vw,40px); min-width:0; border-radius:2px; }
+.fundingPanel h3 { display:flex; align-items:center; gap:12px; font-family:var(--font-display); font-size:clamp(23px,2.4vw,34px); font-weight:650; line-height:1.2; margin:0 0 20px; }
+.fundingPanel h3 svg { color:var(--accent-on-light); flex:none; }
+.fundingForm { display:grid; gap:14px; margin-top:20px; }
+.fundingPanel .textLink { color:var(--accent-on-light); }
+.fundingPanel :focus-visible { outline-color:var(--accent-on-light); }
+.fundingResult { margin-top:24px; padding:18px; border-left:3px solid var(--blue); background:var(--surface-paper); }
+.fundingResult p { margin:10px 0; }
+.fundingEstimate { margin:22px 0; background:var(--surface-charcoal); color:var(--text-on-dark); padding:24px; display:grid; gap:8px; }
+.fundingEstimate span,.fundingEstimate small { color:var(--text-muted-dark); }
+.fundingEstimate strong { font-family:var(--font-display); font-size:clamp(30px,4vw,52px); line-height:1.1; font-weight:650; }
+.directorySection { margin-top:44px; }
+.directorySection h3 { font-family:var(--font-display); font-size:clamp(25px,3vw,42px); font-weight:650; margin:0 0 16px; }
+.directorySection .row h4 { font-size:20px; font-weight:600; line-height:1.25; margin:0; }
+@media(max-width:900px){ .fundingGrid,.grantEntry { grid-template-columns:1fr; } }

@@ -1,4 +1,5 @@
 // Semrush UK keyword mapping and page briefs: docs/seo/KEYWORD_PAGE_MAPPING.csv.
+import { phaseTwoPages } from "./seo-phase-two";
 export type SeoPage = { path: `/${string}`; title:string; description:string; label:string; heading:string; intro:string; cta:string; whyTitle:string; why:string[]; features:[string,string][]; proof:{name:string;slug:string;image:string;alt:string;description:string}[]; approachTitle:string; approach:string[]; faq:[string,string][]; related:string[]; demo?:boolean };
 export const seoPages: SeoPage[] = [
   {
@@ -135,6 +136,9 @@ export const seoPages: SeoPage[] = [
     ],
     "related": [
       "/industries/construction",
+      "/industries/plumbers",
+      "/industries/electricians",
+      "/industries/roofers",
       "/small-business-web-design",
       "/pricing"
     ]
@@ -288,7 +292,10 @@ export const seoPages: SeoPage[] = [
     "related": [
       "/pricing",
       "/website-cost-calculator",
-      "/industries/tradesmen"
+      "/industries/tradesmen",
+      "/business-grants",
+      "/industries/startups",
+      "/ecommerce-web-design"
     ],
     "demo": true
   },
@@ -358,6 +365,8 @@ export const seoPages: SeoPage[] = [
     "related": [
       "/small-business-web-design",
       "/custom-cms-development",
+      "/industries/beauty-salons",
+      "/industries/dentists",
       "/pricing"
     ]
   },
@@ -644,6 +653,7 @@ export const seoPages: SeoPage[] = [
       "/small-business-web-design",
       "/pricing"
     ]
-  }
+  },
+  ...phaseTwoPages
 ];
 export function seoPage(path:string): SeoPage { const page=seoPages.find(p=>p.path===path); if(!page) throw new Error("Unknown SEO page: "+path); return page; }

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Calculator, ClipboardCheck } from "lucide-react";
 import { grants, potentialSchemes, illustration, type GrantInputs } from "@/lib/business-grants";
-import { formatGBP } from "@/lib/pricing";
+const formatGBP = (value:number)=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:2}).format(value);
 import styles from "./SeoLanding.module.css";
 const defaults:GrantInputs={ni:false,age:"unknown",stage:"unknown",barrier:false,ownership:false,bank:false,project:"website",rural:false,mentoring:false,invest:false};
 export function GrantTools(){
@@ -10,19 +10,19 @@ export function GrantTools(){
  const [checked,setChecked]=useState(false);
  const [scheme,setScheme]=useState("go-succeed");
  const [cost,setCost]=useState("1000");
- const change=<K extends keyof GrantInputs>(key:K,value:GrantInputs[K])=>{setV(old=>({...old,[key]:value}));setChecked(false);};
+ const change=<K extends keyof GrantInputs,>(key:K,value:GrantInputs[K])=>{setV(old=>({...old,[key]:value}));setChecked(false);};
  const matches=potentialSchemes(v);
  const example=illustration(scheme,Number(cost));
  return <section id="funding-tools" className={styles.section+" "+styles.dark}><div className={styles.wrap}>
- <p className={styles.label}>02 / Explore your options</p><h2 className={styles.sectionTitle}>Check your circumstances<span>.</span></h2><p className={styles.intro}>A first-pass guide only. Your answers stay in this browser session and are not submitted to Briggs or a funder.</p>
+ <p className={styles.label}>02 / Explore your options</p><h2 className={styles.sectionTitle}>Check your circumstances<span>.</span></h2><p className={styles.intro}>A first-pass guide only. Your answers stay on this page and are not submitted to Briggs or a funder.</p>
  <div className={styles.fundingGrid}>
  <div className={styles.fundingPanel}><h3><ClipboardCheck aria-hidden="true"/> Funding checker</h3>
  <form className={styles.fundingForm} onSubmit={e=>{e.preventDefault();setChecked(true);}}>
- <label className={styles.option}><input type="checkbox" checked={v.ni} onChange={e=>change("ni",e.target.checked)}/> <span>I live or operate in Northern Ireland</span></label>
+ <label className={styles.option}><input type="checkbox" checked={v.ni} onChange={e=>change("ni",e.target.checked)}/> <span>I live in Northern Ireland</span></label>
  <label className={styles.field}>Your age range<select value={v.age} onChange={e=>change("age",e.target.value)}><option value="unknown">Select an age range</option><option value="18-30">18–30</option><option value="other">Other</option></select></label>
- <label className={styles.field}>Business stage<select value={v.stage} onChange={e=>change("stage",e.target.value)}><option value="unknown">Select a stage</option><option value="early">Pre-revenue / under £500 monthly revenue</option><option value="young">Trading less than 2.5 years</option><option value="established">Established (2.5 years or more)</option></select></label>
+ <label className={styles.field}>Business stage<select value={v.stage} onChange={e=>change("stage",e.target.value)}><option value="unknown">Select a stage</option><option value="early">Pre-revenue / under £500 monthly revenue</option><option value="young">Trading less than 2.5 years (and at least £500 monthly revenue)</option><option value="established">Established (2.5 years or more)</option></select></label>
  <label className={styles.field}>Project<select value={v.project} onChange={e=>change("project",e.target.value)}><option value="website">Business website</option><option value="booking">Website with booking</option><option value="ecommerce">E-commerce website</option><option value="software">Custom business software</option></select></label>
- {([["barrier","Financial barriers to investing in the business"],["ownership","I am the sole or majority owner"],["bank","Business bank account in place or planned"],["rural","Trading rural business"],["mentoring","Receiving Go Succeed mentoring"],["invest","Existing Invest NI client"]] as const).map(([key,label])=><label className={styles.option} key={key}><input type="checkbox" checked={v[key]} onChange={e=>change(key,e.target.checked)}/><span>{label}</span></label>)}
+ {([["barrier","Financial barriers to investing in the business"],["ownership","I am the sole or majority owner"],["bank","Business bank account in place"],["rural","Trading rural business"],["mentoring","Receiving Go Succeed mentoring"],["invest","Existing Invest NI client"]] as const).map(([key,label])=><label className={styles.option} key={key}><input type="checkbox" checked={v[key]} onChange={e=>change(key,e.target.checked)}/><span>{label}</span></label>)}
  <button className={styles.button} type="submit">Check possible routes <ArrowUpRight size={18} aria-hidden="true"/></button>
  </form>
  {checked&&<div className={styles.fundingResult} role="status"><strong>{matches.length?"Routes worth exploring":"No ongoing route identified from these answers"}</strong>{matches.map(id=>{const g=grants.find(g=>g.id===id)!;return <p key={id}><a className={styles.textLink} href={g.source} target="_blank" rel="noopener noreferrer">{g.name}</a> — check all criteria directly.</p>})}{v.ni&&v.mentoring&&<p>Go Succeed: previous grant round is closed; ask your mentor about future calls.</p>}{v.ni&&v.rural&&v.project==="ecommerce"&&<p>Rural grant: previous round covered transactional websites; applications are closed.</p>}<p>Not an eligibility decision. Residence, sector, ownership, actual trading age, spend and bank-account rules still need checking. Other support may exist.</p></div>}
