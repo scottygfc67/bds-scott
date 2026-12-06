@@ -43,7 +43,7 @@
 .section { position: relative; }
 .lightSection { background: var(--paper-bright); color: var(--ink); }
 .darkSection { background: var(--dark); color: var(--text-on-dark); }
-.bigIdea { background: var(--dark-deep); }
+.bigIdea { background: #090b0c; }
 .sectionInner { padding-top: clamp(88px,8vw,140px); padding-bottom: clamp(88px,8vw,140px); }
 .bigIdeaGrid, .capabilityGrid { display: grid; grid-template-columns: minmax(280px,38%) minmax(0,62%); gap: clamp(42px,5vw,92px); align-items: center; }
 .bigIdeaGrid { grid-template-columns: minmax(300px,42%) minmax(0,58%); }
