@@ -127,19 +127,17 @@ function HeroSection() {
       <LandingHeader />
       <div className={styles.heroContent}>
         <motion.div className={styles.heroEyebrow} initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.15 }}>
-          Belfast based <span>/</span> Working worldwide <i aria-hidden="true" />
+          Belfast, Northern Ireland <span>/</span> UK &amp; Ireland <i aria-hidden="true" />
         </motion.div>
         <h1 className={styles.heroTitle}>
           <span className={styles.heroSemanticTitle}>
-            WE BUILD<br />{" "}
-            WEBSITES<br className={styles.mobileHeroBreak} />{" "}
-            THAT<br className={styles.desktopHeroBreak} />{" "}
-            DO<br className={styles.mobileHeroBreak} />{" "}
+            WEB DESIGN<br />{" "}
+            THAT DOES<br />{" "}
             MORE<span className={styles.blueDot}>.</span>
           </span>
         </h1>
         <motion.p className={styles.heroCopy} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.48, ease: easing }}>
-          Belfast web design and development. Bespoke websites, web applications and digital systems built around what your business actually needs.
+          We’re a Belfast web design and development agency building bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.
         </motion.p>
         <motion.div className={styles.heroActions} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.58, ease: easing }}>
           <PrimaryLink href={links.startProject}>Start a Project</PrimaryLink>
