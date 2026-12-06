@@ -2,12 +2,12 @@
 
 :root {
   --paper: #f4f2ed; --paper-bright: #faf9f5; --ink: #111111; --ink-soft: #20201f;
-  --dark: #121211; --dark-deep: #0b0d0e; --blue: #4160fd; --blue-hover: #3150f5;
+  --dark: var(--dark-deep); --dark-deep: #0b0d0e; --blue: #4160fd; --blue-hover: #3150f5;
   --blue-soft: rgba(65, 96, 253, 0.1); --text-on-dark: #f7f6f2; --text-muted-dark: #b8b8b5;
   --text-muted-light: #66686b; --line-light: rgba(17, 17, 17, 0.22); --line-dark: rgba(255, 255, 255, 0.26);
   /* Industrial Editorial surface roles. Light and dark text are paired intentionally. */
   --surface-paper: var(--paper); --surface-paper-bright: var(--paper-bright);
-  --surface-charcoal: var(--dark); --surface-charcoal-deep: #090b0c;
+  --surface-charcoal: var(--dark-deep); --surface-charcoal-deep: var(--dark-deep);
   --accent-on-dark: #aab7ff; --accent-on-light: var(--blue-hover);
   --page-gutter: clamp(22px, 4vw, 72px); --content-max: 1680px; --radius-card: 16px; --radius-button: 2px;
   /* Industrial Editorial: hierarchy is driven by role, not maximum weight. */
