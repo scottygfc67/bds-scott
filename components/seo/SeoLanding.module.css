@@ -84,3 +84,24 @@
 .directoryGrid a:hover { color:var(--blue-hover); }
 @media(max-width:1000px){ .directoryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px){ .directoryGrid { grid-template-columns:1fr; } .heading { overflow-wrap:break-word; } }
+
+/* Shared, non-sticky offer strip: a genuine campaign deadline, not a session timer. */
+.offerBar { background:var(--ink); color:var(--paper); border-bottom:3px solid var(--blue); }
+.offerInner { width:100%; max-width:var(--content-max); margin-inline:auto; padding:18px var(--page-gutter) 14px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 28px; }
+.offerCopy { min-width:0; }
+.offerCopy > strong { font-family:var(--font-display),Arial,sans-serif; font-size:clamp(20px,2vw,29px); line-height:1.15; letter-spacing:-.035em; }
+.offerCopy > strong span { color:#b6c1ff; }
+.offerCopy p { margin:5px 0 0; font-size:13px; line-height:1.5; color:var(--text-muted-dark); max-width:700px; }
+.offerAction { display:flex; align-items:center; gap:20px; }
+.offerClock { display:flex; align-items:center; gap:12px; font-variant-numeric:tabular-nums; }
+.offerClock > div { display:grid; justify-items:center; min-width:31px; gap:4px; }
+.offerClock strong { font:850 28px/.95 var(--font-display),Arial,sans-serif; letter-spacing:-.045em; }
+.offerClock span { font-size:9px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted-dark); }
+.offerButton { display:inline-flex; align-items:center; justify-content:space-between; gap:20px; min-height:48px; padding:12px 17px; color:#fff; background:var(--blue); font-size:13px; font-weight:700; border-radius:var(--radius-button); white-space:nowrap; }
+.offerButton:hover { background:var(--blue-hover); }
+.offerTerms { grid-column:1/-1; color:var(--text-muted-dark); margin:0; font-size:11px; line-height:1.5; }
+.offerRenewal { display:grid; gap:6px; border-left:3px solid var(--blue); padding-left:12px; }
+.offerRenewal > strong { color:inherit; font-size:15px; line-height:1.4; }
+.offerRenewal p { margin:0; font-size:13px; line-height:1.5; }
+@media(max-width:1100px) { .offerInner { grid-template-columns:1fr; gap:12px; } .offerAction { justify-content:space-between; } }
+@media(max-width:480px) { .offerInner { padding-block:16px; } .offerAction { align-items:stretch; flex-direction:column; gap:12px; } .offerClock { justify-content:flex-start; gap:22px; } .offerButton { white-space:normal; } }
