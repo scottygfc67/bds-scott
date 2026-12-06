@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
+import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { WhatWeBuildPage } from "@/components/what-we-build/WhatWeBuildPage";
 import { createPageMetadata } from "@/lib/seo";
@@ -16,6 +17,7 @@ export default function Page() {
     <div className={styles.canvas}>
       <LightSiteHeader active="what-we-build" compact />
       <WhatWeBuildPage />
+      <WebsiteAdminDemo />
     </div>
     <SiteFooter />
   </>;
