@@ -118,7 +118,6 @@ function LandingHeader() {
 }
 
 function HeroSection() {
-  const lines = ["WE BUILD", "WEBSITES THAT", "DO MORE."];
   return (
     <section id="top" className={styles.hero}>
       <motion.div className={styles.heroMedia} initial={false} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: easing }}>
@@ -130,22 +129,17 @@ function HeroSection() {
         <motion.div className={styles.heroEyebrow} initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.15 }}>
           Belfast based <span>/</span> Working worldwide <i aria-hidden="true" />
         </motion.div>
-        <h1 className={styles.heroTitle} aria-label="We build websites that do more.">
-          {lines.map((line, i) => (
-            <span className={styles.heroLineClip} key={line}>
-              <motion.span initial={false} animate={{ y: 0 }} transition={{ duration: 0.65, delay: 0.22 + i * 0.09, ease: easing }}>
-                <span className={styles.desktopHeroLine}>{line}</span>
-                <span className={styles.mobileHeroLine}>{["WE BUILD", "WEBSITES", "THAT DO", "MORE."][i] ?? ""}</span>
-                {i === lines.length - 1 && <BlueDot />}
-              </motion.span>
-            </span>
-          ))}
-          <span className={`${styles.heroLineClip} ${styles.mobileOnlyLastLine}`}>
-            <motion.span initial={false} animate={{ y: 0 }} transition={{ duration: 0.65, delay: 0.49, ease: easing }}>MORE.<BlueDot /></motion.span>
+        <h1 className={styles.heroTitle}>
+          <span className={styles.heroSemanticTitle}>
+            WE BUILD<br />{" "}
+            WEBSITES<br className={styles.mobileHeroBreak} />{" "}
+            THAT<br className={styles.desktopHeroBreak} />{" "}
+            DO<br className={styles.mobileHeroBreak} />{" "}
+            MORE<span className={styles.blueDot}>.</span>
           </span>
         </h1>
         <motion.p className={styles.heroCopy} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.48, ease: easing }}>
-          Design-led websites, web applications and digital systems built around what your business actually needs.
+          Belfast web design and development. Bespoke websites, web applications and digital systems built around what your business actually needs.
         </motion.p>
         <motion.div className={styles.heroActions} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.58, ease: easing }}>
           <PrimaryLink href={links.startProject}>Start a Project</PrimaryLink>
