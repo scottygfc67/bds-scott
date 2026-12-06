@@ -149,3 +149,14 @@
 .copy h3,.detailSection .modules h3,.detailSection .workflow h3 { font-weight:var(--type-subheading-weight); line-height:1.4; text-transform:none; letter-spacing:0; }
 .intro p,.description,.features,.caseStudy p:not(.caseLabel),.narrative p,.detailSection > p,.compactCase .narrative p,.compactCase .detailSection > p,.compactCase .modules p,.compactCase .workflow p { line-height:var(--type-body-leading); }
 @media(max-width:600px) { .intro h1 { font-size:clamp(44px,11vw,66px); } .compactCase .detailIntro h1 { font-size:clamp(34px,8.5vw,48px); } }
+
+/* Full-bleed background only: content remains on its original centered grid. */
+.darkBand { position:relative; isolation:isolate; color:var(--text-on-dark); border-color:transparent; }
+.darkBand::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); background:var(--surface-charcoal); pointer-events:none; }
+.darkBand .description,.darkBand .features,.darkBand .visualLabel,.darkBand .mobileLabel,.darkBand .meta,.darkBand .category,.darkBand > p,.darkBand .workflow p,.darkBand section > p { color:var(--text-muted-dark); }
+.darkBand .meta span:first-child,.darkBand .caseLabel,.darkBand .workflow li > span,.darkBand .textLink svg { color:var(--accent-on-dark); }
+.darkBand .meta i { background:var(--line-dark); }
+.darkBand .workflow li,.darkBand .textLink { border-color:var(--line-dark); }
+.darkBand .textLink,.darkBand .related a { color:var(--accent-on-dark); }
+.darkBand :focus-visible { outline-color:var(--accent-on-dark); }
+.compactCase .narrative.darkBand { padding-block:clamp(24px,3.2vw,44px); margin-bottom:0; }

@@ -79,3 +79,11 @@
 .hero h1 { font-weight:var(--type-hero-weight); letter-spacing:var(--type-hero-tracking); line-height:var(--type-hero-leading); }
 .sectionHeading h2 { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); text-transform:none; }
 @media(max-width:767px){ .hero h1 { font-size:clamp(42px,10vw,64px); } }
+
+/* Long legal documents retain one light reading surface, with a dark masthead. */
+.hero { background:var(--surface-charcoal); color:var(--text-on-dark); border-color:var(--line-dark); }
+.hero .sectionLabel,.hero .heroMeta > p { color:var(--text-muted-dark); }
+.hero .sectionLabel b { background:var(--line-dark); }
+.hero .heroMeta > p:last-child { border-color:var(--line-dark); }
+.hero .heroMeta strong { color:var(--text-on-dark); }
+.hero h1 span { color:var(--accent-on-dark); }

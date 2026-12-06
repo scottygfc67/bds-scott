@@ -242,7 +242,7 @@ function ProjectIntro({ homepage = false }: { homepage?: boolean }) {
 }
 
 export function ProjectContactSection({ homepage = false }: { homepage?: boolean }) {
-  return <section id="project-form" aria-label="Start a project" className={styles.projectSection}><div className={styles.projectShell}>
+  return <section id="project-form" aria-label="Start a project" className={styles.projectSection+(homepage?" "+styles.contactDark:"")}><div className={styles.projectShell}>
     <ProjectIntro homepage={homepage} />
     <div className={styles.enquiryOption}>
       <div className={styles.enquiryIntro}><div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> 02 / PROJECT ENQUIRY</div><h2>Prefer to write to us?</h2><p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p></div>

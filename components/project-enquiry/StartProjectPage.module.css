@@ -254,3 +254,20 @@
 
 .intro .contactHeading:is(h2),.successPanel h2 { text-transform:none; }
 .intro .contactHeading:is(h2) { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
+
+/* Charcoal contact band on home; retain a light, readable form surface. */
+.contactDark { background:var(--surface-charcoal); color:var(--text-on-dark); border-color:var(--line-dark); }
+.contactDark .sectionLabel,.contactDark .intro > p,.contactDark .bookingOption p,.contactDark .enquiryIntro p,.contactDark .preferEmail > span,.contactDark .location small { color:var(--text-muted-dark); }
+.contactDark .sectionLabel b,.contactDark .bookingOption,.contactDark .preferEmail { border-color:var(--line-dark); }
+.contactDark .sectionLabel b { background:var(--line-dark); }
+.contactDark .bookingLabel,.contactDark .blueDot,.contactDark .preferEmail svg,.contactDark .location svg { color:var(--accent-on-dark); }
+.contactDark .formPanel { background:var(--surface-paper-bright); color:var(--ink); border-color:transparent; }
+.contactDark .formPanel .blueDot { color:var(--accent-on-light); }
+.contactDark :focus-visible { outline-color:var(--accent-on-dark); }
+.contactDark .formPanel :focus-visible { outline-color:var(--accent-on-light); }
+.nextSection { background:var(--surface-charcoal); color:var(--text-on-dark); border-color:var(--line-dark); }
+.nextSection .sectionLabel,.nextSection .nextGrid p { color:var(--text-muted-dark); }
+.nextSection .sectionLabel b { background:var(--line-dark); }
+.nextSection .nextGrid,.nextSection .nextGrid article { border-color:var(--line-dark); }
+.nextSection .nextGrid article > span,.nextSection .blueDot { color:var(--accent-on-dark); }
+.faqSection { background:var(--surface-paper); }

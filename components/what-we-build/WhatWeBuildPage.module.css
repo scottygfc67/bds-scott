@@ -212,3 +212,10 @@
 .blueStatement,.leadStatement { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
 .heroCopy > p,.sectionCopy > p,.supportingLine,.featureList p,.modules > p { line-height:var(--type-body-leading); }
 @media(max-width:767px){ .hero h1 { font-size:clamp(38px,9.5vw,56px); } .sectionCopy h2 { font-size:clamp(32px,8vw,46px); } }
+
+/* Existing sequence is already alternating; normalize the palette. */
+.lightSection { background:var(--surface-paper); color:var(--ink); }
+.darkSection { background:var(--surface-charcoal); color:var(--text-on-dark); }
+.bigIdea { background:var(--surface-charcoal-deep); }
+.darkSection .blueDot,.darkSection .blueStatement,.darkSection .leadStatement { color:var(--accent-on-dark); }
+.darkSection .sectionCopy > p,.darkSection .smallSupport,.darkSection .modules > p { color:var(--text-muted-dark); }

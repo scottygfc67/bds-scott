@@ -106,3 +106,28 @@
 .faq summary,.field,.demoBar,.textLink { font-weight:600; }
 .field input,.field textarea,.field select { font-size:16px; }
 @media(max-width:600px) { .heading { font-size:clamp(38px,9vw,54px); } .sectionTitle { font-size:clamp(30px,7.5vw,42px); } .price { font-size:clamp(44px,12vw,64px); } }
+
+/* Alternating full-width surface bands. Preserve light interactive panels on charcoal. */
+.main,.section,.hero { background:var(--surface-paper); color:var(--ink); }
+.hero { background:var(--surface-paper-bright); }
+.packageSection { background:var(--surface-paper-bright); color:var(--ink); padding-bottom:clamp(42px,7vw,100px); }
+.dark { background:var(--surface-charcoal); color:var(--text-on-dark); border-color:var(--line-dark); }
+.dark .intro,.dark .note,.dark .row p,.dark .proofCard p,.dark .prose { color:var(--text-muted-dark); opacity:1; }
+.dark .heading span,.dark .sectionTitle span,.dark .index,.dark .textLink,.dark .proofCard h3 svg { color:var(--accent-on-dark); }
+.dark .label::before { background:var(--accent-on-dark); }
+.dark .proofCard,.dark .faq,.dark .faq details,.dark .directoryGrid .row { border-color:var(--line-dark); }
+.dark .faq p { color:var(--text-muted-dark); }
+.dark .demoPanel { color:var(--ink); background:var(--surface-paper-bright); border-color:var(--line-dark); }
+.dark .demoPanel .note { color:var(--text-muted-light); }
+.dark .demoPanel :focus-visible { outline-color:var(--accent-on-light); }
+.dark :focus-visible,.cardDark :focus-visible,.calcResult :focus-visible { outline-color:var(--accent-on-dark); }
+.card { background:var(--surface-paper-bright); }
+.cardDark,.calcResult { background:var(--surface-charcoal); color:var(--text-on-dark); }
+.calcForm { background:var(--surface-paper-bright); color:var(--ink); }
+.calcResult .note { color:var(--text-muted-dark); }
+.calcResult .textLink { color:var(--accent-on-dark); }
+.index,.features li > svg { color:var(--accent-on-light); }
+.cardDark .index,.cardDark .features li > svg { color:var(--accent-on-dark); }
+.calcResult .label::before { background:var(--accent-on-dark); }
+.sectionTitle span,.heading span { color:var(--accent-on-light); }
+.dark .sectionTitle span,.dark .heading span { color:var(--accent-on-dark); }
