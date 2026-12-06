@@ -26,7 +26,7 @@ import {
   ProjectEnquiry,
   timelineOptions,
 } from "@/lib/project-enquiry";
-import { CONTACT_EMAIL, CONTACT_EMAIL_HREF } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, DISCOVERY_CALL_URL } from "@/lib/site";
 import { processSteps } from "@/lib/landing-content";
 import styles from "./StartProjectPage.module.css";
 
@@ -226,6 +226,7 @@ function ProjectIntro() {
     <h1><span>TELL US</span><span>WHAT</span><span>YOU’RE</span><span>BUILDING<BlueDot /></span></h1>
     <p>You don’t need a technical brief. Tell us what you’re trying to achieve and we’ll work out the right solution for your business.</p>
     <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
+    <div className={styles.preferEmail}><span>Prefer to talk first?</span><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a 30-minute discovery call <ArrowRight aria-hidden="true" /></a></div>
     <div className={styles.preferEmail}><span>Prefer email?</span><a href={CONTACT_EMAIL_HREF}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a></div>
   </aside>;
 }
