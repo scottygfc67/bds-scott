@@ -92,3 +92,17 @@
 .renewal { border-left:2px solid var(--blue); padding-left:12px; display:grid; gap:7px; }
 .renewal strong { font-size:16px; line-height:1.4; }
 .renewal p { font-size:14px; line-height:1.5; }
+
+/* Industrial Editorial — article-friendly typography and hierarchy. */
+.heading { font-weight:var(--type-hero-weight); letter-spacing:var(--type-hero-tracking); line-height:var(--type-hero-leading); font-size:clamp(42px,6.6vw,100px); text-transform:none; }
+.sectionTitle { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); font-size:clamp(32px,4.2vw,62px); }
+.intro { line-height:1.5; letter-spacing:0; }
+.card h2 { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:1.16; }
+.price { font-weight:var(--type-hero-weight); letter-spacing:var(--type-hero-tracking); line-height:1.04; font-size:clamp(44px,5vw,76px); }
+.prose { line-height:var(--type-body-leading); max-width:min(740px,var(--type-reading-width)); }
+.prose p { margin-bottom:1em; }
+.row h3,.proofCard h3,.previewHero h3 { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
+.row p,.card p:not(.price):not(.priceNote),.proofCard p,.faq p,.previewHero p,.renewal p { line-height:var(--type-body-leading); }
+.faq summary,.field,.demoBar,.textLink { font-weight:600; }
+.field input,.field textarea,.field select { font-size:16px; }
+@media(max-width:600px) { .heading { font-size:clamp(38px,9vw,54px); } .sectionTitle { font-size:clamp(30px,7.5vw,42px); } .price { font-size:clamp(44px,12vw,64px); } }
