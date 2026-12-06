@@ -3,13 +3,13 @@ import { ArrowUpRight, Circle } from "lucide-react";
 import { useState } from "react";
 import styles from "./SeoLanding.module.css";
 const initial = { name: "Your Business", headline: "Good work. Great service.", description: "Tell your customers what makes your business different.", service: "Our main service", price: "£75" };
-export function WebsiteAdminDemo() {
+export function WebsiteAdminDemo({ dark = false }: { dark?: boolean } = {}) {
   const [draft, setDraft] = useState(initial);
   const [published, setPublished] = useState(initial);
   const [status, setStatus] = useState("");
   const dirty = Object.keys(initial).some(key => draft[key as keyof typeof initial] !== published[key as keyof typeof initial]);
   function change(key: keyof typeof initial, value: string) { setDraft(old => ({ ...old, [key]: value })); setStatus(""); }
-  return <section className={styles.section} aria-labelledby="demo-title"><div className={styles.wrap}>
+  return <section className={styles.section+(dark?" "+styles.dark:"")} aria-labelledby="demo-title"><div className={styles.wrap}>
     <p className={styles.label}>Behind the website / interactive demo</p>
     <h2 id="demo-title" className={styles.sectionTitle}>Your website. <br/>Your control<span>.</span></h2>
     <p className={styles.intro}>Edit the sample content in the admin panel, then publish it to see the website update. No code required.</p>
