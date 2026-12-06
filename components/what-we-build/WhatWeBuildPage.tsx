@@ -99,7 +99,7 @@ function BigIdeaSection() {
     <div className={`${styles.sectionInner} ${styles.bigIdeaGrid}`}>
       <Reveal className={styles.sectionCopy}>
         <SectionLabel inverse>THE BIG IDEA</SectionLabel>
-        <h2>ONE BUSINESS.<br />ONE CONNECTED<br />SYSTEM<BlueDot /></h2>
+        <h2>One business.<br />One connected system<BlueDot /></h2>
         <p>A website might be the part your customers see. But behind it, your business may need content management, enquiries, bookings, payments, customer data, integrations or automation.</p>
         <p>We build the parts that are actually useful — and leave out the ones that aren’t.</p>
         <strong className={styles.blueStatement}>ONLY WHAT YOU NEED.</strong>
@@ -116,7 +116,7 @@ function PublicFacingSection() {
     <div className={`${styles.sectionInner} ${styles.capabilityGrid}`}>
       <Reveal className={styles.sectionCopy}>
         <SectionLabel>01 / PUBLIC-FACING</SectionLabel>
-        <h2>THE PART<br />PEOPLE SEE<BlueDot /></h2>
+        <h2>The part people see<BlueDot /></h2>
         <p>Your website should make the business clear, make the right impression and make the next action obvious.</p>
         <strong className={styles.supportingLine}>We design from the business outward — not from a template inward.</strong>
         <div className={styles.featureList}>{publicFeatures.map(({ title, body, Icon }, index) => <motion.article key={title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .45, delay: index * .07, ease: easing }}><Icon aria-hidden="true" /><div><h3>{title}</h3><p>{body}</p></div></motion.article>)}</div>
@@ -136,7 +136,7 @@ function ManagementSection() {
       <div className={styles.capabilityGrid}>
         <Reveal className={styles.sectionCopy}>
           <SectionLabel inverse>02 / BEHIND THE WEBSITE</SectionLabel>
-          <h2>THE PART<br />YOUR BUSINESS<br />USES<BlueDot /></h2>
+          <h2>The part your business uses<BlueDot /></h2>
           <p>If your business needs to update, organise or manage information regularly, we can build the tools behind the website around the way you actually work.</p>
           <strong className={`${styles.blueStatement} ${styles.managementStatement}`}>NOT A DASHBOARD<br />FULL OF FEATURES<br />YOU DON’T NEED.</strong>
           <p className={styles.smallSupport}>The management system is shaped around the project.</p>
@@ -158,7 +158,7 @@ function ConnectedSystemsSection() {
       <div className={styles.capabilityGrid}>
         <Reveal className={styles.sectionCopy}>
           <SectionLabel>03 / CONNECTED SYSTEMS</SectionLabel>
-          <h2>THE PARTS THAT<br />MAKE EVERYTHING<br />WORK TOGETHER<BlueDot /></h2>
+          <h2>The parts that make everything work together<BlueDot /></h2>
           <strong className={styles.leadStatement}>A form shouldn’t just send an email.</strong>
           <p>It could create an enquiry, notify the right person, store the customer, send an acknowledgement and trigger the next step automatically.</p>
         </Reveal>
