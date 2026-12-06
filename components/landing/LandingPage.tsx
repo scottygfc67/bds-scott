@@ -194,7 +194,7 @@ function SelectedWorkSection() {
       <div className={styles.selectedInner}>
         <div className={styles.workCopy}>
           <Reveal><SectionLabel number="02">Selected Work</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Designed<br />By Us<BlueDot /></h2></Reveal>
+          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Designed by us<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p></Reveal>
           <Reveal className={styles.projectCopy} delay={0.1}>
             <div className={styles.projectMeta}><span>01</span><i /><span>{featuredProject.year}</span></div>
@@ -262,7 +262,7 @@ function WhatWeBuildSection() {
       <div className={styles.sectionInner}>
         <div className={styles.buildHeader}>
           <Reveal><SectionLabel number="03" inverse>What We Build</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Built Around<br />How Your Business<br />Actually Works<BlueDot /></h2></Reveal>
+          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything actually works together.</p></Reveal>
           <div className={styles.buildMicrocopy}>Websites.<br />Management systems.<br />Digital systems.<br />Built for you.</div>
         </div>
@@ -337,7 +337,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
       <div className={styles.sectionInner}>
         <div className={styles.processHeader}>
           <Reveal><SectionLabel number="04">How We Work</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Clear Process.<br />No Surprises<BlueDot /></h2></Reveal>
+          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Clear process.<br />No surprises<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>From our first call to launch, we work with you to build something that fits the way your business actually operates. We aim to deliver in 14 days or less, depending on the project.</p></Reveal>
           <div className={styles.processMicrocopy}>Discovery first.<br />Built together.<br />14-day target.</div>
         </div>

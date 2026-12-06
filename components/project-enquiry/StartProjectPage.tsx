@@ -165,7 +165,7 @@ function ProjectForm() {
     return (
       <div className={`${styles.formPanel} ${styles.successPanel}`} ref={panelRef} tabIndex={-1} role="status">
         <span className={styles.successIcon}><Check aria-hidden="true" /></span>
-        <h2>PROJECT RECEIVED<BlueDot /></h2>
+        <h2>Project received<BlueDot /></h2>
         <p>Thanks — your project details are through. We’ll review what you’ve sent and get back to you directly.</p>
         <div className={styles.successEmail}>Need to add something?<a href={CONTACT_EMAIL_HREF}>{CONTACT_EMAIL}</a></div>
         <Link href="/" className={styles.primaryButton}>Back to Briggs <ArrowRight aria-hidden="true" /></Link>
@@ -253,7 +253,7 @@ export function ProjectContactSection({ homepage = false }: { homepage?: boolean
 
 function WhatHappensNext() {
   return <section className={styles.nextSection}><div className={styles.sectionInner}>
-    <div className={styles.nextHeading}><SectionLabel>WHAT HAPPENS NEXT</SectionLabel><h2>A STRAIGHT<br />FORWARD<br />PROCESS<BlueDot /></h2></div>
+    <div className={styles.nextHeading}><SectionLabel>WHAT HAPPENS NEXT</SectionLabel><h2>A straightforward process<BlueDot /></h2></div>
     <div className={styles.nextGrid}>{processSteps.map((item) => <article key={item.number}><span>{item.number}</span><i aria-hidden="true" /><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
   </div></section>;
 }
@@ -261,7 +261,7 @@ function WhatHappensNext() {
 function ProjectFaq() {
   const [open, setOpen] = useState<number | null>(0);
   return <section className={styles.faqSection}><div className={`${styles.sectionInner} ${styles.faqInner}`}>
-    <div><SectionLabel>FREQUENTLY ASKED</SectionLabel><h2>SOME<br />COMMON<br />QUESTIONS<BlueDot /></h2></div>
+    <div><SectionLabel>FREQUENTLY ASKED</SectionLabel><h2>Some common questions<BlueDot /></h2></div>
     <div className={styles.faqList}>{faqs.map((faq, index) => {
       const expanded = open === index;
       return <div className={`${styles.faqItem} ${expanded ? styles.faqOpen : ""}`} key={faq.question}>

@@ -204,3 +204,11 @@
   .heroCopy, .stackLayer, .stackLabel { animation: none; }
   .page [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Industrial Editorial — retain the architectural layout, ease headline density. */
+.hero h1 { font-weight:var(--type-hero-weight); letter-spacing:var(--type-hero-tracking); line-height:var(--type-hero-leading); }
+.hero h1 > span { white-space:normal; }
+.sectionCopy h2 { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); text-transform:none; font-size:clamp(36px,4vw,66px); }
+.blueStatement,.leadStatement { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
+.heroCopy > p,.sectionCopy > p,.supportingLine,.featureList p,.modules > p { line-height:var(--type-body-leading); }
+@media(max-width:767px){ .hero h1 { font-size:clamp(38px,9.5vw,56px); } .sectionCopy h2 { font-size:clamp(32px,8vw,46px); } }

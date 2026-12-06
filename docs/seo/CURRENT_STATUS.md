@@ -17,3 +17,6 @@ Owner explicitly confirmed no countdown and first year included as standard. £4
 
 ## Conversion route refinement
 Owner approved discovery-call primary CTA and View Our Work secondary homepage CTA. Existing enquiry form reused (same /api/project-enquiry endpoint and validation) within a shared contact section on homepage and /start-a-project, with independent booking and written enquiry paths. Enquire navigation link, direct Calendly header and work CTAs; retained existing internal routes. No claim of measured conversion lift; measure separately when analytics configured. Responsive and submission verification pending.
+
+## Industrial Editorial typography (2026-12-06)
+Owner approved typography refinement and merge. Shared CSS tokens: hero 700 weight, -.025em tracking, 1.02 leading; headings 650, -.015em, 1.12; subheadings 600; body 1.65 line height and 68ch target reading width. Applied to homepage, SEO templates, price cards, calculator, portfolio, case studies, contact and legal pages, and mobile navigation. Secondary headings use sentence case where suitable. Existing brand, photo assets, hero wording, footer wordmark, metadata, routes and conversion functionality retained. Preview build and mobile visual QA must be distinguished; no claim of improved search rankings or conversion rates.
