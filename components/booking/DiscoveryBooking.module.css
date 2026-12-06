@@ -28,3 +28,12 @@
  .calendar iframe { height:max(570px,calc(100dvh - 230px)); }
  .footer { padding:14px 18px max(14px,env(safe-area-inset-bottom)); }
 }
+
+/* Keep dismissal and fallback visible while Calendly scrolls inside its own frame. */
+.dialog { height:min(940px,calc(100dvh - 40px)); overflow:hidden; }
+.shell { height:100%; }
+.header,.footer { flex:none; }
+.calendar { flex:1; min-height:0; }
+.calendar iframe { height:100%; }
+@media(max-width:600px){ .dialog { height:100dvh; } .header { padding-block:14px; } .logo { margin-bottom:8px; } .footer { gap:6px; font-size:11px; } }
+@media(max-height:480px){ .dialog[open] { overflow:auto; } .shell { height:auto; } .calendar iframe { height:570px; } }
