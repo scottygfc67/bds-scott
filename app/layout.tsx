@@ -9,6 +9,7 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 import PageTransition from "./PageTransition";
+import { DiscoveryBookingProvider } from "@/components/booking/DiscoveryBooking";
 
 const inter = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const interTight = Inter_Tight({ variable: "--font-display", subsets: ["latin"], display: "swap" });
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
-      <body>{children}<PageTransition /></body>
+      <body><DiscoveryBookingProvider>{children}<PageTransition /></DiscoveryBookingProvider></body>
     </html>
   );
 }
