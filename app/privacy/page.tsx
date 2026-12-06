@@ -34,7 +34,7 @@ export default function PrivacyPage() {
     <LegalPage
       label="PRIVACY"
       title="PRIVACY POLICY"
-      intro="This notice explains how Briggs Digital Solutions collects, uses and protects personal information when you visit this website submit a project enquiry or book a discovery call."
+      intro="This notice explains how Briggs Digital Solutions collects, uses and protects personal information when you visit this website, submit a project enquiry or book a discovery call."
       contents={contents}
       relatedHref="/terms"
       relatedLabel="Website Terms"
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
       <LegalSection number="06" id="sharing" title="Sharing and processors">
         <p>Personal information is not sold. It is available to Briggs and may be processed by service infrastructure needed to run the website and deliver the enquiry:</p>
         <ul>
-          <li><strong>Vercel</strong>, which hosts the website and executes the server-side enquiry route; </li>
+          <li><strong>Vercel</strong>, which hosts the website and executes the server-side enquiry route;</li>
           <li><strong>Calendly</strong>, which provides discovery call scheduling when you open the calendar; and</li>
           <li><strong>Briggs-controlled Postal and business email infrastructure</strong>, which sends and receives the enquiry notification.</li>
         </ul>
