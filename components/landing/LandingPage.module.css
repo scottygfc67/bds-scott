@@ -618,3 +618,11 @@
  .reassuranceTitle { font-size:clamp(28px,7vw,39px); }
  .heroEyebrow { white-space:normal; flex-wrap:wrap; letter-spacing:.12em; }
 }
+
+/* Homepage: photography / paper / charcoal / paper / charcoal contact. */
+.selectedWork { background:var(--surface-paper); }
+.buildSection { background:var(--surface-charcoal); }
+.buildSection .blueDot,.buildSection .labelNumber { color:var(--accent-on-dark); }
+.buildSection .sectionIntro { color:var(--text-muted-dark); }
+.processSection { background:var(--surface-paper-bright); }
+.hero .blueDot { color:var(--accent-on-dark); }
