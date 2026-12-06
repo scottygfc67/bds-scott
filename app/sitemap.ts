@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { portfolioProjects, caseStudyPath } from "@/lib/portfolio";
 import { seoPages } from "@/lib/seo-pages";
+import { guides } from "@/lib/seo-guides";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/website-cost-calculator"), changeFrequency: "monthly", priority: 0.8 },
     ...seoPages.map(page => ({ url: absoluteUrl(page.path), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: absoluteUrl("/guides/website-design-cost"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/business-grants"), changeFrequency: "weekly", priority: 0.8 },
+    ...guides.map(guide=>({url:absoluteUrl(guide.path),changeFrequency:"monthly" as const,priority:0.8})),
     { url: absoluteUrl("/start-a-project"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/terms"), changeFrequency: "yearly", priority: 0.2 },

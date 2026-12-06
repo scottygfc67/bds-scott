@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { LightSiteHeader } from "@/components/landing/LightSiteHeader";
+import { SiteFooter } from "@/components/landing/SiteFooter";
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
+import { guides } from "@/lib/seo-guides";
+import styles from "./SeoLanding.module.css";
+export function CostResource({guide}:{guide:typeof guides[number]}){return <><LightSiteHeader compact/><main className={styles.main}><section className={styles.hero}><div className={styles.wrap}><p className={styles.label}>Resources / Website costs</p><h1 className={styles.heading}>{guide.heading}<span>{guide.heading.endsWith("?")?"":"."}</span></h1><p className={styles.intro}>{guide.intro}</p></div></section>{guide.sections.map((section,i)=><section key={section.heading} className={styles.section+(i%2===0?" "+styles.dark:"")}><div className={styles.wrap+" "+styles.split}><h2 className={styles.sectionTitle}>{section.heading}<span>.</span></h2><div className={styles.prose}>{section.paragraphs.map(p=><p key={p}>{p}</p>)}</div></div></section>)}<section className={styles.section}><div className={styles.wrap+" "+styles.split}><div><h2 className={styles.sectionTitle}>Plan your project<span>.</span></h2><DiscoveryCallLink className={styles.button}>Book a discovery call <ArrowUpRight size={20} aria-hidden="true"/></DiscoveryCallLink></div><div className={styles.rows}>{guide.related.map(([path,label])=><div className={styles.row} key={path}><Link href={path} className={styles.textLink}>{label} <ArrowUpRight size={16} aria-hidden="true"/></Link></div>)}</div></div></section></main><SiteFooter/></>;}

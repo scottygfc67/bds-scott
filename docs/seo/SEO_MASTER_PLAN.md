@@ -16,3 +16,6 @@ One keyword intent per page; validate real SERP and competing content before eac
 Lustra -> aesthetics, CMS, booking integration (external booking, not built-in booking system). School of Thought -> education, software, CMS. ArbWorx -> construction/trades (adjacent industry), course management, bespoke software and CMS. David Browne Murray -> musicians, CMS and email systems. Never imply results not measured.
 ## Measurement
 Verify Search Console, sitemap submission, URL Inspection and indexing; configure Semrush audit/position tracking separately with approval if needed; run mobile performance and accessibility checks. Record actual impressions, clicks, conversions. Build after visual contract for new sections; no unapproved public release.
+
+## Phase two — 6 December 2026
+15 outstanding mapped routes implemented in phase-two branch. Further town pages and separate SEO service offers deferred until distinctive local evidence and service scope exist. Grant source dates and status need regular review. Continue with Search Console verification, performance and conversion measurement rather than automatically creating thin pages.
