@@ -1,7 +1,8 @@
+import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { links } from "@/lib/landing-content";
-import { CONTACT_EMAIL, DISCOVERY_CALL_URL } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 import styles from "./LandingPage.module.css";
 
 const footerGroups = [
@@ -37,7 +38,7 @@ export function SiteFooter() {
       <div className={styles.footerInner}>
         <div className={styles.footerTop}>
           <div className={styles.footerSignoff}>Built in Belfast.<br />Made to work anywhere<span className={styles.blueDot} aria-hidden="true">.</span></div>
-          <a className={styles.footerBooking} href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a discovery call <ArrowUpRight aria-hidden="true" /></a>
+          <DiscoveryCallLink className={styles.footerBooking}>Book a discovery call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </div>
         <div className={styles.footerContact}>
           <a href={links.email}><Mail aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
