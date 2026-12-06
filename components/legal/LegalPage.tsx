@@ -18,11 +18,12 @@ type LegalPageProps = {
   relatedHref: "/privacy" | "/terms";
   relatedLabel: string;
   children: React.ReactNode;
+  updated?: { label: string; iso: string };
 };
 
 export const LEGAL_LAST_UPDATED = "3 October 2026";
 
-export function LegalPage({ label, title, intro, contents, relatedHref, relatedLabel, children }: LegalPageProps) {
+export function LegalPage({ label, title, intro, contents, relatedHref, relatedLabel, children, updated = { label: LEGAL_LAST_UPDATED, iso: "2026-10-03" } }: LegalPageProps) {
   return (
     <div className={styles.page}>
       <LightSiteHeader />
@@ -33,7 +34,7 @@ export function LegalPage({ label, title, intro, contents, relatedHref, relatedL
             <h1>{title}<span aria-hidden="true">.</span></h1>
             <div className={styles.heroMeta}>
               <p>{intro}</p>
-              <p><strong>LAST UPDATED</strong><time dateTime="2026-10-03">{LEGAL_LAST_UPDATED}</time></p>
+              <p><strong>LAST UPDATED</strong><time dateTime={updated.iso}>{updated.label}</time></p>
             </div>
           </div>
         </header>
