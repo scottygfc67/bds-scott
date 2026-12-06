@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
         <div className={styles.projectFacts}><div><span>Sector & location</span><strong>{project.category}</strong></div><div><span>Delivered</span><strong>{project.year}</strong></div><div><span>Solution</span><strong>Website + custom management system</strong></div></div>
-          <div className={styles.narrative}>
+          <div className={styles.narrative+" "+styles.darkBand}>
             <section><h2>The brief.</h2><p>{project.brief}</p></section>
             <section><h2>Our approach.</h2><p>{project.approach}</p></section>
             <section><h2>The public experience.</h2><p>{project.publicExperience}</p></section>
@@ -57,12 +57,12 @@ export default async function CaseStudyPage({ params }: Props) {
           {admin.length>0 && <div className={styles.adminShowcase}><span className={styles.visualLabel}>Inside the system / Actual admin screens</span><div className={styles.adminGrid}>{admin.map(screen=><a key={screen.id} href={`/work/${screen.output}`} target="_blank" rel="noopener noreferrer" className={styles.adminScreen} data-device-frame="admin" aria-label={`View full-size ${project.name} ${screen.label}`}><div className={styles.browser} aria-hidden="true"><i/><i/><i/></div><div className={styles.screen}><Image src={`/work/${screen.output}`} alt={`${project.name} ${screen.label} admin interface`} fill sizes="(max-width:767px) 90vw, 45vw"/></div><span>{screen.label}</span></a>)}</div></div>}
           <div className={styles.modules}>{project.caseStudy.modules.map(module=><div key={module.title}><h3>{module.title}</h3><p>{module.body}</p></div>)}</div>
         </section>
-        <section className={styles.detailSection}><p className={styles.caseLabel}>02 / Day-to-day operations</p><h2>How it works in practice.</h2><p>{project.example}</p><ol className={styles.workflow}>{project.caseStudy.workflow.map((step,i)=><li key={step.title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol></section>
+        <section className={styles.detailSection+" "+styles.darkBand}><p className={styles.caseLabel}>02 / Day-to-day operations</p><h2>How it works in practice.</h2><p>{project.example}</p><ol className={styles.workflow}>{project.caseStudy.workflow.map((step,i)=><li key={step.title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol></section>
         <div className={styles.outcomeGrid}>
         <section className={styles.detailSection}><p className={styles.caseLabel}>03 / Connected technology</p><h2>Integrations & infrastructure.</h2><p>{project.integrations}</p></section>
         <section className={styles.detailSection}><p className={styles.caseLabel}>04 / Business value</p><h2>What this means for the business.</h2><p>{project.outcome}</p><p>{project.caseStudy.benefit}</p></section>
         </div>
-        <section className={styles.detailSection}><h2>Explore more of our work.</h2><div className={styles.related}>{portfolioProjects.filter(item=>item.slug!==project.slug).map(item=><Link key={item.slug} href={caseStudyPath(item)}>{item.name}</Link>)}<Link href="/what-we-build">What we build</Link><Link href="/work">All projects</Link></div></section>
+        <section className={styles.detailSection+" "+styles.darkBand}><h2>Explore more of our work.</h2><div className={styles.related}>{portfolioProjects.filter(item=>item.slug!==project.slug).map(item=><Link key={item.slug} href={caseStudyPath(item)}>{item.name}</Link>)}<Link href="/what-we-build">What we build</Link><Link href="/work">All projects</Link></div></section>
         <section className={styles.cta}><h2>Let&apos;s build yours<span>.</span></h2><div className={styles.ctaActions}><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>Book a call <ArrowUpRight aria-hidden="true"/></a><Link href="/start-a-project#project-form" className={styles.textLink}>Send an enquiry <ArrowUpRight aria-hidden="true"/></Link></div></section>
       </main>
     </div><SiteFooter/>
