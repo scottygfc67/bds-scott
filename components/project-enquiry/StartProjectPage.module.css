@@ -251,3 +251,6 @@
 .intro > p,.bookingOption p,.enquiryIntro p,.nextGrid p,.faqAnswer p,.successPanel > p { line-height:var(--type-body-leading); }
 .faqItem button { font-weight:600; }
 .field input,.field textarea { font-size:16px; }
+
+.intro .contactHeading:is(h2),.successPanel h2 { text-transform:none; }
+.intro .contactHeading:is(h2) { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
