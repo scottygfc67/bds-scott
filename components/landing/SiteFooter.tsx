@@ -1,22 +1,60 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { links } from "@/lib/landing-content";
 import { CONTACT_EMAIL, DISCOVERY_CALL_URL } from "@/lib/site";
 import styles from "./LandingPage.module.css";
+
+const footerGroups = [
+  { heading: "Services", links: [
+    { label: "Small business website design", href: "/small-business-web-design" },
+    { label: "Bespoke software development", href: "/bespoke-software-development" },
+    { label: "Bespoke CMS development", href: "/custom-cms-development" },
+    { label: "Course management software", href: "/solutions/course-management" },
+  ] },
+  { heading: "Industries", links: [
+    { label: "Construction", href: "/industries/construction" },
+    { label: "Tradesmen", href: "/industries/tradesmen" },
+    { label: "Aesthetic clinics", href: "/industries/aesthetics" },
+    { label: "Schools & education", href: "/industries/education" },
+    { label: "Musicians", href: "/industries/musicians" },
+  ] },
+  { heading: "Pricing & resources", links: [
+    { label: "Website design packages", href: links.pricing },
+    { label: "Website cost guide", href: "/guides/website-design-cost" },
+    { label: "Website cost calculator", href: "/website-cost-calculator" },
+  ] },
+  { heading: "Briggs", links: [
+    { label: "What we build", href: links.whatWeBuild },
+    { label: "Our work", href: links.work },
+    { label: "How we work", href: links.howWeWork },
+    { label: "Start a project", href: links.startProject },
+  ] },
+] as const;
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
-        <div className={styles.footerSignoff}>Built in Belfast.<br />Made to work anywhere<span className={styles.blueDot} aria-hidden="true">.</span></div>
+        <div className={styles.footerTop}>
+          <div className={styles.footerSignoff}>Built in Belfast.<br />Made to work anywhere<span className={styles.blueDot} aria-hidden="true">.</span></div>
+          <a className={styles.footerBooking} href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a discovery call <ArrowUpRight aria-hidden="true" /></a>
+        </div>
         <div className={styles.footerContact}>
           <a href={links.email}><Mail aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
           <div><MapPin aria-hidden="true" /><p>Belfast, Northern Ireland<span>Working across UK / Ireland</span></p></div>
         </div>
+        <nav className={styles.footerDirectory} aria-label="Explore Briggs Digital Solutions">
+          {footerGroups.map(group => (
+            <div key={group.heading} className={styles.footerGroup}>
+              <h2>{group.heading}</h2>
+              <ul>{group.links.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+            </div>
+          ))}
+        </nav>
         <div className={styles.footerWordmark} aria-label="Briggs">BRIGGS<span className={styles.footerDot}>.</span></div>
         <div className={styles.footerBottom}>
           <span>© 2026 Briggs Digital Solutions. All rights reserved.</span>
-          <nav aria-label="Footer"><Link href={links.work}>Our Work</Link><i /><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a Call</a><i /><Link href={links.pricing}>Pricing</Link><i /><Link href="/website-cost-calculator">Website Cost Calculator</Link><i /><Link href={links.privacy}>Privacy</Link><i /><Link href={links.terms}>Terms</Link></nav>
+          <nav aria-label="Legal"><Link href={links.privacy}>Privacy</Link><i aria-hidden="true" /><Link href={links.terms}>Terms</Link></nav>
         </div>
       </div>
     </footer>
