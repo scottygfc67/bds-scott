@@ -597,3 +597,24 @@
 /* Keep both contact routes visible without crowding desktop or short mobile menus. */
 @media(min-width:901px) { .desktopNav { gap:clamp(14px,2vw,34px); } .header { gap:clamp(18px,2.5vw,42px); } .headerCta { white-space:nowrap; } }
 @media(max-width:900px) { .mobileMenu { align-items:flex-start; } .mobileMenu nav { margin-block:auto; } .mobileMenu a { padding-block:clamp(13px,2.5vh,22px); } }
+
+/* Industrial Editorial — shared type roles, footer signature intentionally unchanged. */
+.heroTitle { font-weight:var(--type-hero-weight); letter-spacing:var(--type-hero-tracking); line-height:var(--type-hero-leading); font-size:clamp(64px,6.3vw,110px); }
+.workCopy .sectionTitle,.buildHeader .sectionTitle,.processHeader .sectionTitle { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); text-transform:none; font-size:clamp(46px,4.6vw,80px); margin-bottom:24px; }
+.projectCopy h3,.timelineStep h3,.reassuranceTitle,.portfolioMoreHeading h3,.portfolioCardBottom h4 { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); text-transform:none; }
+.projectCopy h3 { font-size:clamp(38px,3.5vw,60px); }
+.portfolioMoreHeading h3 { font-size:clamp(32px,3.5vw,54px); }
+.heroCopy,.sectionIntro { line-height:1.5; letter-spacing:0; }
+.projectCopy > p,.buildArea > p,.timelineStep > p,.timelineStep ul,.reassurance > p,.approvalCallout { line-height:var(--type-body-leading); }
+.projectCopy h4 { text-transform:none; letter-spacing:0; font-weight:600; font-size:15px; }
+.buildArea h3 { font-weight:var(--type-subheading-weight); letter-spacing:var(--type-heading-tracking); line-height:var(--type-heading-leading); }
+.buildArea > p { min-height:0; }
+.mobileMenu a { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:1.2; text-transform:none; }
+@media(max-width:767px) {
+ .heroTitle { font-size:clamp(40px,12vw,64px); }
+ .workCopy .sectionTitle,.buildHeader .sectionTitle,.processHeader .sectionTitle { font-size:clamp(36px,9.5vw,58px); }
+ .projectCopy h3 { font-size:clamp(35px,9vw,54px); }
+ .timelineStep h3 { font-size:clamp(28px,7vw,38px); }
+ .reassuranceTitle { font-size:clamp(28px,7vw,39px); }
+ .heroEyebrow { white-space:normal; flex-wrap:wrap; letter-spacing:.12em; }
+}
