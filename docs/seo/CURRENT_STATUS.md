@@ -29,3 +29,6 @@ All existing discovery-call links use one shared native dialog with the owner-su
 
 ## Original charcoal restored
 Owner noticed the lighter #20201f surface introduced in the alternating contrast update. Shared charcoal surface now references the original #121211 dark token; pricing cards and calculator result use their original #111111, and What We Build's deep band restores #090b0c. Existing #0b0d0e footer and photo treatments remain untouched. Alternating layout and typography retained.
+
+## Exact footer black is the approved dark surface
+Owner clarified that the desired dark background is the footer's cooler #0b0d0e, not #121211. All shared dark surface roles and legacy dark token reference the footer colour; pricing cards, calculator result and demo header bars also use it. Retain black text on paper, photo overlays, device mockup materials and interaction states. Do not introduce lighter charcoal section backgrounds without approval.
