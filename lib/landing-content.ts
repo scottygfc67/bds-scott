@@ -16,6 +16,7 @@ export const navItems = [
   { label: "What We Build", href: links.whatWeBuild },
   { label: "How We Work", href: links.howWeWork },
   { label: "Pricing", href: links.pricing },
+  { label: "Enquire", href: links.startProject },
 ] as const;
 
 export const proofMetrics = [

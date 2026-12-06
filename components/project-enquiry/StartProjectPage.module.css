@@ -227,3 +227,19 @@
   .nextGrid h3 { font-size: 25px; }
   .nextGrid p { grid-column: 2; font-size: 15px; }
 }
+
+/* Shared contact section: two clear conversion routes, one enquiry form. */
+.projectSection { background:var(--paper-bright); color:var(--ink); border-top:1px solid var(--line-light); }
+.intro .contactHeading { font-family:var(--font-display); font-size:clamp(42px,4.1vw,74px); font-weight:900; text-transform:uppercase; letter-spacing:-.055em; line-height:.9; margin:28px 0 22px; }
+.contactHeading > span { display:block; }
+.bookingOption { border-top:1px solid var(--line-light); margin-top:28px; padding-top:22px; display:grid; gap:12px; }
+.bookingLabel { display:flex; align-items:center; gap:9px; color:var(--blue-hover); font-size:11px; font-weight:700; letter-spacing:.09em; }
+.bookingLabel svg { width:17px; height:17px; flex:none; }
+.bookingOption h3,.enquiryIntro h2 { font-family:var(--font-display); font-size:clamp(25px,2.5vw,40px); line-height:1.05; font-weight:800; letter-spacing:-.035em; margin:0; }
+.bookingOption p,.enquiryIntro p { color:var(--text-muted-light); line-height:1.55; font-size:15px; margin:0; }
+.bookingOption .primaryButton { justify-content:space-between; gap:12px; padding:0 18px; font-size:14px; min-height:52px; }
+.bookingOption .primaryButton svg { flex:none; }
+.enquiryOption { min-width:0; }
+.enquiryIntro { display:grid; gap:12px; margin-bottom:24px; max-width:650px; }
+@media(max-width:900px) { .intro .contactHeading { font-size:clamp(44px,8vw,68px); } .bookingOption { max-width:650px; } .bookingOption .primaryButton { max-width:400px; } }
+@media(max-width:767px) { .intro .contactHeading { font-size:clamp(40px,11vw,62px); } .bookingOption .primaryButton { max-width:none; } .projectShell { gap:36px; } }

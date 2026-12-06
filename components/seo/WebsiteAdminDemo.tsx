@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight, Circle } from "lucide-react";
 import { useState } from "react";
 import styles from "./SeoLanding.module.css";
 const initial = { name: "Your Business", headline: "Good work. Great service.", description: "Tell your customers what makes your business different.", service: "Our main service", price: "£75" };
@@ -21,12 +22,12 @@ export function WebsiteAdminDemo() {
           <label className={styles.field}>Introduction<textarea maxLength={180} value={draft.description} onChange={e=>change("description",e.target.value)}/></label>
           <label className={styles.field}>Featured service<input maxLength={60} value={draft.service} onChange={e=>change("service",e.target.value)}/></label>
           <label className={styles.field}>Displayed price<input maxLength={18} value={draft.price} onChange={e=>change("price",e.target.value)}/></label>
-          <div className={styles.actions}><button className={styles.button} type="submit">Publish changes <span aria-hidden="true">↗</span></button><button className={styles.reset} type="button" onClick={()=>{setDraft(initial);setPublished(initial);setStatus("Demo reset.");}}>Reset demo</button></div>
+          <div className={styles.actions}><button className={styles.button} type="submit">Publish changes <ArrowUpRight aria-hidden="true" size={20}/></button><button className={styles.reset} type="button" onClick={()=>{setDraft(initial);setPublished(initial);setStatus("Demo reset.");}}>Reset demo</button></div>
           <p role="status" className={styles.note}>{status}</p>
         </form>
       </div>
       <div className={styles.demoPanel} aria-label="Published example website">
-        <div className={styles.demoBar}><span>02 / PUBLIC WEBSITE</span><span>● Preview</span></div>
+        <div className={styles.demoBar}><span>02 / PUBLIC WEBSITE</span><span className={styles.demoStatus}><Circle aria-hidden="true" size={8} fill="currentColor"/> Preview</span></div>
         <div className={styles.preview}><div className={styles.previewBrand}>{published.name}</div><div className={styles.previewHero}><h3>{published.headline}</h3><p>{published.description}</p></div><div className={styles.previewService}><strong>{published.service}</strong><span>{published.price}</span></div></div>
       </div>
     </div>

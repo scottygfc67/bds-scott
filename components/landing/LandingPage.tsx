@@ -25,6 +25,8 @@ import {
 import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
+import { DISCOVERY_CALL_URL } from "@/lib/site";
+import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 
 const easing = [0.22, 1, 0.36, 1] as const;
 
@@ -58,12 +60,8 @@ function Reveal({ children, className = "", delay = 0, amount = 0.18 }: { childr
   );
 }
 
-function PrimaryLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
-  return (
-    <Link href={href} className={`${styles.primaryButton} ${className}`}>
-      <span>{children}</span><ArrowUpRight aria-hidden="true" />
-    </Link>
-  );
+function BookingLink({ className = "", children = "Book a Call" }: { className?: string; children?: React.ReactNode }) {
+  return <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={`${styles.primaryButton} ${className}`}><span>{children}</span><ArrowUpRight aria-hidden="true" /></a>;
 }
 
 function LandingHeader() {
@@ -100,17 +98,18 @@ function LandingHeader() {
       <nav aria-label="Primary" className={styles.desktopNav}>
         {navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
       </nav>
-      <PrimaryLink href={links.startProject} className={styles.headerCta}>Start a Project</PrimaryLink>
+      <BookingLink className={styles.headerCta} />
       <button className={styles.menuButton} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
         <span /><span /><span />
       </button>
       <div id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
         <nav aria-label="Mobile primary">
-          {[...navItems, { label: "Start a Project", href: links.startProject }].map((item, index) => (
+          {navItems.map((item, index) => (
             <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
               <span>0{index + 1}</span>{item.label}<ArrowRight aria-hidden="true" />
             </Link>
           ))}
+          <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>{String(navItems.length+1).padStart(2,"0")}</span>Book a Call<ArrowUpRight aria-hidden="true" /></a>
         </nav>
       </div>
     </motion.header>
@@ -127,23 +126,21 @@ function HeroSection() {
       <LandingHeader />
       <div className={styles.heroContent}>
         <motion.div className={styles.heroEyebrow} initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.15 }}>
-          Belfast based <span>/</span> Working worldwide <i aria-hidden="true" />
+          Belfast, Northern Ireland <span>/</span> UK &amp; Ireland <i aria-hidden="true" />
         </motion.div>
         <h1 className={styles.heroTitle}>
           <span className={styles.heroSemanticTitle}>
-            WE BUILD<br />{" "}
-            WEBSITES<br className={styles.mobileHeroBreak} />{" "}
-            THAT<br className={styles.desktopHeroBreak} />{" "}
-            DO<br className={styles.mobileHeroBreak} />{" "}
+            WEB DESIGN<br />{" "}
+            THAT DOES<br />{" "}
             MORE<span className={styles.blueDot}>.</span>
           </span>
         </h1>
         <motion.p className={styles.heroCopy} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.48, ease: easing }}>
-          Belfast web design and development. Bespoke websites, web applications and digital systems built around what your business actually needs.
+          We’re a Belfast web design and development agency building bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.
         </motion.p>
         <motion.div className={styles.heroActions} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.58, ease: easing }}>
-          <PrimaryLink href={links.startProject}>Start a Project</PrimaryLink>
-          <Link href={links.work} className={styles.secondaryButton}>See Our Work <ArrowUpRight aria-hidden="true" /></Link>
+          <BookingLink />
+          <Link href={links.work} className={styles.secondaryButton}>View Our Work <ArrowUpRight aria-hidden="true" /></Link>
         </motion.div>
       </div>
       <div className={styles.heroMicrocopy}>Design<br />Development<br />Systems</div>
@@ -284,7 +281,7 @@ function WhatWeBuildSection() {
   );
 }
 
-export function HowWeWorkSection() {
+export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [journey, setJourney] = useState({ start: 0, end: 0, current: 0, complete: false });
@@ -362,7 +359,7 @@ export function HowWeWorkSection() {
           <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>
           <div className={styles.approvalCallout}><MessageSquareText aria-hidden="true" /><span>We aim for 14 days or less, with time for your feedback and final approval.</span></div>
-          <div className={styles.processActions}><PrimaryLink href={links.startProject}>Start a Project</PrimaryLink><a href={links.email}>Get in touch</a></div>
+          <div className={styles.processActions}><BookingLink /><Link href={homepage ? "#project-form" : links.startProject+"#project-form"}>Send an enquiry</Link></div>
         </Reveal>
       </div>
     </section>
@@ -370,5 +367,5 @@ export function HowWeWorkSection() {
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><HowWeWorkSection /></main><SiteFooter /></>;
+  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }

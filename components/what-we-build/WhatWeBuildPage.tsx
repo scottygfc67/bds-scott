@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -20,6 +19,7 @@ import {
   ShoppingBag,
   Users,
 } from "lucide-react";
+import { DISCOVERY_CALL_URL } from "@/lib/site";
 import styles from "./WhatWeBuildPage.module.css";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -62,7 +62,7 @@ function Reveal({ children, className = "", delay = 0, amount = .14 }: { childre
 }
 
 function PrimaryLink({ children }: { children: React.ReactNode }) {
-  return <Link href="/start-a-project" className={styles.primaryButton}><span>{children}</span><ArrowRight aria-hidden="true" /></Link>;
+  return <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}><span>{children}</span><ArrowRight aria-hidden="true" /></a>;
 }
 
 function HeroSystemStack() {
@@ -87,7 +87,7 @@ function WhatWeBuildHero() {
         <SectionLabel>WHAT WE BUILD</SectionLabel>
         <h1><span>BUILT AROUND</span><span>HOW YOUR BUSINESS</span><span>ACTUALLY WORKS<BlueDot /></span></h1>
         <p>Every business is different. We design the public-facing experience, then build the tools, integrations and workflows behind it — so everything works together.</p>
-        <PrimaryLink>Start a Project</PrimaryLink>
+        <PrimaryLink>Book a Call</PrimaryLink>
       </div>
       <HeroSystemStack />
     </div>

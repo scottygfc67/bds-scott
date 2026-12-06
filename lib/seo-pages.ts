@@ -130,7 +130,7 @@ export const seoPages: SeoPage[] = [
       ],
       [
         "How much does a tradesman website cost?",
-        "Our standard website package starts with the £495 development brief, subject to agreed scope and annual charges. See our pricing page for the current package details."
+        "Our standard website package is £495 with the first year of domain, professional email and SEO maintenance included, then £120/year from year two, subject to agreed scope. See our pricing page for the current package details."
       ]
     ],
     "related": [
@@ -274,7 +274,7 @@ export const seoPages: SeoPage[] = [
     "faq": [
       [
         "How much does a small business website cost?",
-        "The standard Briggs development package is £495, with up to eight pages and an editable admin panel. Annual renewal and other charges are explained on our pricing page and confirmed in your quote."
+        "The standard Briggs package is £495, with up to eight pages, an editable admin panel and first-year domain, professional email and SEO maintenance included. Annual renewal is £120 from year two. The agreed scope and other charges are confirmed in your quote."
       ],
       [
         "Do you work with businesses outside Belfast?",

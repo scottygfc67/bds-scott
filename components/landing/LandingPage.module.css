@@ -593,3 +593,7 @@
 @media(max-width:1000px) { .footerDirectory { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px; } }
 @media(max-width:767px) { .footerTop { align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:24px; } .footerTop .footerSignoff { padding-bottom:0; } .footerBooking { min-height:48px; } .footerDirectory { gap:30px 20px; padding:26px 0 38px; } .footerGroup h2 { margin-bottom:14px; } .footerGroup ul { gap:12px; } .footerGroup a { font-size:13px; } }
 @media(max-width:340px) { .footerDirectory { grid-template-columns:1fr; } }
+
+/* Keep both contact routes visible without crowding desktop or short mobile menus. */
+@media(min-width:901px) { .desktopNav { gap:clamp(14px,2vw,34px); } .header { gap:clamp(18px,2.5vw,42px); } .headerCta { white-space:nowrap; } }
+@media(max-width:900px) { .mobileMenu { align-items:flex-start; } .mobileMenu nav { margin-block:auto; } .mobileMenu a { padding-block:clamp(13px,2.5vh,22px); } }

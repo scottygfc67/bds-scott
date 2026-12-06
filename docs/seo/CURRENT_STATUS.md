@@ -11,3 +11,9 @@ Ten routes implemented: cost guide; construction; trades; bespoke software; smal
 
 ## Discovery call conversion update
 Owner supplied Calendly URL https://calendly.com/briggsdigitalsolutions-info/30min. Centralised in lib/site.ts and linked from pricing, calculator, shared SEO landing pages, project enquiry intro and site footer. Existing form remains an alternative. External links open in a new tab. No booking webhook, verified booking conversion event or promotional eligibility automation yet. No deadline or first-year discount activated. Verify link, mobile usability and external booking flow before release.
+
+## First-year pricing and SVG icon correction
+Owner explicitly confirmed no countdown and first year included as standard. £495 business website includes first-year domain registration, professional email and SEO maintenance; £120/year from year two. No reference-price saving, expiry or booking condition. Other packages' renewal and third-party terms remain separately quoted. Pricing, cost guide, calculator and relevant industry FAQ copy aligned; replace Unicode arrows/ticks with Lucide SVG across new SEO components. Closed countdown PR #12 was not merged.
+
+## Conversion route refinement
+Owner approved discovery-call primary CTA and View Our Work secondary homepage CTA. Existing enquiry form reused (same /api/project-enquiry endpoint and validation) within a shared contact section on homepage and /start-a-project, with independent booking and written enquiry paths. Enquire navigation link, direct Calendly header and work CTAs; retained existing internal routes. No claim of measured conversion lift; measure separately when analytics configured. Responsive and submission verification pending.
