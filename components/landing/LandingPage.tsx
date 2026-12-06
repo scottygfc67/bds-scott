@@ -281,7 +281,7 @@ function WhatWeBuildSection() {
   );
 }
 
-export function HowWeWorkSection() {
+export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [journey, setJourney] = useState({ start: 0, end: 0, current: 0, complete: false });
@@ -359,7 +359,7 @@ export function HowWeWorkSection() {
           <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>
           <div className={styles.approvalCallout}><MessageSquareText aria-hidden="true" /><span>We aim for 14 days or less, with time for your feedback and final approval.</span></div>
-          <div className={styles.processActions}><BookingLink /><Link href={links.startProject+"#project-form"}>Send an enquiry</Link></div>
+          <div className={styles.processActions}><BookingLink /><Link href={homepage ? "#project-form" : links.startProject+"#project-form"}>Send an enquiry</Link></div>
         </Reveal>
       </div>
     </section>
@@ -367,5 +367,5 @@ export function HowWeWorkSection() {
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><HowWeWorkSection /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
