@@ -22,8 +22,8 @@
 .features { padding:18px 0 0; margin:0; border-top:1px solid var(--line-light); list-style:none; display:grid; gap:12px; }
 .cardDark .features { border-color:var(--line-dark); }
 .features li { display:flex; gap:10px; font-size:14px; }
-.features li::before { content:"✓"; color:var(--blue); font-weight:bold; }
-.cardDark .features li::before { color:#aab7ff; }
+.features li > svg { color:var(--blue); flex:0 0 18px; margin-top:1px; }
+.cardDark .features li > svg { color:#aab7ff; }
 .button { display:inline-flex; justify-content:space-between; gap:20px; align-items:center; background:var(--blue); color:white; padding:15px 18px; font-weight:700; font-size:14px; border:0; cursor:pointer; border-radius:var(--radius-button); text-align:left; width:fit-content; min-height:48px; }
 .button:hover { background:var(--blue-hover); }
 .card .button { margin-top:auto; width:100%; }
@@ -84,3 +84,11 @@
 .directoryGrid a:hover { color:var(--blue-hover); }
 @media(max-width:1000px){ .directoryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px){ .directoryGrid { grid-template-columns:1fr; } .heading { overflow-wrap:break-word; } }
+
+/* SVG icons keep the same outline style across Safari and other browsers. */
+.button svg { flex:none; }
+.textLink svg,.proofCard h3 svg,.directoryGrid h3 svg { display:inline-block; vertical-align:-.15em; margin-left:.25em; }
+.demoStatus { display:inline-flex; gap:6px; align-items:center; }
+.renewal { border-left:2px solid var(--blue); padding-left:12px; display:grid; gap:7px; }
+.renewal strong { font-size:16px; line-height:1.4; }
+.renewal p { font-size:14px; line-height:1.5; }
