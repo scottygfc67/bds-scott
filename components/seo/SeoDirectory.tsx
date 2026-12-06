@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { seoPages } from "@/lib/seo-pages";
+import styles from "./SeoLanding.module.css";
+export function SeoDirectory(){return <section className={styles.main+" "+styles.section}><div className={styles.wrap}><p className={styles.label}>Explore / Services and industries</p><h2 className={styles.sectionTitle}>Built for the way you work<span>.</span></h2><div className={styles.directoryGrid}>{seoPages.map(page=><article className={styles.row} key={page.path}><p className={styles.index}>{page.label}</p><h3><Link href={page.path}>{page.heading} ↗</Link></h3><p>{page.description}</p></article>)}<article className={styles.row}><p className={styles.index}>Resources / Pricing</p><h3><Link href="/guides/website-design-cost">How much does a website cost? ↗</Link></h3><p>Understand development, annual costs and the features that affect your quote.</p></article></div></div></section>}
