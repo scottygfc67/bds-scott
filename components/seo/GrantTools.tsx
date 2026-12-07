@@ -14,7 +14,7 @@ export function GrantTools(){
  const matches=potentialSchemes(v);
  const example=illustration(scheme,Number(cost));
  return <section id="funding-tools" className={styles.section+" "+styles.dark}><div className={styles.wrap}>
- <p className={styles.label}>02 / Explore your options</p><h2 className={styles.sectionTitle}>Check your circumstances<span>.</span></h2><p className={styles.intro}>A first-pass guide only. Your answers stay on this page and are not submitted to Briggs or a funder.</p>
+ <p className={styles.label}>Explore your options</p><h2 className={styles.sectionTitle}>Check your circumstances<span>.</span></h2><p className={styles.intro}>A first-pass guide only. Your answers stay on this page and are not submitted to Briggs or a funder.</p>
  <div className={styles.fundingGrid}>
  <div className={styles.fundingPanel}><h3><ClipboardCheck aria-hidden="true"/> Funding checker</h3>
  <form className={styles.fundingForm} onSubmit={e=>{e.preventDefault();setChecked(true);}}>

@@ -30,12 +30,10 @@ import { ProjectContactSection } from "@/components/project-enquiry/StartProject
 
 const easing = [0.22, 1, 0.36, 1] as const;
 
-function SectionLabel({ number, children, inverse = false }: { number: string; children: React.ReactNode; inverse?: boolean }) {
+function SectionLabel({ children, inverse = false }: { children: React.ReactNode; inverse?: boolean }) {
   return (
     <div className={`${styles.sectionLabel} ${inverse ? styles.sectionLabelInverse : ""}`}>
       <span className={styles.labelSquare} aria-hidden="true" />
-      <span className={styles.labelNumber}>{number}</span>
-      <span aria-hidden="true">/</span>
       <span>{children}</span>
       <span className={styles.labelRule} aria-hidden="true" />
     </div>
@@ -104,12 +102,12 @@ function LandingHeader() {
       </button>
       <div id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
         <nav aria-label="Mobile primary">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              <span>0{index + 1}</span>{item.label}<ArrowRight aria-hidden="true" />
+              {item.label}<ArrowRight aria-hidden="true" />
             </Link>
           ))}
-          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>{String(navItems.length+1).padStart(2,"0")}</span>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
+          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </nav>
       </div>
     </motion.header>
@@ -147,7 +145,7 @@ function HeroSection() {
       <motion.div className={styles.heroProof} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.72, ease: easing }}>
         {proofMetrics.map((metric) => (
           <div key={metric.number} className={styles.proofMetric}>
-            <span>{metric.number}</span><strong>{metric.title}</strong><small>{metric.detail}</small>
+            <strong>{metric.title}</strong><small>{metric.detail}</small>
           </div>
         ))}
       </motion.div>
@@ -193,11 +191,11 @@ function SelectedWorkSection() {
     <section id="work" className={styles.selectedWork}>
       <div className={styles.selectedInner}>
         <div className={styles.workCopy}>
-          <Reveal><SectionLabel number="02">Selected Work</SectionLabel></Reveal>
+          <Reveal><SectionLabel>Selected Work</SectionLabel></Reveal>
           <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Designed by us<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p></Reveal>
           <Reveal className={styles.projectCopy} delay={0.1}>
-            <div className={styles.projectMeta}><span>01</span><i /><span>{featuredProject.year}</span></div>
+            <div className={styles.projectMeta}><span>{featuredProject.year}</span><i /></div>
             <h3>{featuredProject.titleLines.map((line, index) => <span key={line}>{line}{index < featuredProject.titleLines.length - 1 && <br />}</span>)}</h3>
             <h4>{featuredProject.headline}</h4>
             <p>{featuredProject.description}</p>
@@ -206,18 +204,18 @@ function SelectedWorkSection() {
         </div>
         <div className={styles.workVisuals}>
           <Reveal className={styles.publicVisual} delay={0.08}>
-            <span className={styles.visualLabel}>01 / Public Website</span>
+            <span className={styles.visualLabel}>Public Website</span>
             <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
           </Reveal>
           <Reveal className={styles.adminVisual} delay={0.16}>
-            <span className={styles.visualLabel}>{featuredAdmin ? "02 / Custom Admin Dashboard" : "02 / Public Treatments Page"}</span>
+            <span className={styles.visualLabel}>{featuredAdmin ? "Custom Admin Dashboard" : "Public Treatments Page"}</span>
             <DesktopDevice src={secondaryImage} alt={featuredAdmin ? `${featuredProject.name} ${featuredAdmin.label}` : `${featuredProject.name} public treatments and prices page`} />
           </Reveal>
           <Reveal className={styles.phoneVisual} delay={0.22}>
             <div className={styles.phoneShell} data-device-frame="mobile">
               <Image src={featuredProject.mobileImage} alt={featuredProject.name + " website on mobile"} width={390} height={844} sizes="(max-width: 767px) 42vw, 15vw" />
             </div>
-            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>03 / Responsive Mobile</span>
+            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>Responsive Mobile</span>
           </Reveal>
         </div>
         <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} /></div>
@@ -242,7 +240,7 @@ function SelectedWorkSection() {
                     <Image src={project.desktopImage} alt={`${project.name} homepage screenshot`} fill sizes="(max-width: 767px) 92vw, 44vw" />
                   </div>
                 </a>
-                <div className={styles.portfolioCardMeta}><span>{String(index + 2).padStart(2, "0")} / {project.year}</span><span>{project.category}</span></div>
+                <div className={styles.portfolioCardMeta}><span>{project.year}</span><span>{project.category}</span></div>
                 <div className={styles.portfolioCardBottom}>
                   <div><h4>{project.name}</h4><p>{project.description}</p></div>
                   <Link href={caseStudyPath(project)} aria-label={`Explore ${project.name} case study`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></Link>
@@ -261,7 +259,7 @@ function WhatWeBuildSection() {
     <section id="what-we-build" className={styles.buildSection}>
       <div className={styles.sectionInner}>
         <div className={styles.buildHeader}>
-          <Reveal><SectionLabel number="03" inverse>What We Build</SectionLabel></Reveal>
+          <Reveal><SectionLabel inverse>What We Build</SectionLabel></Reveal>
           <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything actually works together.</p></Reveal>
           <div className={styles.buildMicrocopy}>Websites.<br />Management systems.<br />Digital systems.<br />Built for you.</div>
@@ -269,7 +267,7 @@ function WhatWeBuildSection() {
         <div className={styles.buildGrid}>
           {buildAreas.map((area, index) => (
             <Reveal className={styles.buildArea} key={area.number} delay={index * 0.06} amount={0.12}>
-              <div className={styles.buildAreaMeta}><strong>{area.number}</strong><i /><span>{area.label}</span></div>
+              <div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div>
               <div className={styles.buildAreaTitleRow}><h3>{area.title}</h3><span className={styles.decorativeArrow} aria-hidden="true"><ArrowRight /></span></div>
               <p>{area.body}</p>
               <div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 92vw, 31vw" /></div>
@@ -336,7 +334,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
     <section id="how-we-work" className={styles.processSection}>
       <div className={styles.sectionInner}>
         <div className={styles.processHeader}>
-          <Reveal><SectionLabel number="04">How We Work</SectionLabel></Reveal>
+          <Reveal><SectionLabel>How We Work</SectionLabel></Reveal>
           <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Clear process.<br />No surprises<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>From our first call to launch, we work with you to build something that fits the way your business actually operates. We aim to deliver in 14 days or less, depending on the project.</p></Reveal>
           <div className={styles.processMicrocopy}>Discovery first.<br />Built together.<br />14-day target.</div>

@@ -39,7 +39,7 @@
   .mobileMenuOpen { visibility: visible; pointer-events: auto; transition-delay: 0s; }
   .mobileMenu nav { display: grid; width: 100%; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
   .mobileMenuOpen nav { opacity: 1; transform: none; }
-  .mobileMenu a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; border-bottom: 1px solid var(--line-dark); padding: 22px 0; font-family: var(--font-display); font-size: clamp(30px,7vw,49px); font-weight: 800; text-transform: uppercase; }
+  .mobileMenu a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; border-bottom: 1px solid var(--line-dark); padding: 22px 0; font-family: var(--font-display); font-size: clamp(30px,7vw,49px); font-weight: 800; text-transform: uppercase; }
   .mobileMenu a > span { color: var(--blue); font-family: var(--font-body); font-size: 10px; letter-spacing: .2em; }
   .mobileMenu a[aria-current="page"] { color: #aebaff; }
   .headerOpen .logo { filter: none; }

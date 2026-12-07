@@ -231,13 +231,13 @@ export function ProjectContactSection({ homepage = false }: { homepage?: boolean
     <section className={styles.projectSection+" "+styles.contactDark} aria-labelledby="contact-heading">
       <div className={styles.projectShell+" "+styles.discoveryShell}>
         <div className={styles.intro}>
-          <SectionLabel>{homepage ? "05 / START A PROJECT" : "START A PROJECT"}</SectionLabel>
+          <SectionLabel>START A PROJECT</SectionLabel>
           <Heading id="contact-heading" className={styles.contactHeading}><span>LET’S TALK</span><span>ABOUT YOUR</span><span>PROJECT<BlueDot /></span></Heading>
           <p>Tell us what you’re looking to achieve. Choose a discovery call or send us your project details in your own time.</p>
         </div>
         <div className={styles.discoveryDetails}>
           <div className={styles.bookingOption}>
-            <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> 01 / DISCOVERY CALL</div>
+            <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> DISCOVERY CALL</div>
             <h3>Talk it through with us.</h3>
             <p>Choose a time for a 30-minute conversation about your business, requirements and next steps.</p>
             <DiscoveryCallLink className={styles.primaryButton}>Book a discovery call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
@@ -250,7 +250,7 @@ export function ProjectContactSection({ homepage = false }: { homepage?: boolean
     <section id="project-form" className={styles.projectSection+" "+styles.enquiryBand} aria-labelledby="enquiry-heading">
       <div className={styles.projectShell+" "+styles.enquiryShell}>
         <div className={styles.enquiryIntro}>
-          <div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> 02 / PROJECT ENQUIRY</div>
+          <div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> PROJECT ENQUIRY</div>
           <h2 id="enquiry-heading">Prefer to write to us?</h2>
           <p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p>
         </div>

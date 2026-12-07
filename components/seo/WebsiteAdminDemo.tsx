@@ -15,7 +15,7 @@ export function WebsiteAdminDemo({ dark = false }: { dark?: boolean } = {}) {
     <p className={styles.intro}>Edit the sample content in the admin panel, then publish it to see the website update. No code required.</p>
     <div className={styles.demoGrid} style={{marginTop:32}}>
       <div className={styles.demoPanel}>
-        <div className={styles.demoBar}><span>01 / ADMIN PANEL</span><span>{dirty ? "Draft changes" : "Up to date"}</span></div>
+        <div className={styles.demoBar}><span>ADMIN PANEL</span><span>{dirty ? "Draft changes" : "Up to date"}</span></div>
         <form className={styles.demoForm} onSubmit={e=>{e.preventDefault();setPublished({...draft});setStatus("Changes published to the demo website.");}}>
           <label className={styles.field}>Business name<input required maxLength={40} value={draft.name} onChange={e=>change("name",e.target.value)}/></label>
           <label className={styles.field}>Homepage headline<input required maxLength={72} value={draft.headline} onChange={e=>change("headline",e.target.value)}/></label>
@@ -27,7 +27,7 @@ export function WebsiteAdminDemo({ dark = false }: { dark?: boolean } = {}) {
         </form>
       </div>
       <div className={styles.demoPanel} aria-label="Published example website">
-        <div className={styles.demoBar}><span>02 / PUBLIC WEBSITE</span><span className={styles.demoStatus}><Circle aria-hidden="true" size={8} fill="currentColor"/> Preview</span></div>
+        <div className={styles.demoBar}><span>PUBLIC WEBSITE</span><span className={styles.demoStatus}><Circle aria-hidden="true" size={8} fill="currentColor"/> Preview</span></div>
         <div className={styles.preview}><div className={styles.previewBrand}>{published.name}</div><div className={styles.previewHero}><h3>{published.headline}</h3><p>{published.description}</p></div><div className={styles.previewService}><strong>{published.service}</strong><span>{published.price}</span></div></div>
       </div>
     </div>

@@ -55,12 +55,12 @@ export function LightSiteHeader({ active, compact = false }: { active?: "work" |
       </button>
       <div id="site-mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
         <nav aria-label="Mobile primary">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <Link href={item.href} key={item.href} aria-current={active === item.key ? "page" : undefined} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              <span>0{index + 1}</span>{item.label}<ArrowRight aria-hidden="true" />
+              {item.label}<ArrowRight aria-hidden="true" />
             </Link>
           ))}
-          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>{String(navItems.length+1).padStart(2,"0")}</span>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
+          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </nav>
       </div>
     </header>

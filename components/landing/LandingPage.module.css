@@ -62,11 +62,8 @@
 .selectedInner { padding-top: clamp(70px,7vw,118px); padding-bottom: 44px; display: grid; grid-template-columns: 38% 62%; position: relative; min-height: 900px; }
 .sectionLabel { color: #4f5157; white-space: nowrap; }
 .labelSquare { width: 7px; height: 7px; background: var(--blue); }
-.labelNumber { color: var(--blue); }
-.sectionLabel:not(.sectionLabelInverse) .labelNumber { color: #3150f5; }
 .labelRule { display: block; width: clamp(80px,12vw,180px); height: 1px; margin-left: 6px; background: var(--line-light); }
 .sectionLabelInverse { color: #d4d4d1; }
-.sectionLabelInverse .labelNumber { color: #6580ff; }
 .sectionLabelInverse .labelRule { background: var(--line-dark); }
 .workCopy .sectionTitle { font-size: clamp(68px,5.8vw,98px); margin-top: 30px; }
 .sectionIntro { margin: 0; max-width: 590px; color: var(--text-muted-light); font-size: clamp(18px,1.45vw,25px); line-height: 1.28; letter-spacing: -.025em; }
@@ -199,7 +196,7 @@
   .mobileMenuOpen { visibility: visible; pointer-events: auto; transition-delay: 0s; }
   .mobileMenu nav { display: grid; width: 100%; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
   .mobileMenuOpen nav { opacity: 1; transform: none; }
-  .mobileMenu a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; border-bottom: 1px solid var(--line-dark); padding: 22px 0; font-family: var(--font-display); font-size: clamp(32px,8vw,54px); font-weight: 800; text-transform: uppercase; }
+  .mobileMenu a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; border-bottom: 1px solid var(--line-dark); padding: 22px 0; font-family: var(--font-display); font-size: clamp(32px,8vw,54px); font-weight: 800; text-transform: uppercase; }
   .mobileMenu a span { font-family: var(--font-body); font-size: 10px; letter-spacing: .2em; color: var(--blue); }
   .selectedInner { grid-template-columns: 1fr; }
   .workCopy { max-width: 620px; }
@@ -622,7 +619,7 @@
 /* Homepage: photography / paper / charcoal / paper / charcoal contact. */
 .selectedWork { background:var(--surface-paper); }
 .buildSection { background:var(--surface-charcoal); }
-.buildSection .blueDot,.buildSection .labelNumber { color:var(--accent-on-dark); }
+.buildSection .blueDot { color:var(--accent-on-dark); }
 .buildSection .sectionIntro { color:var(--text-muted-dark); }
 .processSection { background:var(--surface-paper-bright); }
 .hero .blueDot { color:var(--accent-on-dark); }
