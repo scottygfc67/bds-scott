@@ -74,7 +74,7 @@ function HeroSystemStack() {
     </div>
     <div className={styles.stackLabels}>
       {heroLayers.map((layer) => <div className={styles.stackLabel} key={layer.number}>
-        <i aria-hidden="true" /><div><strong>{layer.eyebrow}</strong>{layer.title && <b>{layer.title}</b>}<span>{layer.description}</span></div><em>{layer.number}</em>
+        <i aria-hidden="true" /><div><strong>{layer.eyebrow}</strong>{layer.title && <b>{layer.title}</b>}<span>{layer.description}</span></div>
       </div>)}
     </div>
   </div>;
@@ -115,7 +115,7 @@ function PublicFacingSection() {
   return <section className={`${styles.section} ${styles.lightSection}`}>
     <div className={`${styles.sectionInner} ${styles.capabilityGrid}`}>
       <Reveal className={styles.sectionCopy}>
-        <SectionLabel>01 / PUBLIC-FACING</SectionLabel>
+        <SectionLabel>PUBLIC-FACING</SectionLabel>
         <h2>The part people see<BlueDot /></h2>
         <p>Your website should make the business clear, make the right impression and make the next action obvious.</p>
         <strong className={styles.supportingLine}>We design from the business outward — not from a template inward.</strong>
@@ -135,7 +135,7 @@ function ManagementSection() {
     <div className={styles.sectionInner}>
       <div className={styles.capabilityGrid}>
         <Reveal className={styles.sectionCopy}>
-          <SectionLabel inverse>02 / BEHIND THE WEBSITE</SectionLabel>
+          <SectionLabel inverse>BEHIND THE WEBSITE</SectionLabel>
           <h2>The part your business uses<BlueDot /></h2>
           <p>If your business needs to update, organise or manage information regularly, we can build the tools behind the website around the way you actually work.</p>
           <strong className={`${styles.blueStatement} ${styles.managementStatement}`}>NOT A DASHBOARD<br />FULL OF FEATURES<br />YOU DON’T NEED.</strong>
@@ -157,7 +157,7 @@ function ConnectedSystemsSection() {
     <div className={styles.sectionInner}>
       <div className={styles.capabilityGrid}>
         <Reveal className={styles.sectionCopy}>
-          <SectionLabel>03 / CONNECTED SYSTEMS</SectionLabel>
+          <SectionLabel>CONNECTED SYSTEMS</SectionLabel>
           <h2>The parts that make everything work together<BlueDot /></h2>
           <strong className={styles.leadStatement}>A form shouldn’t just send an email.</strong>
           <p>It could create an enquiry, notify the right person, store the customer, send an acknowledgement and trigger the next step automatically.</p>

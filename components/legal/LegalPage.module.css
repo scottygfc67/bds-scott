@@ -87,3 +87,9 @@
 .hero .heroMeta > p:last-child { border-color:var(--line-dark); }
 .hero .heroMeta strong { color:var(--text-on-dark); }
 .hero h1 span { color:var(--accent-on-dark); }
+
+/* Unnumbered legal headings and contents keep a single aligned reading column. */
+.contents li a { display:block; }
+.sectionHeading { display:block; }
+.sectionBody { padding-left:0; }
+.contact { margin-left:0; }

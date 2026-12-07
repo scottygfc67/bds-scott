@@ -41,3 +41,6 @@ Historical snapshot c100e4425e057648de595243cd96dfa376daf84b (5 Dec 2026, 22:44 
 
 ## Contact section layering
 Owner approved separate stacked full-width bands on desktop and mobile: discovery call on original #121211 dark surface, written enquiry on #faf9f5 paper, footer unchanged #0b0d0e. Shared homepage and start-project component updated; form anchor now targets written enquiry directly. Existing booking and form logic retained. On desktop each band uses its own two-column grid; mobile stacks the contents. Browser visual verification pending.
+
+## Decorative numbering removed
+Owner requested unnumbered section headings throughout site. Removed sequence markers from homepage labels, service pages, pricing cards, contact routes, portfolio labels, mobile menus, funding tools and legal headings. Existing process/timeline step numbers, form step progress, project years, prices and substantive quantities retained. Removed unused number columns in menu and legal layouts; no changes to palette or functionality.

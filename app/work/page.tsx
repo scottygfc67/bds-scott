@@ -32,7 +32,7 @@ export default function WorkPage() {
               return (
                 <article className={styles.project+(index%2===0?" "+styles.darkBand:"")} key={project.slug} id={project.slug}>
                   <div className={styles.visual}>
-                    <span className={styles.visualLabel}>01 / Public website</span>
+                    <span className={styles.visualLabel}>Public website</span>
                     <div className={styles.publicDevices}>
                       <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.desktop} data-device-frame="desktop" aria-label={`Visit ${project.name} (opens in a new tab)`}>
                         <div className={styles.browser} aria-hidden="true"><i /><i /><i /></div>
@@ -43,11 +43,11 @@ export default function WorkPage() {
                       <div className={styles.mobile} data-device-frame="mobile">
                         <Image src={project.mobileImage} alt={`${project.name} mobile website`} fill sizes="(max-width: 767px) 24vw, 12vw" />
                       </div>
-                      <span className={styles.mobileLabel}>{adminScreens.length ? "03" : "02"} / Responsive mobile</span>
+                      <span className={styles.mobileLabel}>Responsive mobile</span>
                     </div>
                     {adminScreens.length > 0 && (
                       <div className={styles.adminShowcase}>
-                        <span className={styles.visualLabel}>02 / Custom admin system</span>
+                        <span className={styles.visualLabel}>Custom admin system</span>
                         <div className={styles.adminGrid}>
                           {adminScreens.map((screen) => (
                             <a className={styles.adminScreen} data-device-frame="admin" key={screen.id} href={`/work/${screen.output}`} target="_blank" rel="noopener noreferrer" aria-label={`View full-size ${project.name} ${screen.label} (opens in a new tab)`}>
@@ -64,7 +64,7 @@ export default function WorkPage() {
                   </div>
                   <div className={styles.copy}>
                     <div className={styles.projectHeading}>
-                      <div className={styles.meta}><span>{String(index + 1).padStart(2, "0")}</span><i /><span>{project.year}</span></div>
+                      <div className={styles.meta}><span>{project.year}</span><i /></div>
                       <p className={styles.category}>{project.category}</p>
                       <h2>{project.name}</h2>
                       <h3>{project.headline}</h3>

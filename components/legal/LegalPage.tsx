@@ -45,7 +45,7 @@ export function LegalPage({ label, title, intro, contents, relatedHref, relatedL
               <strong>ON THIS PAGE</strong>
               <nav aria-label="On this page">
                 <ol>
-                  {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</a></li>)}
+                  {contents.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}
                 </ol>
               </nav>
               <Link href={relatedHref} className={styles.relatedLink}>{relatedLabel}<ArrowRight aria-hidden="true" /></Link>
@@ -59,10 +59,10 @@ export function LegalPage({ label, title, intro, contents, relatedHref, relatedL
   );
 }
 
-export function LegalSection({ number, id, title, children }: { number: string; id: string; title: string; children: React.ReactNode }) {
+export function LegalSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className={styles.legalSection}>
-      <div className={styles.sectionHeading}><span>{number}</span><h2>{title}</h2></div>
+      <div className={styles.sectionHeading}><h2>{title}</h2></div>
       <div className={styles.sectionBody}>{children}</div>
     </section>
   );
