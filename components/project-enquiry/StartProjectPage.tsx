@@ -225,31 +225,39 @@ function ChoiceGroup({ name, legend, options, selected, onSelect }: { name: "bud
   return <fieldset className={styles.choiceGroup}><legend>{legend}</legend><div>{options.map((option) => <label className={styles.compactChoice} key={option}><input type="radio" name={name} value={option} checked={selected === option} onChange={() => onSelect(option)} /><span>{option}</span><i aria-hidden="true">{selected === option && <Check />}</i></label>)}</div></fieldset>;
 }
 
-function ProjectIntro({ homepage = false }: { homepage?: boolean }) {
-  const Heading = homepage ? "h2" : "h1";
-  return <aside className={styles.intro}>
-    <SectionLabel>{homepage ? "05 / START A PROJECT" : "START A PROJECT"}</SectionLabel>
-    <Heading className={styles.contactHeading}><span>LET’S TALK</span><span>ABOUT YOUR</span><span>PROJECT<BlueDot /></span></Heading>
-    <p>Tell us what you’re looking to achieve. Choose a discovery call or send us your project details in your own time.</p>
-    <div className={styles.bookingOption}>
-      <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> 01 / DISCOVERY CALL</div>
-      <h3>Talk it through with us.</h3>
-      <p>Choose a time for a 30-minute conversation about your business, requirements and next steps.</p>
-      <DiscoveryCallLink className={styles.primaryButton}>Book a discovery call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
-    </div>
-    <div className={styles.preferEmail}><span>Prefer email?</span><a href={CONTACT_EMAIL_HREF}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a></div>
-    <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
-  </aside>;
-}
-
 export function ProjectContactSection({ homepage = false }: { homepage?: boolean }) {
-  return <section id="project-form" aria-label="Start a project" className={styles.projectSection+(homepage?" "+styles.contactDark:"")}><div className={styles.projectShell}>
-    <ProjectIntro homepage={homepage} />
-    <div className={styles.enquiryOption}>
-      <div className={styles.enquiryIntro}><div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> 02 / PROJECT ENQUIRY</div><h2>Prefer to write to us?</h2><p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p></div>
-      <ProjectForm />
-    </div>
-  </div></section>;
+  const Heading = homepage ? "h2" : "h1";
+  return <>
+    <section className={styles.projectSection+" "+styles.contactDark} aria-labelledby="contact-heading">
+      <div className={styles.projectShell+" "+styles.discoveryShell}>
+        <div className={styles.intro}>
+          <SectionLabel>{homepage ? "05 / START A PROJECT" : "START A PROJECT"}</SectionLabel>
+          <Heading id="contact-heading" className={styles.contactHeading}><span>LET’S TALK</span><span>ABOUT YOUR</span><span>PROJECT<BlueDot /></span></Heading>
+          <p>Tell us what you’re looking to achieve. Choose a discovery call or send us your project details in your own time.</p>
+        </div>
+        <div className={styles.discoveryDetails}>
+          <div className={styles.bookingOption}>
+            <div className={styles.bookingLabel}><CalendarDays aria-hidden="true" /> 01 / DISCOVERY CALL</div>
+            <h3>Talk it through with us.</h3>
+            <p>Choose a time for a 30-minute conversation about your business, requirements and next steps.</p>
+            <DiscoveryCallLink className={styles.primaryButton}>Book a discovery call <ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
+          </div>
+          <div className={styles.preferEmail}><span>Prefer email?</span><a href={CONTACT_EMAIL_HREF}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a></div>
+          <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="project-form" className={styles.projectSection+" "+styles.enquiryBand} aria-labelledby="enquiry-heading">
+      <div className={styles.projectShell+" "+styles.enquiryShell}>
+        <div className={styles.enquiryIntro}>
+          <div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> 02 / PROJECT ENQUIRY</div>
+          <h2 id="enquiry-heading">Prefer to write to us?</h2>
+          <p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p>
+        </div>
+        <div className={styles.enquiryOption}><ProjectForm /></div>
+      </div>
+    </section>
+  </>;
 }
 
 function WhatHappensNext() {

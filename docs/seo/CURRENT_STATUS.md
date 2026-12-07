@@ -38,3 +38,6 @@ Owner requested all relevant outstanding routes. 12 new commercial service/indus
 
 ## Historical dark palette restored (owner approved)
 Historical snapshot c100e4425e057648de595243cd96dfa376daf84b (5 Dec 2026, 22:44 UTC) confirms homepage What We Build used #121211 and footer #0b0d0e. Owner instructed restoration of original per-section colours rather than uniform footer black. Shared dark and new dark section surfaces now use #121211; original pricing cards, calculator result and demo bar use #111111 (pre-contrast SEO implementation); What We Build deep idea band uses #090b0c. Footer #0b0d0e and originally deep-black UI details remain unchanged. This supersedes the previous uniform-black decision. No layout, typography, content or functional changes.
+
+## Contact section layering
+Owner approved separate stacked full-width bands on desktop and mobile: discovery call on original #121211 dark surface, written enquiry on #faf9f5 paper, footer unchanged #0b0d0e. Shared homepage and start-project component updated; form anchor now targets written enquiry directly. Existing booking and form logic retained. On desktop each band uses its own two-column grid; mobile stacks the contents. Browser visual verification pending.

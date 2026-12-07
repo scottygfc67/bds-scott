@@ -271,3 +271,38 @@
 .nextSection .nextGrid,.nextSection .nextGrid article { border-color:var(--line-dark); }
 .nextSection .nextGrid article > span,.nextSection .blueDot { color:var(--accent-on-dark); }
 .faqSection { background:var(--surface-paper); }
+
+
+/* Distinct full-width conversion bands at every breakpoint.
+   Keep the original dark token, paper enquiry and untouched site footer. */
+.discoveryShell,.enquiryShell {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:clamp(42px,7vw,110px);
+  align-items:start;
+  padding-block:clamp(56px,7vw,112px);
+}
+.discoveryShell .intro { position:static; min-width:0; }
+.discoveryShell .intro > p { max-width:560px; }
+.discoveryShell .contactHeading { font-size:clamp(40px,5vw,80px); overflow-wrap:normal; }
+.discoveryDetails { min-width:0; padding-top:28px; }
+.discoveryDetails .bookingOption { margin-top:0; max-width:650px; }
+.discoveryDetails .bookingOption .primaryButton { width:100%; max-width:440px; }
+.discoveryDetails .preferEmail { margin-top:28px; }
+.discoveryDetails .location { margin-top:28px; }
+.enquiryBand { background:var(--paper-bright); color:var(--ink); }
+.enquiryShell .enquiryIntro { margin:0; padding-top:8px; max-width:560px; }
+.enquiryShell .enquiryIntro h2 { font-size:clamp(34px,4vw,64px); font-weight:var(--type-heading-weight); }
+.enquiryShell .enquiryIntro p { font-size:clamp(16px,1.2vw,19px); }
+.enquiryShell .formPanel { background:var(--paper); color:var(--ink); box-shadow:none; }
+@media(max-width:900px) {
+  .discoveryShell,.enquiryShell { grid-template-columns:1fr; gap:32px; }
+  .discoveryDetails { padding-top:0; }
+  .discoveryShell .contactHeading { font-size:clamp(40px,8vw,68px); }
+}
+@media(max-width:767px) {
+  .discoveryShell,.enquiryShell { padding:48px 22px 54px; }
+  .discoveryShell .contactHeading { font-size:clamp(36px,10.5vw,54px); }
+  .discoveryDetails .bookingOption .primaryButton { max-width:none; }
+  .enquiryShell .enquiryIntro { padding:0; }
+  .enquiryShell .enquiryIntro h2 { font-size:clamp(32px,8vw,44px); }
+}
