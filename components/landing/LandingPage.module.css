@@ -685,3 +685,43 @@
   .proofMetric strong { font-size: 14px; }
   .proofMetric small { font-size: 9px; }
 }
+
+
+/* Mobile hero: remove the legacy 275–310px reserved gap below the CTAs.
+   Keep the trust strip in normal flow and fit the initial usable viewport
+   where space permits, without clipping at larger accessibility text sizes. */
+@media (max-width: 767px) {
+  .hero { min-height: 100svh; }
+  .hero > .header { position: relative; top:auto; left:auto; right:auto; flex:0 0 auto; padding-top:clamp(18px,3vh,28px); }
+  .heroContent {
+    flex:1 0 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(24px,4.5vh,44px) var(--page-gutter) 0;
+  }
+  .heroTitle { font-size:clamp(38px,min(12vw,7.4vh),62px); margin:clamp(16px,2.8vh,25px) 0 16px; }
+  .heroCopy { font-size:clamp(15px,4.1vw,18px); line-height:1.45; margin-bottom:20px; }
+  .heroActions { gap:10px; max-width:none; }
+  .heroActions .primaryButton,.heroActions .secondaryButton { height:clamp(48px,7vh,56px); }
+  .heroProof {
+    position:relative;
+    inset:auto;
+    flex:0 0 auto;
+    margin:0 auto;
+    padding:clamp(24px,4vh,36px) var(--page-gutter) clamp(20px,3.5vh,32px);
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .proofMetric { align-content:start; gap:6px; padding-inline:clamp(8px,2.5vw,14px); }
+  .proofMetric strong { min-height:0; margin:0; font-size:clamp(11px,3vw,13px); line-height:1.25; }
+  .proofMetric small { font-size:clamp(8px,2.1vw,9px); line-height:1.35; letter-spacing:.08em; }
+}
+@media (max-width:767px) and (max-height:700px) {
+  .hero > .header { padding-top:16px; }
+  .heroContent { padding-top:20px; }
+  .heroTitle { font-size:clamp(34px,min(11.5vw,7vh),48px); margin-block:14px; }
+  .heroCopy { font-size:15px; line-height:1.4; margin-bottom:16px; }
+  .heroActions { gap:8px; }
+  .heroActions .primaryButton,.heroActions .secondaryButton { height:48px; }
+  .heroProof { padding-block:20px; }
+}
