@@ -4,16 +4,9 @@ import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import styles from "./LightSiteHeader.module.css";
-
-const navItems = [
-  { label: "Work", href: "/work", key: "work" },
-  { label: "What We Build", href: "/what-we-build", key: "what-we-build" },
-  { label: "How We Work", href: "/how-we-work", key: "how-we-work" },
-  { label: "Pricing", href: "/pricing", key: "pricing" },
-  { label: "Enquire", href: "/start-a-project", key: "start-a-project" },
-] as const;
+import { SiteNavigation } from "./SiteNavigation";
 
 export function LightSiteHeader({ active, compact = false }: { active?: "work" | "what-we-build" | "how-we-work" | "pricing" | "start-a-project"; compact?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -47,7 +40,7 @@ export function LightSiteHeader({ active, compact = false }: { active?: "work" |
         />
       </Link>
       <nav className={styles.desktopNav} aria-label="Primary">
-        {navItems.map((item) => <Link href={item.href} key={item.href} aria-current={active === item.key ? "page" : undefined}>{item.label}</Link>)}
+        <SiteNavigation active={active} />
       </nav>
       <DiscoveryCallLink className={styles.headerCta}><span>Book a Call</span><ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
       <button type="button" className={styles.menuButton} aria-expanded={open} aria-controls="site-mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
@@ -55,11 +48,7 @@ export function LightSiteHeader({ active, compact = false }: { active?: "work" |
       </button>
       <div id="site-mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
         <nav aria-label="Mobile primary">
-          {navItems.map((item) => (
-            <Link href={item.href} key={item.href} aria-current={active === item.key ? "page" : undefined} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              {item.label}<ArrowRight aria-hidden="true" />
-            </Link>
-          ))}
+          <SiteNavigation mobile visible={open} active={active} onNavigate={()=>setOpen(false)} />
           <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </nav>
       </div>

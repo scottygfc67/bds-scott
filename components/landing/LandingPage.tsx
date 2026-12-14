@@ -19,13 +19,13 @@ import {
 import {
   buildAreas,
   links,
-  navItems,
   processSteps,
   proofMetrics,
 } from "@/lib/landing-content";
 import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
+import { SiteNavigation } from "./SiteNavigation";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -94,7 +94,7 @@ function LandingHeader() {
         />
       </Link>
       <nav aria-label="Primary" className={styles.desktopNav}>
-        {navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        <SiteNavigation />
       </nav>
       <BookingLink className={styles.headerCta} />
       <button className={styles.menuButton} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
@@ -102,11 +102,7 @@ function LandingHeader() {
       </button>
       <div id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
         <nav aria-label="Mobile primary">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              {item.label}<ArrowRight aria-hidden="true" />
-            </Link>
-          ))}
+          <SiteNavigation mobile visible={open} onNavigate={()=>setOpen(false)} />
           <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
         </nav>
       </div>
