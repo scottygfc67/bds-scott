@@ -725,3 +725,15 @@
   .heroActions .primaryButton,.heroActions .secondaryButton { height:48px; }
   .heroProof { padding-block:20px; }
 }
+
+/* Compact footer; the photographic wordmark and approved black stay unchanged. */
+.footerDirectory { grid-template-columns:1fr 1fr 1.55fr; gap:clamp(24px,5vw,70px); padding:30px 0 42px; margin-top:26px; }
+.footerGroup h2 { margin-bottom:14px; }
+.footerGroup ul { gap:9px; }
+.footerContactGroup a,.footerContactGroup p { display:flex; align-items:flex-start; gap:10px; overflow-wrap:anywhere; }
+.footerContactGroup svg { flex:none; margin-top:3px; }
+.footerContactGroup p { font-size:14px; line-height:1.6; margin:16px 0 0; }
+.footerContactGroup small { color:var(--text-muted-dark); font-size:12px; }
+@media(max-width:767px) { .footerDirectory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px; padding:24px 0 32px; margin-top:0; } .footerContactGroup { grid-column:1/-1; border-top:1px solid var(--line-dark); padding-top:22px; } .footerGroup ul { gap:8px; } }
+@media(min-width:901px) and (max-width:1150px){ .hero > .header { gap:14px; } .hero > .header .logo { width:150px; } .hero > .header .desktopNav { font-size:13px; } .hero > .header .headerCta { padding-inline:14px; gap:10px; } }
+@media(max-width:900px){ .mobileMenu nav { margin-block:0; } }

@@ -44,3 +44,6 @@ Owner approved separate stacked full-width bands on desktop and mobile: discover
 
 ## Decorative numbering removed
 Owner requested unnumbered section headings throughout site. Removed sequence markers from homepage labels, service pages, pricing cards, contact routes, portfolio labels, mobile menus, funding tools and legal headings. Existing process/timeline step numbers, form step progress, project years, prices and substantive quantities retained. Removed unused number columns in menu and legal layouts; no changes to palette or functionality.
+
+## Compact navigation and footer (14 December 2026)
+Owner approved reducing sitewide footer from 24 navigation links to 10 contact/navigation destinations. New /industries and /resources hubs preserve crawlable links to all existing industry and resource routes, included in sitemap. Services remain in What We Build directory. Shared desktop dropdowns and mobile expandable groups, booking CTA and original photographic footer wordmark retained. No existing SEO routes removed. Expected sitemap total: 40. Browser verification separate from build checks.

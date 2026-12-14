@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
     { url: absoluteUrl("/work"), changeFrequency: "monthly", priority: 0.9 },
     ...portfolioProjects.map(project => ({ url: absoluteUrl(caseStudyPath(project)), changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: absoluteUrl("/industries"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/resources"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/what-we-build"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/how-we-work"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/pricing"), changeFrequency: "monthly", priority: 0.9 },
