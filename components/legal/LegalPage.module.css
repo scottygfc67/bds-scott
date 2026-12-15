@@ -93,6 +93,3 @@
 .sectionHeading { display:block; }
 .sectionBody { padding-left:0; }
 .contact { margin-left:0; }
-
-.heroInner { padding-block:var(--section-space); }
-.hero h1 { font-size:var(--type-display); }
