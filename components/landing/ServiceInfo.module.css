@@ -1,7 +1,8 @@
 .trigger { background:transparent; color:inherit; cursor:pointer; padding:0; transition:background .18s ease,border-color .18s ease; }
 .trigger:hover { background:rgba(255,255,255,.1); border-color:var(--accent-on-dark); }
 .trigger:focus-visible { outline-color:var(--accent-on-dark); }
-.trigger svg { width:22px; height:22px; }
+/* Enlarge the information glyph independently of the existing circular hit area. */
+button.trigger svg { width:44px; height:44px; stroke-width:2.15; flex:none; }
 /* The existing circular button is the outer ring of the information icon. */
 .trigger svg circle { display:none; }
 .dialog { position:fixed; inset:0; margin:auto; padding:0; width:min(650px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain; border:1px solid var(--line-dark); border-radius:12px; background:var(--paper-bright); color:var(--ink); box-shadow:0 25px 90px rgba(0,0,0,.35); text-align:left; }
