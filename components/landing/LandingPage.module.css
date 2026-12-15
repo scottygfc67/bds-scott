@@ -781,3 +781,13 @@
  .reassurance { gap:14px; }
  .footerGroup a { min-height:32px; }
 }
+
+.moreWorkBand { border-top:1px solid var(--line-light); }
+.moreWorkBand .portfolioMore { border:0; margin:0; padding:0; }
+.workVisuals { display:block; aspect-ratio:auto; min-height:0; width:100%; margin:0; }
+.workVisuals .desktopDevice { width:100%; max-width:100%; }
+.workVisuals .desktopDevice img { height:auto; }
+.compactPhone { display:flex; justify-content:center; }
+.compactPhone .phoneShell { width:clamp(100px,15vw,180px); max-width:100%; }
+.compactPhone img { display:block; width:100%; height:auto; }
+@media(max-width:767px){ .workVisuals { margin-top:18px; } .selectedInner { gap:12px; } .featureStrip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .featureItem { border-left:0; padding:0; } }

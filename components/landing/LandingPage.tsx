@@ -200,20 +200,11 @@ function SelectedWorkSection() {
           </Reveal>
         </div>
         <div className={styles.workVisuals}>
-          <Reveal className={styles.publicVisual} delay={0.08}>
-            <span className={styles.visualLabel}>Public Website</span>
-            <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
-          </Reveal>
-          <Reveal className={styles.adminVisual} delay={0.16}>
-            <span className={styles.visualLabel}>{featuredAdmin ? "Custom Admin Dashboard" : "Public Treatments Page"}</span>
-            <DesktopDevice src={secondaryImage} alt={featuredAdmin ? `${featuredProject.name} ${featuredAdmin.label}` : `${featuredProject.name} public treatments and prices page`} />
-          </Reveal>
-          <Reveal className={styles.phoneVisual} delay={0.22}>
-            <div className={styles.phoneShell} data-device-frame="mobile">
-              <Image src={featuredProject.mobileImage} alt={featuredProject.name + " website on mobile"} width={390} height={844} sizes="(max-width: 767px) 42vw, 15vw" />
-            </div>
-            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>Responsive Mobile</span>
-          </Reveal>
+          <SectionPanels label="Explore featured project" items={[
+            {label:"Website",content:<DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name+" website on desktop"}/>},
+            {label:featuredAdmin?"Admin dashboard":"Treatments page",content:<DesktopDevice src={secondaryImage} alt={featuredAdmin?featuredProject.name+" "+featuredAdmin.label:featuredProject.name+" treatments and prices"}/>},
+            {label:"Mobile",content:<div className={styles.compactPhone}><div className={styles.phoneShell} data-device-frame="mobile"><Image src={featuredProject.mobileImage} alt={featuredProject.name+" mobile website"} width={390} height={844} sizes="180px"/></div></div>}
+          ]}/>
         </div>
         <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} /></div>
         <div className={styles.featureStrip}>
@@ -223,6 +214,8 @@ function SelectedWorkSection() {
             </div>
           ))}
         </div>
+      </div>
+      <section className={styles.moreWorkBand} aria-label="More of our work"><div className={styles.sectionInner}>
         <div className={styles.portfolioMore}>
           <div className={styles.portfolioMoreHeading}>
             <h3>More of our work<span aria-hidden="true">.</span></h3>
@@ -243,6 +236,7 @@ function SelectedWorkSection() {
               </article>}))}/>
         </div>
       </div>
+      </section>
     </section>
   );
 }
