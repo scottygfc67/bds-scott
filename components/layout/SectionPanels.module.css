@@ -1,0 +1,9 @@
+.root { min-width:0; width:100%; }
+.controls { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:0 0 16px; }
+.controls button { flex:1 1 auto; min-height:44px; border:1px solid currentColor; border-radius:2px; background:transparent; color:inherit; padding:8px 12px; font-size:.875rem; font-weight:600; line-height:1.3; cursor:pointer; }
+.controls button[aria-pressed="true"] { background:var(--blue-hover); color:white; border-color:var(--blue-hover); }
+.panels { display:grid; min-width:0; align-items:start; }
+.panel { grid-area:1/1; min-width:0; visibility:hidden; pointer-events:none; }
+.panel[data-active="true"] { visibility:visible; pointer-events:auto; }
+@media(min-width:901px){ .compare .controls { display:none; } .compare .panels { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:1px; background:var(--line-light); } .compare .panel { grid-area:auto; visibility:visible; pointer-events:auto; display:grid; } }
+@media(max-width:600px){ .controls { gap:5px; margin-bottom:14px; } .controls button { padding:7px 8px; } }
