@@ -155,3 +155,38 @@
 .directorySection h3 { font-family:var(--font-display); font-size:clamp(25px,3vw,42px); font-weight:650; margin:0 0 16px; }
 .directorySection .row h4 { font-size:20px; font-weight:600; line-height:1.25; margin:0; }
 @media(max-width:900px){ .fundingGrid,.grantEntry { grid-template-columns:1fr; } }
+
+/* Compact editorial rhythm: no fixed-height text or forced scrolling. */
+.hero { padding-block:var(--section-space); }
+.heading { font-size:var(--type-display); margin-bottom:14px; }
+.intro { font-size:var(--type-intro); line-height:1.5; }
+.label { margin-bottom:12px; }
+.section { padding-block:var(--section-space); }
+.sectionTitle { font-size:var(--type-section); margin-bottom:16px; }
+.split { gap:var(--section-gap); }
+.prose,.row p,.proofCard p,.card p:not(.price):not(.priceNote),.faq p { font-size:var(--type-body); line-height:1.55; }
+.row { padding-block:12px; }
+.row h3,.proofCard h3 { font-size:clamp(1.125rem,1.6vw,1.5rem); }
+.faq details { padding-block:12px; }
+.faq summary { font-size:1rem; }
+.packageSection { padding-bottom:var(--section-space); }
+.card { padding:clamp(18px,2vw,28px); gap:12px; border:1px solid var(--line-light); }
+.card h2 { font-size:clamp(1.25rem,2vw,1.75rem); }
+.price { font-size:clamp(2.5rem,4vw,3.5rem); }
+.features { gap:7px; padding-top:12px; }
+.features li { font-size:.9375rem; }
+.resourceLinks { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:14px; font-size:.875rem; }
+.featurePanel { border-top:1px solid var(--line-light); padding:20px 0; }
+.featurePanel h3 { font-size:1.5rem; margin:0 0 10px; font-weight:600; }
+.featurePanel p { font-size:1rem; line-height:1.55; margin:0; }
+.proofImage { max-height: min(34vh,320px); }
+.directoryGrid .row { padding-block:14px; }
+.directorySection { margin-top:24px; }
+.directorySection h3 { font-size:1.5rem; }
+.demoForm,.calcForm { padding:18px; gap:10px; }
+.preview { min-height:220px; padding:20px; }
+.previewHero h3 { font-size:1.75rem; }
+.grantEntry { padding-block:24px; gap:var(--section-gap); }
+.grantEntry h3 { font-size:1.5rem; }
+.fundingPanel { padding:20px; }
+@media(max-width:900px){ .card + .card { border:1px solid var(--line-light); } .heading { font-size:clamp(2rem,8vw,3rem); } .sectionTitle { font-size:clamp(1.65rem,6vw,2.25rem); } }

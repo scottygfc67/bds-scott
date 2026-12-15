@@ -1,5 +1,4 @@
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
-import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { links } from "@/lib/landing-content";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -32,19 +31,19 @@ export function SiteFooter() {
           {footerGroups.map(group => (
             <div key={group.heading} className={styles.footerGroup}>
               <h2>{group.heading}</h2>
-              <ul>{group.links.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+              <ul>{group.links.map(item => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul>
             </div>
           ))}
           <div className={styles.footerGroup+" "+styles.footerContactGroup}>
             <h2>Contact</h2>
-            <ul><li><Link href={links.startProject}>Send an enquiry</Link></li><li><a href={links.email}><Mail aria-hidden="true" size={16}/><span>{CONTACT_EMAIL}</span></a></li></ul>
+            <ul><li><a href={links.startProject}>Send an enquiry</a></li><li><a href={links.email}><Mail aria-hidden="true" size={16}/><span>{CONTACT_EMAIL}</span></a></li></ul>
             <p><MapPin aria-hidden="true" size={17}/><span>Belfast, Northern Ireland<br/><small>Working across UK / Ireland</small></span></p>
           </div>
         </nav>
         <div className={styles.footerWordmark} aria-label="Briggs">BRIGGS<span className={styles.footerDot}>.</span></div>
         <div className={styles.footerBottom}>
           <span>© 2026 Briggs Digital Solutions. All rights reserved.</span>
-          <nav aria-label="Legal"><Link href={links.privacy}>Privacy</Link><i aria-hidden="true" /><Link href={links.terms}>Terms</Link></nav>
+          <nav aria-label="Legal"><a href={links.privacy}>Privacy</a><i aria-hidden="true" /><a href={links.terms}>Terms</a></nav>
         </div>
       </div>
     </footer>
