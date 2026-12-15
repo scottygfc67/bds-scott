@@ -219,3 +219,13 @@
 .bigIdea { background:var(--surface-charcoal-deep); }
 .darkSection .blueDot,.darkSection .blueStatement,.darkSection .leadStatement { color:var(--accent-on-dark); }
 .darkSection .sectionCopy > p,.darkSection .smallSupport,.darkSection .modules > p { color:var(--text-muted-dark); }
+
+.heroInner,.sectionInner { padding-block:var(--section-space); min-height:0; }
+.hero h1 { font-size:var(--type-display); margin:18px 0; }
+.sectionCopy h2 { font-size:var(--type-section); margin:16px 0; }
+.heroCopy > p,.sectionCopy > p { font-size:var(--type-body); line-height:1.55; }
+.featureList { margin-top:18px; }
+.featureList article { padding-block:10px; }
+.featureList p { font-size:.9375rem; }
+.bigIdeaGrid,.capabilityGrid { gap:var(--section-gap); grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+@media(max-width:900px){ .bigIdeaGrid,.capabilityGrid { grid-template-columns:1fr; } }

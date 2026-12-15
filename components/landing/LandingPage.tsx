@@ -3,7 +3,7 @@
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -25,6 +25,7 @@ import {
 import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
+import { SectionPanels } from "@/components/layout/SectionPanels";
 import { SiteNavigation } from "./SiteNavigation";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 
@@ -227,9 +228,7 @@ function SelectedWorkSection() {
             <h3>More of our work<span aria-hidden="true">.</span></h3>
             <p>Different industries. Different needs. Built for the business behind each website. <Link href={links.work} className={styles.projectTextLink}>View all work <ArrowUpRight aria-hidden="true" /></Link></p>
           </div>
-          <div className={styles.portfolioGrid}>
-            {otherProjects.map((project, index) => (
-              <article className={styles.portfolioCard} key={project.slug}>
+          <SectionPanels label="Explore more projects" items={otherProjects.map(project=>({label:project.name,content:<article className={styles.portfolioCard} key={project.slug}>
                 <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.portfolioPreview} aria-label={`View ${project.name} website (opens in a new tab)`}>
                   <div className={styles.portfolioBrowserBar} aria-hidden="true"><i /><i /><i /></div>
                   <div className={styles.portfolioScreenshot}>
@@ -241,9 +240,7 @@ function SelectedWorkSection() {
                   <div><h4>{project.name}</h4><p>{project.description}</p></div>
                   <Link href={caseStudyPath(project)} aria-label={`Explore ${project.name} case study`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></Link>
                 </div>
-              </article>
-            ))}
-          </div>
+              </article>}))}/>
         </div>
       </div>
     </section>
@@ -260,15 +257,8 @@ function WhatWeBuildSection() {
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything actually works together.</p></Reveal>
           <div className={styles.buildMicrocopy}>Websites.<br />Management systems.<br />Digital systems.<br />Built for you.</div>
         </div>
-        <div className={styles.buildGrid}>
-          {buildAreas.map((area, index) => (
-            <Reveal className={styles.buildArea} key={area.number} delay={index * 0.06} amount={0.12}>
-              <div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div>
-              <div className={styles.buildAreaTitleRow}><h3>{area.title}</h3><span className={styles.decorativeArrow} aria-hidden="true"><ArrowRight /></span></div>
-              <p>{area.body}</p>
-              <div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 92vw, 31vw" /></div>
-            </Reveal>
-          ))}
+        <div className={styles.compactPanels}>
+          <SectionPanels label="Explore our services" items={buildAreas.map((area,index)=>({label:area.title,content:<article className={styles.servicePanel}><div><div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div><h3>{area.title}</h3><p>{area.body}</p><Link className={styles.panelLink} href={["/small-business-web-design","/custom-cms-development","/bespoke-software-development"][index]}>Explore service <ArrowUpRight aria-hidden="true" size={16}/></Link></div><div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 90vw, 50vw"/></div></article>}))}/>
         </div>
       </div>
     </section>
@@ -276,56 +266,6 @@ function WhatWeBuildSection() {
 }
 
 export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [journey, setJourney] = useState({ start: 0, end: 0, current: 0, complete: false });
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const root = timelineRef.current;
-      const first = nodeRefs.current[0];
-      const last = nodeRefs.current[processSteps.length - 1];
-      if (!root || !first || !last) return;
-      const rootTop = root.getBoundingClientRect().top;
-      const firstRect = first.getBoundingClientRect();
-      const lastRect = last.getBoundingClientRect();
-      const start = firstRect.top + firstRect.height / 2 - rootTop;
-      const end = lastRect.top + lastRect.height / 2 - rootTop;
-      // Travel only after the first circle crosses the viewport reading line,
-      // and end precisely when the launch circle reaches that same line.
-      const readingLine = window.innerHeight * 0.62;
-      const distance = lastRect.top + lastRect.height / 2 - (firstRect.top + firstRect.height / 2);
-      const progress = distance > 0
-        ? Math.max(0, Math.min(1, (readingLine - (firstRect.top + firstRect.height / 2)) / distance))
-        : 0;
-      const current = start + (end - start) * progress;
-      setJourney(previous =>
-        Math.abs(previous.current - current) < 0.5 &&
-        Math.abs(previous.start - start) < 0.5 &&
-        Math.abs(previous.end - end) < 0.5 &&
-        previous.complete === (progress >= 1)
-          ? previous
-          : { start, end, current, complete: progress >= 1 }
-      );
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    const observer = new ResizeObserver(schedule);
-    if (timelineRef.current) observer.observe(timelineRef.current);
-    nodeRefs.current.forEach(node => { if (node) observer.observe(node); });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    schedule();
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
   return (
     <section id="how-we-work" className={styles.processSection}>
       <div className={styles.sectionInner}>
@@ -335,20 +275,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
           <Reveal delay={0.08}><p className={styles.sectionIntro}>From our first call to launch, we work with you to build something that fits the way your business actually operates. We aim to deliver in 14 days or less, depending on the project.</p></Reveal>
           <div className={styles.processMicrocopy}>Discovery first.<br />Built together.<br />14-day target.</div>
         </div>
-        <div className={styles.timeline} ref={timelineRef}>
-          <div className={styles.timelineLine} aria-hidden="true" />
-          <div className={styles.timelineProgress} style={{ top: journey.start, height: Math.max(0, journey.current - journey.start) }} aria-hidden="true" />
-          <span className={`${styles.timelineTravelDot} ${journey.complete ? styles.timelineTravelDotComplete : ""}`} style={{ top: journey.current }} aria-hidden="true"><Check className={styles.timelineCheck} strokeWidth={3} /></span>
-          {processSteps.map((step, index) => (
-            <Reveal className={styles.timelineStep} key={step.number} delay={index * 0.07} amount={0.2}>
-              <header><strong>{step.number}</strong><i /><span>{step.label}</span></header>
-              <h3>{step.title}</h3>
-              <span ref={node => { nodeRefs.current[index] = node; }} className={`${styles.timelineNode} ${index === processSteps.length - 1 ? styles.timelineNodeFinal : ""}`} aria-hidden="true" />
-              <p>{step.body}</p>
-              <ul>{step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-            </Reveal>
-          ))}
-        </div>
+        <div className={styles.compactPanels}><SectionPanels label="Explore our process" items={processSteps.map(step=>({label:step.label,content:<article className={styles.processPanel}><div><h3>{step.title}</h3><p>{step.body}</p></div><ul>{step.bullets.map(bullet=><li key={bullet}><Check size={17} aria-hidden="true"/>{bullet}</li>)}</ul></article>}))}/></div>
         <Reveal className={styles.reassurance} amount={0.1}>
           <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>

@@ -160,3 +160,10 @@
 .darkBand .textLink,.darkBand .related a { color:var(--accent-on-dark); }
 .darkBand :focus-visible { outline-color:var(--accent-on-dark); }
 .compactCase .narrative.darkBand { padding-block:clamp(24px,3.2vw,44px); margin-bottom:0; }
+
+.intro { margin-bottom:var(--section-space); }
+.intro h1,.compactCase .detailIntro h1 { font-size:var(--type-display); }
+.intro p { font-size:var(--type-intro); }
+.project,.detailSection { padding-block:var(--section-space); gap:var(--section-gap); }
+.copy h2,.cta h2,.narrative h2,.detailSection h2 { font-size:var(--type-section); }
+.detailHero { margin-bottom:var(--section-space); }

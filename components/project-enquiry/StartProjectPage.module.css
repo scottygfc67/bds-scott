@@ -306,3 +306,14 @@
   .enquiryShell .enquiryIntro { padding:0; }
   .enquiryShell .enquiryIntro h2 { font-size:clamp(32px,8vw,44px); }
 }
+
+.discoveryShell,.enquiryShell,.sectionInner { padding-block:var(--section-space); gap:var(--section-gap); }
+.discoveryShell .contactHeading,.enquiryShell .enquiryIntro h2,.nextHeading h2,.faqInner h2 { font-size:var(--type-section); }
+.discoveryDetails { padding-top:0; }
+.discoveryDetails .preferEmail,.discoveryDetails .location { margin-top:18px; }
+.bookingOption { padding-top:14px; gap:10px; }
+.formPanel { padding:clamp(18px,2vw,28px); }
+.detailsGrid { gap:14px; }
+.faqItem button { min-height:56px; padding-block:12px; }
+.nextGrid article { padding-block:16px; }
+.nextGrid h3 { min-height:0; }
