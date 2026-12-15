@@ -2,6 +2,8 @@
 .trigger:hover { background:rgba(255,255,255,.1); border-color:var(--accent-on-dark); }
 .trigger:focus-visible { outline-color:var(--accent-on-dark); }
 .trigger svg { width:22px; height:22px; }
+/* The existing circular button is the outer ring of the information icon. */
+.trigger svg circle { display:none; }
 .dialog { position:fixed; inset:0; margin:auto; padding:0; width:min(650px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain; border:1px solid var(--line-dark); border-radius:12px; background:var(--paper-bright); color:var(--ink); box-shadow:0 25px 90px rgba(0,0,0,.35); text-align:left; }
 .dialog::backdrop { background:rgba(11,13,14,.8); backdrop-filter:blur(5px); }
 :global(html:has(dialog[data-service-info-modal][open])), :global(body:has(dialog[data-service-info-modal][open])) { overflow:hidden; }
@@ -15,7 +17,7 @@
 .close:hover { background:rgba(255,255,255,.12); }
 .close:focus-visible { outline-color:var(--accent-on-dark); }
 .body { padding:28px 30px 32px; }
-.body h3 { font-family:var(--font-display); font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.2; margin:0 0 12px; }
+.dialog .body h3 { font-family:var(--font-display); font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.2; margin:0 0 12px; }
 .body p { color:var(--text-muted-light); font-size:16px; line-height:1.6; margin:0 0 20px; }
 .body h4 { font-size:15px; font-weight:600; margin:0 0 12px; }
 .body ul { list-style:none; padding:0; margin:0 0 24px; display:grid; gap:10px; }
@@ -26,4 +28,4 @@
 .body .note { font-size:13px; margin-bottom:18px; }
 .link { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--blue-hover); color:white; padding:14px 20px; min-height:48px; border-radius:2px; font-size:15px; font-weight:600; }
 .link:hover { background:var(--blue); }
-@media(max-width:600px) { .dialog { width:calc(100% - 24px); max-height:calc(100dvh - 24px); } .header { padding:24px 65px 24px 22px; } .logo { width:120px; margin-bottom:18px; } .close { top:22px; right:16px; } .body { padding:24px 22px; } .body h3 { font-size:22px; } }
+@media(max-width:600px) { .dialog { width:calc(100% - 24px); max-height:calc(100dvh - 24px); } .header { padding:24px 65px 24px 22px; } .logo { width:120px; margin-bottom:18px; } .close { top:22px; right:16px; } .body { padding:24px 22px; } .dialog .body h3 { font-size:22px; } }
