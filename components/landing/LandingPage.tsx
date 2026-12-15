@@ -26,6 +26,7 @@ import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } 
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
+import { ServiceInfo } from "./ServiceInfo";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -264,7 +265,7 @@ function WhatWeBuildSection() {
           {buildAreas.map((area, index) => (
             <Reveal className={styles.buildArea} key={area.number} delay={index * 0.06} amount={0.12}>
               <div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div>
-              <div className={styles.buildAreaTitleRow}><h3>{area.title}</h3><span className={styles.decorativeArrow} aria-hidden="true"><ArrowRight /></span></div>
+              <div className={styles.buildAreaTitleRow}><h3>{area.title}</h3><ServiceInfo title={area.title} triggerClassName={styles.decorativeArrow} /></div>
               <p>{area.body}</p>
               <div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 92vw, 31vw" /></div>
             </Reveal>
