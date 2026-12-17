@@ -5,8 +5,8 @@
 .heroOverlay { z-index: -1; background: linear-gradient(90deg,rgba(5,12,17,.88) 0%,rgba(5,12,17,.69) 38%,rgba(5,12,17,.34) 72%,rgba(5,12,17,.22) 100%),linear-gradient(180deg,rgba(4,8,11,.12) 0%,rgba(4,8,11,.06) 52%,rgba(3,7,9,.58) 100%); }
 .header { position: absolute; z-index: 20; top: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, var(--content-max)); padding: 36px var(--page-gutter) 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 50px; }
 .header { animation: fadeDown .45s cubic-bezier(.22,1,.36,1) both; }
-.logoLink { display: block; line-height: 0; position: relative; z-index: 31; }
-.logo { display: block; width: clamp(205px,15vw,255px); height: auto; }
+.logoLink { display: block; line-height: 0; position: relative; z-index: 31; padding: 10px 12px; width: clamp(205px,15vw,255px); }
+.logo { display: block; width: 100%; height: auto; }
 .desktopNav { display: flex; justify-content: flex-end; gap: clamp(28px,3.5vw,64px); align-items: center; font-size: 16px; }
 .desktopNav a { position: relative; padding: 12px 0; }
 .desktopNav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
@@ -218,7 +218,7 @@
   .heroImage { object-position: 72% center; }
   .heroOverlay { background: linear-gradient(180deg,rgba(4,12,18,.91) 0%,rgba(4,12,18,.76) 43%,rgba(3,8,12,.25) 70%,rgba(2,6,9,.65) 100%); }
   .header { padding-top: 30px; }
-  .logo { width: 185px; }
+  .logoLink { width: 185px; padding: 8px; }
   .menuButton { width: 46px; height: 40px; padding: 8px 6px; background: var(--dark-deep); border: 1px solid rgba(255,255,255,.16); }
   .heroContent { padding: 146px var(--page-gutter) 310px; }
   .heroEyebrow { font-size: 9px; letter-spacing: .18em; gap: 9px; white-space: nowrap; }
@@ -316,7 +316,7 @@
   :global(:root) { --page-gutter: 22px; }
   .hero { min-height: max(100dvh, 760px); }
   .heroContent { padding-top: 126px; padding-bottom: 275px; }
-  .logo { width: 168px; }
+  .logoLink { width: 168px; padding: 8px; }
   .header { padding-top: 24px; }
   .heroEyebrow { font-size: 8px; }
   .heroTitle { font-size: clamp(51px,15vw,63px); margin-top: 22px; }
@@ -633,7 +633,7 @@
     padding-top: clamp(18px, 3.2vh, 36px);
     gap: clamp(12px, 1.65vw, 30px);
   }
-  .hero > .header .logo { width: clamp(160px, 14vw, 255px); }
+  .hero > .header .logoLink { width: clamp(160px, 14vw, 255px); }
   .hero > .header .desktopNav { min-width: 0; gap: clamp(12px, 1.7vw, 32px); font-size: clamp(13px, 1.15vw, 16px); }
   .hero > .header .desktopNav a { white-space: nowrap; }
   .hero > .header .headerCta { height: clamp(44px, 6.5vh, 62px); padding-inline: clamp(16px, 1.8vw, 30px); gap: clamp(12px, 1.5vw, 24px); }
@@ -732,5 +732,5 @@
 .footerContactGroup p { font-size:14px; line-height:1.6; margin:16px 0 0; }
 .footerContactGroup small { color:var(--text-muted-dark); font-size:12px; }
 @media(max-width:767px) { .footerDirectory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px; padding:24px 0 32px; margin-top:0; } .footerContactGroup { grid-column:1/-1; border-top:1px solid var(--line-dark); padding-top:22px; } .footerGroup ul { gap:8px; } }
-@media(min-width:901px) and (max-width:1150px){ .hero > .header { gap:14px; } .hero > .header .logo { width:150px; } .hero > .header .desktopNav { font-size:13px; } .hero > .header .headerCta { padding-inline:14px; gap:10px; } }
+@media(min-width:901px) and (max-width:1150px){ .hero > .header { gap:14px; } .hero > .header .logoLink { width:150px; padding:6px 8px; } .hero > .header .desktopNav { font-size:13px; } .hero > .header .headerCta { padding-inline:14px; gap:10px; } }
 @media(max-width:900px){ .mobileMenu nav { margin-block:0; } }

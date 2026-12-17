@@ -1,6 +1,6 @@
 .header { position: relative; z-index: 40; width: min(100%, var(--content-max)); min-height: 112px; margin: 0 auto; padding: 30px var(--page-gutter); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(28px,4vw,68px); animation: fadeDown .45s cubic-bezier(.22,1,.36,1) both; }
-.logoLink { position: relative; z-index: 42; display: block; line-height: 0; }
-.logo { display: block; width: clamp(205px,15vw,255px); height: auto; filter: invert(1); }
+.logoLink { position: relative; z-index: 42; display: block; line-height: 0; padding: 10px 12px; width: clamp(205px,15vw,255px); }
+.logo { display: block; width: 100%; height: auto; filter: invert(1); }
 .desktopNav { display: flex; justify-content: flex-end; gap: clamp(22px,2.4vw,42px); font-size: 14px; font-weight: 600; }
 .desktopNav a { position: relative; padding: 10px 0; }
 .desktopNav a::after { content: ""; position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--blue); transform: scaleX(0); transform-origin: right; transition: transform .22s ease; }
@@ -16,7 +16,7 @@
 
 @media (min-width: 1200px) {
   .compact { min-height: 80px; padding: 17px clamp(72px,6.5vw,110px); gap: clamp(24px,3.2vw,48px); }
-  .compact .logo { width: 150px; }
+  .compact .logoLink { width: 150px; padding: 6px 8px; }
   .compact .desktopNav { gap: 31px; font-size: 12px; font-weight: 600; }
   .compact .desktopNav a { padding: 7px 0; }
   .compact .desktopNav a::after { bottom: 1px; }
@@ -47,7 +47,7 @@
 
 @media (max-width: 767px) {
   .header { min-height: 88px; padding-top: 24px; padding-bottom: 18px; }
-  .logo { width: 168px; }
+  .logoLink { width: 168px; padding: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,5 +60,5 @@
 
 .mobileMenu a { font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:1.2; text-transform:none; }
 
-@media(min-width:901px) and (max-width:1150px){ .header,.compact { gap:14px; } .logo,.compact .logo { width:150px; } .headerCta { padding-inline:14px; gap:10px; } .desktopNav { font-size:13px; } }
+@media(min-width:901px) and (max-width:1150px){ .header,.compact { gap:14px; } .logoLink,.compact .logoLink { width:150px; padding:6px 8px; } .headerCta { padding-inline:14px; gap:10px; } .desktopNav { font-size:13px; } }
 @media(max-width:900px){ .mobileMenu nav { margin-block:0; } }
