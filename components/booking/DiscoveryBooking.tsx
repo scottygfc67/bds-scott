@@ -57,7 +57,7 @@ export function DiscoveryBookingProvider({ children }: { children: ReactNode }) 
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.brand}>
-            <Image src="/bdslogo.png" width={740} height={181} sizes="155px" alt="Briggs Digital Solutions" className={styles.logo} />
+            <Image src="/briggs-wordmark-light.png" width={1436} height={396} sizes="155px" alt="Briggs Digital Solutions" className={styles.logo} />
             <p className={styles.label}><CalendarDays size={14} aria-hidden="true" /> DISCOVERY CALL</p>
             <h2 id="discovery-booking-heading">Let's talk about your project<span>.</span></h2>
             <p className={styles.summary}><Clock size={16} aria-hidden="true" /> 30 minutes · Choose a time that suits you.</p>

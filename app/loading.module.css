@@ -12,7 +12,7 @@
 .mark {
   width: clamp(60px,5.5vw,76px);
   aspect-ratio: 1;
-  background: url('/favicon.ico') center / contain no-repeat;
+  background: url('/brand-icon.png') center / contain no-repeat;
   animation: markPulse 850ms ease-in-out infinite alternate;
 }
 

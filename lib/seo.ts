@@ -9,7 +9,7 @@ export const DEFAULT_DESCRIPTION =
   "Belfast web design and development agency building bespoke websites, custom software and business management systems across Northern Ireland, the UK and Ireland.";
 
 export const SOCIAL_IMAGE = {
-  url: "/og-image.png",
+  url: "/og-image-briggs.png",
   width: 1200,
   height: 630,
   alt: SITE_NAME,

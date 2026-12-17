@@ -50,7 +50,7 @@ export function ServiceInfo({ title, triggerClassName }: { title: keyof typeof d
     }}>
       <div className={styles.shell}>
         <header className={styles.header}>
-          <Image src="/bdslogo.png" alt="Briggs Digital Solutions" width={740} height={181} sizes="145px" className={styles.logo}/>
+          <Image src="/briggs-wordmark-light.png" alt="Briggs Digital Solutions" width={1436} height={396} sizes="145px" className={styles.logo}/>
           <p className={styles.label}>{detail.label}</p>
           <h2 id={id+"-title"}>{title}<span>.</span></h2>
           <button type="button" className={styles.close} aria-label="Close service information" onClick={()=>dialog.current?.close()}><X aria-hidden="true" size={23}/></button>

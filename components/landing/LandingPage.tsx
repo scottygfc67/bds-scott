@@ -85,10 +85,10 @@ function LandingHeader() {
     <motion.header className={styles.header} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: easing }}>
       <Link href="/" aria-label="Briggs Digital Solutions — home" className={styles.logoLink}>
         <Image
-          src="/bdslogo.png"
+          src="/briggs-wordmark-light.png"
           alt="Briggs Digital Solutions"
-          width={740}
-          height={181}
+          width={1436}
+          height={396}
           sizes="(max-width: 420px) 168px, (max-width: 767px) 185px, 255px"
           className={styles.logo}
           priority

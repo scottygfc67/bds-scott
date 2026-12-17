@@ -2,10 +2,10 @@
 
 **Status:** Living strategy and identity brief  
 **Last updated:** 17 December 2026  
-**Approved:** Core colour palette and the professional, contemporary creative direction.  
-**In development:** Final brand messaging, visual identity, typography, logo family, graphic system, motion language and website redesign.
+**Approved:** Core colour palette, primary angular wordmark, violet B favicon/app icon, and the professional, contemporary creative direction.  
+**In development:** Final brand messaging, typography system, expanded logo family, graphic system, motion language and website redesign.
 
-This folder is the source of truth for the rebrand. It records the actual reasoning behind the identity rather than treating the brand as a collection of arbitrary styling decisions. It does not replace the existing production design until a new identity and website have been approved.
+This folder is the source of truth for the rebrand. It records the actual reasoning behind the identity rather than treating the brand as a collection of arbitrary styling decisions. The approved logo and favicon are being rolled out to the current site; the wider website redesign remains a separate approval.
 
 ## 1. What we do
 
@@ -34,37 +34,35 @@ The business can challenge conventional approaches through the quality of its wo
 | --- | --- | --- |
 | Charcoal | `#181818` | Grounds the identity. Professional, engineered, stable and confident; foundational dark surface and primary text on light surfaces. |
 | Off-white | `#F7F7F2` | Grounds the identity alongside charcoal. Clean, approachable, refined and spacious; foundational light surface and light text. |
-| Acid green | `#C6F24E` | The youthful spark. Fresh, energetic and contemporary; the primary expressive brand accent. |
-| Signal red | `#E32D40` | Confidence and conviction. Balances and grounds the liveliness of acid green, creating a distinct, more assured character. The secondary expressive accent. |
+| Acid green | `#C6F24E` | The youthful spark. Fresh, energetic and contemporary; an intentionally selective accent. |
+| Royal violet | `#6433C7` | Premium, confident and distinctly modern; the primary expressive brand colour, used more prominently than acid green. |
 
 ### Why these colours work together
 
-The founder approved this specific combination because each colour contributes a different emotional quality: charcoal and off-white ground the brand in professionalism, acid green introduces youthful energy, and signal red balances that energy with confidence. The combination should feel distinctive and sophisticated, not like an ordinary software agency, a streetwear brand or an overly industrial business.
-
-Signal red is deliberately distinct from VitalGlo's vermilion. The identity does not include the previously explored muddy machine-green shade or the existing generic hyperlink-blue accent.
+Charcoal and off-white ground the identity in professionalism. Acid green introduces youthful energy; royal violet adds a premium, confident quality and carries more of the expressive visual identity. Royal violet supersedes the earlier signal-red direction. The identity should remain sophisticated, not generic corporate software or streetwear.
 
 ### Colour usage
 
 - Charcoal and off-white establish the visual foundation and carry most reading surfaces.
-- Acid green is the main accent, used intentionally on key calls to action, graphic compositions and distinctive moments of the digital experience.
-- Signal red provides selective confidence, contrast and visual energy; it can be used in graphics, motion and particular highlights, without competing with acid green on every surface.
+- Royal violet is the primary expressive accent, suitable for brand surfaces, hero compositions, and the approved favicon.
+- Acid green is a selective energetic accent, used intentionally where hierarchy and contrast warrant it.
 - Use the two accents at different intensities across layouts. No fixed colour-percentage rule has been approved; compositions should be guided by hierarchy, context and readability.
 - Do not introduce extra brand hues without approval. Functional UI states and neutral tints may be defined in the implementation system where accessibility or legibility requires them.
 
 ### Preliminary accessibility checks
 
-The following WCAG relative-luminance contrast ratios are calculated from the approved HEX colours (rounded). These are not a full accessibility audit.
+These calculated WCAG relative-luminance contrast ratios are preliminary, not a full audit.
 
 | Pairing | Contrast | Practical guidance |
 | --- | ---: | --- |
-| Charcoal / off-white | 16.52:1 | Excellent for body text. |
-| Charcoal / acid green | 13.71:1 | Excellent for body text and CTA labels. |
-| Off-white / acid green | 1.21:1 | Do not use for text; use charcoal text on acid surfaces. |
-| Charcoal / signal red | 3.99:1 | Not sufficient for normal-sized WCAG AA text. |
-| Off-white / signal red | 4.14:1 | Not sufficient for normal-sized WCAG AA text. |
-| Acid green / signal red | 3.44:1 | Not sufficient for normal-sized WCAG AA text. |
+| Charcoal / off-white | 16.52:1 | Excellent for text. |
+| Charcoal / acid green | 13.71:1 | Excellent for text and CTA labels. |
+| Off-white / acid green | 1.21:1 | Avoid for text. |
+| Charcoal / royal violet | 2.40:1 | Avoid for text. |
+| Off-white / royal violet | 6.88:1 | Suitable for normal-sized text. |
+| Acid green / royal violet | 5.71:1 | Meets AA for normal-sized text; use selectively. |
 
-Keep the approved red as a signature brand colour. Where small text or controls require stronger contrast, use a suitable accessible treatment rather than silently changing the core brand palette. Validate actual layouts, hover and focus states during implementation.
+Use charcoal text on acid and off-white text on violet. Test actual pairings, controls, hover and focus states during implementation.
 
 ## 4. Visual identity direction
 
@@ -74,10 +72,10 @@ The goal is a premium digital development studio with younger creative energy, n
 - A clean, original logo family, legible at small sizes, with an identifiable favicon and secondary lockups.
 - Purposeful graphic elements derived from the eventual logo and brand concept, rather than arbitrary decorative patterns.
 - Thoughtful editorial layouts, generous whitespace and genuine project imagery.
-- Considered use of black, off-white, acid green and red to create contrast and rhythm.
+- Considered use of charcoal, off-white, royal violet and acid green to create contrast and rhythm.
 - Polished motion that strengthens the story and communicates functionality rather than distracting from it.
 
-The current full business name remains **Briggs Digital Solutions**. A shortened wordmark, final typefaces, logo symbol, tagline and other creative assets remain to be explored and approved.
+The current full business name remains **Briggs Digital Solutions**. The approved primary wordmark is angular uppercase BRIGGS with DIGITAL SOLUTIONS beneath. The favicon is the matching off-white B on a royal violet tile. The logo is monochromatic (charcoal on light surfaces; off-white on dark surfaces). Site-ready raster assets are in `public/briggs-wordmark-light.png`, `public/briggs-wordmark-dark.png`, `public/brand-icon.png` and `app/favicon.ico`. Final vector masters, clear-space rules, supporting typefaces and the wider brand system remain to be developed.
 
 ## 5. Website redesign principles
 
@@ -91,10 +89,10 @@ The current full business name remains **Briggs Digital Solutions**. A shortened
 
 ## 6. Next milestones
 
-1. Develop several original logo and typography directions using the approved palette.
-2. Select and refine an identity; define logo variations, clear space, favicon, typography scale, imagery, graphic motifs, iconography and motion.
+1. Refine the approved angular wordmark and B icon into final vector masters.
+2. Define logo variations, clear space, typography scale, imagery, graphic motifs, iconography and motion.
 3. Establish reusable design tokens and brand guidelines (including guidelines for colour pairings).
 4. Design distinct desktop and mobile website concepts.
 5. Build the approved direction in a separate preview branch; verify SEO, accessibility, performance and navigation before replacing production.
 
-**Decision log — 17 December 2026:** Approved charcoal `#181818`, off-white `#F7F7F2`, acid green `#C6F24E` and signal red `#E32D40`. The palette's purpose is to combine professional grounding, youthful energy and confident character. No website redesign or final logo has been approved yet.
+**Decision log — 17 December 2026:** Approved charcoal `#181818`, off-white `#F7F7F2`, acid green `#C6F24E`, and royal violet `#6433C7` (superseding signal red). Approved the matching angular BRIGGS DIGITAL SOLUTIONS wordmark and violet B app icon, with permission to replace existing website branding assets. The broader website redesign and colour rollout are not yet approved.

@@ -22,7 +22,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: SITE_NAME,
   url: SITE_ORIGIN,
-  logo: absoluteUrl("/bdslogo.png"),
+  logo: absoluteUrl("/briggs-wordmark-dark.png"),
   email: CONTACT_EMAIL,
   address: {
     "@type": "PostalAddress",

@@ -30,10 +30,10 @@ export function LightSiteHeader({ active, compact = false }: { active?: "work" |
     <header className={`${styles.header} ${compact ? styles.compact : ""} ${open ? styles.headerOpen : ""}`}>
       <Link href="/" aria-label="Briggs Digital Solutions — home" className={styles.logoLink}>
         <Image
-          src="/bdslogo.png"
+          src="/briggs-wordmark-light.png"
           alt="Briggs Digital Solutions"
-          width={740}
-          height={181}
+          width={1436}
+          height={396}
           sizes="(max-width: 767px) 168px, 255px"
           className={styles.logo}
           priority

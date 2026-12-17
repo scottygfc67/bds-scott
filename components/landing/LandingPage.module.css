@@ -159,8 +159,7 @@
 .footerContact svg { width: 30px; height: 30px; stroke-width: 1.4; }
 .footerContact p { margin: 0; }
 .footerContact p span { display: block; color: #aeadab; margin-top: 8px; }
-.footerWordmark { display: inline-block; max-width: 100%; font-family: var(--font-display); font-weight: 900; font-size: clamp(150px,22.7vw,380px); line-height: .68; letter-spacing: -.075em; background-image: url('/footer.png'); background-size: cover; background-position: center 58%; color: transparent; -webkit-text-fill-color: transparent; background-clip: text; -webkit-background-clip: text; user-select: none; padding-right: .04em; }
-.footerDot { color: var(--blue); -webkit-text-fill-color: var(--blue); }
+.footerWordmark { display: block; width: min(100%, 1100px); height: auto; user-select: none; }
 .footerBottom { display: flex; justify-content: space-between; align-items: center; color: #b5b4b1; font-size: 12px; margin-top: 26px; }
 .footerBottom nav { display: flex; align-items: center; gap: 22px; }
 .footerBottom nav a { text-decoration: underline; text-underline-offset: 4px; }
@@ -310,7 +309,6 @@
   .footerContact > * { min-height: 90px; gap: 20px; padding: 20px 0; font-size: 13px; }
   .footerContact > div { border-left: 0; border-top: 1px solid rgba(255,255,255,.35); padding-left: 0; }
   .footerContact svg { width: 25px; height: 25px; }
-  .footerWordmark { display: block; font-size: clamp(76px,24.5vw,118px); line-height: .72; letter-spacing: -.07em; background-position: 44% 56%; }
   .footerBottom { display: grid; gap: 18px; line-height: 1.5; margin-top: 30px; }
 }
 
@@ -345,7 +343,6 @@
 }
 
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  .footerWordmark { color: #d8d8d5; -webkit-text-fill-color: #d8d8d5; background: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -726,7 +723,7 @@
   .heroProof { padding-block:20px; }
 }
 
-/* Compact footer; the photographic wordmark and approved black stay unchanged. */
+/* Compact footer; keep the approved dark surface. */
 .footerDirectory { grid-template-columns:1fr 1fr 1.55fr; gap:clamp(24px,5vw,70px); padding:30px 0 42px; margin-top:26px; }
 .footerGroup h2 { margin-bottom:14px; }
 .footerGroup ul { gap:9px; }
