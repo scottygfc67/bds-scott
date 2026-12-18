@@ -51,3 +51,15 @@
 
 .book,.planButton,.plan:nth-child(2) .planButton {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);}
 .book:hover,.planButton:hover,.plan:nth-child(2) .planButton:hover {background:var(--cta-hover);color:var(--cta-ink);border-color:var(--cta-hover);}
+
+/* Open editorial comparison, rather than three small product cards. */
+@media(min-width:781px){
+ .pricingGrid{max-width:none;gap:0;border-block:1px solid #18181835;}
+ .plan{border:0;border-right:1px solid #18181835;border-radius:0;background:transparent;padding:clamp(22px,3vw,40px);}
+ .plan:nth-child(2){border-color:#18181835;box-shadow:none;background:#ede7f7;}
+ .plan:last-child{border-right:0;}
+ .plan h2{font-size:clamp(20px,2vw,27px);}
+ .planPrice{font-size:clamp(38px,3.6vw,52px);}
+ .plan li{font-size:14px;}
+ .description{min-height:64px;font-size:15px;}
+}

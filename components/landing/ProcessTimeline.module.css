@@ -43,3 +43,14 @@
 .deliverable{padding:14px;gap:6px;}
 .deliverable ul{gap:5px;}
 .nextPrev{padding:4px 20px;}
+
+.compact{margin-top:clamp(24px,3vw,42px);}
+.compact .rail{background:#18181836;}
+.compact .stepButton{color:#181818;}
+.compact .stepButton[aria-pressed=true] strong{color:#452098;}
+.compact .stepButton>span{border-color:#18181838;}
+.compact .stepButton>span[data-passed=true]{background:#6433C7;border-color:#6433C7;}
+.detailArea{max-width:none;border-radius:3px;}
+.detail{padding:clamp(20px,2.4vw,36px);gap:clamp(24px,4vw,70px);}
+.deliverable{border-radius:3px;padding:20px;}
+.nextPrev{padding-inline:clamp(20px,2.4vw,36px);}

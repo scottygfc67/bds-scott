@@ -130,7 +130,7 @@ function HeroSection() {
         <h1 className={styles.heroTitle}>
           <span className={styles.heroSemanticTitle}>
             WEB DESIGN<br />{" "}
-            THAT DOES<br />{" "}
+            THAT DOES<br className={styles.heroOptionalBreak} />{" "}
             MORE<span className={styles.blueDot}>.</span>
           </span>
         </h1>
@@ -240,7 +240,7 @@ function SelectedWorkSection() {
           <div className={styles.photoProjects} style={{gridTemplateColumns:otherProjects.map((_,i)=>i===activeProject?"2.25fr":"1fr").join(" ")}}>
             {otherProjects.map((project,i) => (
               <article className={styles.photoProject} key={project.slug} data-active={i===activeProject}>
-                <Image src={project.desktopImage} alt={project.name+" homepage screenshot"} fill sizes="(max-width: 700px) 90vw, 400px" />
+                <div className={styles.photoMedia}><Image src={project.desktopImage} alt={project.name+" homepage screenshot"} fill sizes="(max-width: 700px) 90vw, 480px" /></div>
                 <button className={styles.photoSelect} type="button" aria-pressed={i===activeProject} aria-label={"Show "+project.name} onClick={()=>setActiveProject(i)}><span>{project.name}</span><ArrowUpRight size={18} aria-hidden="true"/></button>
                 <div className={styles.photoDetails} hidden={i!==activeProject}>
                   <small>{project.category} · {project.year}</small><p>{project.description}</p>
@@ -277,15 +277,30 @@ function WhatWeBuildSection() {
           <h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2>
           <p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything works together.</p>
         </div>
-        <div className={styles.bentoTabs} role="group" aria-label="Explore our services">{["Websites","Admin tools","Digital systems","Automation"].map((label,i)=><button key={label} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>{label}</button>)}</div>
-        <div className={styles.bentoGrid}>
-          {buildAreas.map((area,index)=>(
-            <article className={styles.bentoCard} key={area.number} data-area={index} data-shown={active===index}>
-              <div className={styles.bentoText}><div className={styles.bentoTitle}><h3>{area.title}</h3><ServiceInfo title={area.title} triggerClassName={styles.bentoInfo}/></div><p>{area.body}</p></div>
-              <div className={styles.bentoIllustration}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 700px) 90vw, 520px"/></div>
+        <div className={styles.serviceShowcase}>
+          <div className={styles.serviceRail} role="group" aria-label="Explore our services">
+            {buildAreas.map((area,index)=>(
+              <article className={styles.serviceRow} key={area.number} data-active={active===index}>
+                <div className={styles.serviceRowTop}>
+                  <h3><button className={styles.servicePick} type="button" aria-pressed={active===index} onClick={()=>setActive(index)}>{area.title}<ArrowUpRight size={20} aria-hidden="true"/></button></h3>
+                  <ServiceInfo title={area.title} triggerClassName={styles.serviceInfo}/>
+                </div>
+                <p hidden={active!==index}>{area.body}</p>
+              </article>
+            ))}
+            <article className={styles.serviceRow} data-active={active===3}>
+              <div className={styles.serviceRowTop}><h3><button className={styles.servicePick} type="button" aria-pressed={active===3} onClick={()=>setActive(3)}>Automation<ArrowUpRight size={20} aria-hidden="true"/></button></h3></div>
+              <p hidden={active!==3}>Turn customer enquiries into organised, actionable information.</p>
             </article>
-          ))}
-          <EnquiryIllustration shown={active===3}/>
+          </div>
+          <div className={styles.serviceStage}>
+            {buildAreas.map((area,index)=>(
+              <div className={styles.serviceVisual} key={area.number} hidden={active!==index}>
+                <Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 800px) 90vw, 55vw"/>
+              </div>
+            ))}
+            <div className={styles.serviceVisual} hidden={active!==3}><EnquiryIllustration shown={active===3}/></div>
+          </div>
         </div>
       </div>
     </section>

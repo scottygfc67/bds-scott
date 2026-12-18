@@ -27,3 +27,10 @@ Grain is an optional editorial accent, never a general surface token. The hero u
 
 ## Action colour and varied alignment
 Primary conversion buttons use acid #C6F24E with charcoal foreground; a darker acid hover preserves legibility. Violet stays on interface selection, illustrations, and accents. Outlined secondary actions retain hierarchy. Hero, global navigation, and photographic cutout footer use the wide 1680px frame; interior content retains 1060px. Alternate centred introductions with left-led, split editorial headings. Service/industry hero copy is left-aligned; pricing and resource introductions remain centred.
+
+### Wide editorial exploration — 18 December 2026
+
+- Full-width sections with restrained gutters and legible, bounded copy. Centre the photo hero; retain the violet wash, selective grain, acid actions, logo and existing photographic footer.
+- Agency-style work composition and image-led project chooser; violet service rail with stationary media stage and four selectable services; wide live admin demo and charcoal integration workflow. Acid process band with dark CTA for contrast.
+- Reference patterns (adapted to Briggs content and brand, not copied): Unsection agency sections, portfolio/carousel and tabbed process patterns (https://unsection.com/), paired with Aceternity-style functional illustrations (https://ui.aceternity.com/blocks/illustrations/chat-conversation and https://ui.aceternity.com/blocks/bento-grids/feature-grid-with-illustrations-and-bento).
+- Preserve existing copy, links, project previews and booking workflows. No new site-wide grain.
