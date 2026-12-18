@@ -993,7 +993,7 @@
 
 .bentoTitle .bentoInfo svg circle{display:block!important;}
 
-/* Grain is restrained to the hero and automation illustration. */
+/* Grain is restrained to the automation illustration. */
 .chatCard {isolation:isolate;}
 .chatCard::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url('/brand-grain.png');}
 
@@ -1003,7 +1003,7 @@
 }
 .heroMedia {filter:saturate(.79);}
 .heroOverlay {
-  background-image:url("/brand-grain.png"),linear-gradient(90deg,rgba(20,16,30,.89) 0%,rgba(25,17,37,.65) 37%,rgba(18,13,27,.25) 77%,rgba(18,13,27,.17) 100%),linear-gradient(180deg,rgba(12,10,15,.14),rgba(12,10,15,.09) 48%,rgba(12,10,15,.58));
+  background-image:linear-gradient(90deg,rgba(20,16,30,.89) 0%,rgba(25,17,37,.65) 37%,rgba(18,13,27,.25) 77%,rgba(18,13,27,.17) 100%),linear-gradient(180deg,rgba(12,10,15,.14),rgba(12,10,15,.09) 48%,rgba(12,10,15,.58));
 }
 .hero .primaryButton,.primaryButton,.footerBooking {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-weight:650;}
 .hero .primaryButton:hover,.primaryButton:hover,.footerBooking:hover {background:var(--cta-hover);color:var(--cta-ink);border-color:var(--cta-hover);}
@@ -1051,7 +1051,7 @@
  .footerWordmark {font-size:clamp(75px,22.7vw,200px);}
 }
 @media(max-width:767px){
- .heroOverlay {background-image:url("/brand-grain.png"),linear-gradient(180deg,rgba(20,16,30,.85) 0%,rgba(20,16,30,.68) 43%,rgba(20,16,30,.22) 70%,rgba(20,16,30,.65) 100%);}
+ .heroOverlay {background-image:linear-gradient(180deg,rgba(20,16,30,.85) 0%,rgba(20,16,30,.68) 43%,rgba(20,16,30,.22) 70%,rgba(20,16,30,.65) 100%);}
  .hero>.header .logoLink {width:168px;}
  .buildHeader,.processHeader {grid-template-columns:minmax(0,1fr);gap:9px;text-align:left;}
  .buildHeader>.sectionLabel,.processHeader>div:first-child {grid-column:1;}
@@ -1071,7 +1071,7 @@
 .heroProof {justify-content:center;}
 .proofMetric {text-align:center;}
 .proofMetric:first-child {padding-inline:clamp(18px,2.5vw,42px);}
-.heroOverlay {background-image:url("/brand-grain.png"),radial-gradient(ellipse at center,rgba(36,17,65,.77) 0%,rgba(28,15,48,.59) 46%,rgba(20,12,37,.27) 100%),linear-gradient(180deg,rgba(18,12,31,.27),rgba(24,13,40,.16) 52%,rgba(15,11,25,.66));}
+.heroOverlay {background-image:radial-gradient(ellipse at center,rgba(36,17,65,.77) 0%,rgba(28,15,48,.59) 46%,rgba(20,12,37,.27) 100%),linear-gradient(180deg,rgba(18,12,31,.27),rgba(24,13,40,.16) 52%,rgba(15,11,25,.66));}
 .hero .blueDot {color:var(--brand-acid);}
 @media(min-width:901px) {.heroOptionalBreak{display:none;} .heroContent{flex:1;justify-content:center;padding-block:44px 112px;}}
 @media(max-width:900px) {.heroTitle{font-size:clamp(38px,6.9vw,66px);} .heroContent{flex:1;justify-content:center;padding-block:36px 28px;} .heroProof{margin-top:auto;} }
