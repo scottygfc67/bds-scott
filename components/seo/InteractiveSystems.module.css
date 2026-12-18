@@ -175,3 +175,4 @@
 .flowBoard{padding:15px;}
 @media(max-width:760px){.demoStage{padding:10px;}}
 @container(max-width:540px){.network{min-height:auto;}}
+@media(min-width:761px){.demoSection{padding-block:32px;}}

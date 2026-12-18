@@ -973,3 +973,20 @@
  .photoProject:not([data-active=true]){height:62px;}
  .workHeading,.buildHeader,.processHeader{margin-bottom:5px;}
 }
+/* Let the Lucide info glyph supply its own circular boundary. */
+.bentoTitle .bentoInfo{border:0;display:grid;place-items:center;padding:0;width:44px;height:44px;flex:0 0 44px;}
+.bentoTitle .bentoInfo svg{width:23px!important;height:23px!important;display:block;flex:none;}
+.bentoTitle .bentoInfo:hover{background:#6433C712;color:#6433C7;}
+.bentoCard:not(.chatCard){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;min-height:204px;}
+.bentoCard:not(.chatCard) .bentoText{padding:12px 8px 12px 15px;}
+.bentoCard:not(.chatCard) .bentoTitle{align-items:start;gap:2px;}
+.bentoCard:not(.chatCard) .bentoTitle h3{padding-block:7px;overflow-wrap:normal;}
+.bentoCard:not(.chatCard) .bentoIllustration{height:auto;min-height:0;max-height:none!important;margin:0;padding:12px 10px 12px 0;display:grid;place-items:center;background:none;}
+.bentoCard:not(.chatCard) .bentoIllustration img{width:100%;height:auto;max-height:177px;object-fit:contain;transform:translateY(0);border-radius:6px;filter:drop-shadow(0 5px 8px #18181818);}
+.bentoCard:not(.chatCard):hover .bentoIllustration img{transform:translateY(-3px);}
+@media(max-width:700px){
+ .bentoCard:not(.chatCard){grid-template-columns:1fr;min-height:0;}
+ .bentoCard[data-shown=false]{display:none;}
+ .bentoCard:not(.chatCard) .bentoIllustration{padding:0 15px 12px;}
+ .bentoCard:not(.chatCard) .bentoIllustration img{max-height:160px;}
+}
