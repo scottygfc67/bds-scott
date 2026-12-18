@@ -19,3 +19,5 @@ Purpose: demonstrate the approved brand mission through functional, plain-langua
 - Compact side-by-side editorial pricing comparison, article-led resource directory, dashed-divider FAQ, and selectable masonry integrations on the capability page.
 - Existing live-edit demo and animated connected-system workflow remain simulated, with no real external writes, and sit inside narrower, predominantly neutral frames.
 - Adapted the visible composition of the Aceternity references with original Briggs components; no gated source copied. Preserve brand marks and cutout footer.
+
+Browser review at 1536×695 identified oversized compositions. Final compact pass: 1060px max width, 36–52px vertical section padding, 30–38px section heading; featured case study and more-projects carousel are separate sections, mobile service tabs keep the selected bento tile in place.

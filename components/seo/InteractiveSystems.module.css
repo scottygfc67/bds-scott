@@ -159,3 +159,19 @@
 .connector{color:#6433C7;}
 .connector span{background:#6433C760;}
 .connector div{border-color:#6433C760;background:#F7F7F2;}
+.demoHeading{max-width:790px;margin-bottom:17px;}
+.demoHeading h2{font-size:clamp(30px,3vw,38px);margin:7px 0 8px;}
+.demoHeading>p{max-width:670px;font-size:15px;line-height:1.5;}
+.exampleSelect{margin-bottom:10px;}
+.demoStage{padding:16px;}
+.editor{padding:12px;gap:6px;}
+.editorTitle{margin-bottom:0;}
+.editorTitle small{font-size:11px;}
+.sampleHero{min-height:145px;}
+.sampleNav{padding-block:10px;}
+.sampleOffer{padding-block:13px;}
+.demoBottom{margin-top:8px;}
+.network{min-height:224px;}
+.flowBoard{padding:15px;}
+@media(max-width:760px){.demoStage{padding:10px;}}
+@container(max-width:540px){.network{min-height:auto;}}

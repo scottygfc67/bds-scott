@@ -38,3 +38,8 @@
 .detailCopy p,.scrollCopy p{font-size:15px;}
 .deliverable{padding:16px;}
 .nextPrev{padding:6px 24px;}
+.compact{margin-top:18px;}
+.detail{min-height:155px;padding:16px 20px;}
+.deliverable{padding:14px;gap:6px;}
+.deliverable ul{gap:5px;}
+.nextPrev{padding:4px 20px;}

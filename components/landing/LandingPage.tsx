@@ -190,7 +190,7 @@ function SelectedWorkSection() {
   const secondaryImage = featuredAdmin
     ? `/work/${featuredAdmin.output}`
     : ("secondaryImage" in featuredProject ? featuredProject.secondaryImage : undefined) ?? featuredProject.desktopImage;
-  return (
+  return (<>
     <section id="work" className={styles.selectedWork}>
       <div className={styles.selectedInner}>
         <div className={styles.workHeading}>
@@ -228,6 +228,10 @@ function SelectedWorkSection() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+    <section className={styles.moreWorkSection} aria-label="More projects">
+      <div className={styles.sectionInner}>
         <div className={styles.portfolioMore}>
           <div className={styles.portfolioMoreHeading}>
             <h3>More of our work<span aria-hidden="true">.</span></h3>
@@ -249,12 +253,12 @@ function SelectedWorkSection() {
         </div>
       </div>
     </section>
-  );
+  </>);
 }
 
-function EnquiryIllustration() {
+function EnquiryIllustration({shown}:{shown:boolean}) {
   const [sent,setSent]=useState(false);
-  return <article className={styles.bentoCard+" "+styles.chatCard}>
+  return <article className={styles.bentoCard+" "+styles.chatCard} data-shown={shown}>
     <div className={styles.bentoText}><h3>Less manual work</h3><p>Turn customer enquiries into organised, actionable information.</p></div>
     <div className={styles.chatVisual}>
       <div className={styles.chatMessage}><span className={styles.chatAvatar}><MessageSquareText size={15}/></span><span>Hi, could I get a quote?</span></div>
@@ -264,6 +268,7 @@ function EnquiryIllustration() {
   </article>;
 }
 function WhatWeBuildSection() {
+  const [active,setActive]=useState(0);
   return (
     <section id="what-we-build" className={styles.buildSection}>
       <div className={styles.sectionInner}>
@@ -272,14 +277,15 @@ function WhatWeBuildSection() {
           <h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2>
           <p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything works together.</p>
         </div>
+        <div className={styles.bentoTabs} role="group" aria-label="Explore our services">{["Websites","Admin tools","Digital systems","Automation"].map((label,i)=><button key={label} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>{label}</button>)}</div>
         <div className={styles.bentoGrid}>
           {buildAreas.map((area,index)=>(
-            <article className={styles.bentoCard} key={area.number} data-area={index}>
+            <article className={styles.bentoCard} key={area.number} data-area={index} data-shown={active===index}>
               <div className={styles.bentoText}><div className={styles.bentoTitle}><h3>{area.title}</h3><ServiceInfo title={area.title} triggerClassName={styles.bentoInfo}/></div><p>{area.body}</p></div>
               <div className={styles.bentoIllustration}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 700px) 90vw, 520px"/></div>
             </article>
           ))}
-          <EnquiryIllustration/>
+          <EnquiryIllustration shown={active===3}/>
         </div>
       </div>
     </section>
@@ -300,7 +306,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
         <Reveal className={styles.reassurance} amount={0.1}>
           <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>
-          <div className={styles.approvalCallout}><MessageSquareText aria-hidden="true" /><span>We aim for 14 days or less, with time for your feedback and final approval.</span></div>
+
           <div className={styles.processActions}><BookingLink /><Link href={homepage ? "#project-form" : links.startProject+"#project-form"}>Send an enquiry</Link></div>
         </Reveal>
       </div>
