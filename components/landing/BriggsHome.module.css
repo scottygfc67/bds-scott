@@ -180,3 +180,17 @@
 .detailList details>div { max-width:680px; padding:0 0 25px; }
 .detailList details p { color:var(--text-muted-light); font-size:16px; line-height:1.6; margin:0 0 14px; }
 .detailList details ul { margin:0 0 15px; padding-left:20px; list-style:disc; font-size:15px; line-height:1.6; }
+
+/* Keep the primary message and CTA above the fold on short laptop displays. */
+@media(min-width:851px) {
+  .hero { padding-block:clamp(15px,2.7svh,35px) clamp(26px,4svh,48px); }
+  .heroCopy { padding-block:12px; }
+  .hero h1 { font-size:clamp(42px,min(5.15vw,9.4svh),76px); }
+  .heroIntro { margin:20px 0 23px; }
+  .region { margin-top:19px; }
+  .heroVisual { min-height:clamp(355px,min(40vw,66svh),565px); }
+  .webWindow { top:15%; width:84%; }
+  .adminWindow { width:60%; bottom:12%; }
+}
+.infoButton { width:35px; height:35px; flex-basis:35px; }
+.infoButton :global(svg) { width:31px!important; height:31px!important; stroke-width:2.2!important; }
