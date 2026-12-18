@@ -21,6 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import styles from "./WhatWeBuildPage.module.css";
+import { IntegrationPlayground } from "@/components/seo/IntegrationPlayground";
 
 const easing = [0.22, 1, 0.36, 1] as const;
 
@@ -105,7 +106,7 @@ function BigIdeaSection() {
         <strong className={styles.blueStatement}>ONLY WHAT YOU NEED.</strong>
       </Reveal>
       <Reveal className={styles.connectedSystemVisual} delay={.08}>
-        <Image src="/connectedsystem2.png" alt="Connected business system showing customers, website, enquiries, bookings, payments, content, management system, CRM, email and database" width={1448} height={1086} sizes="(max-width: 900px) 94vw, 52vw" />
+        <IntegrationPlayground embedded initialFlow="enquiry"/>
       </Reveal>
     </div>
   </section>;

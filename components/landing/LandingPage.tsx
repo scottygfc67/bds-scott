@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
+  ArrowLeft,
   ArrowUpRight,
   BarChart3,
   CalendarDays,
-  Check,
   FileText,
   Globe2,
   Mail,
@@ -19,7 +19,6 @@ import {
 import {
   buildAreas,
   links,
-  processSteps,
   proofMetrics,
 } from "@/lib/landing-content";
 import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
@@ -28,6 +27,9 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
 import { ServiceInfo } from "./ServiceInfo";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
+import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
+import { IntegrationPlayground } from "@/components/seo/IntegrationPlayground";
+import { ProcessTimeline } from "./ProcessTimeline";
 
 const easing = [0.22, 1, 0.36, 1] as const;
 
@@ -180,6 +182,12 @@ function ProjectActions({ url, slug }: { url: string; slug: string }) {
 }
 
 function SelectedWorkSection() {
+  const [view,setView] = useState<"website"|"admin"|"mobile">("website");
+  const portfolioRef=useRef<HTMLDivElement>(null);
+  const [carousel,setCarousel]=useState({prev:false,next:true});
+  function updateCarousel() { const el=portfolioRef.current;if(!el)return;setCarousel({prev:el.scrollLeft>3,next:el.scrollLeft+el.clientWidth<el.scrollWidth-3}); }
+  function moveCarousel(direction:number) { const el=portfolioRef.current;if(!el)return;el.scrollBy({left:direction*Math.max(200,el.clientWidth*.62),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
+  useEffect(()=>{const el=portfolioRef.current;if(!el)return;const observer=new ResizeObserver(()=>{const prev=el.scrollLeft>3,next=el.scrollLeft+el.clientWidth<el.scrollWidth-3;setCarousel({prev,next});});observer.observe(el);return()=>observer.disconnect();},[]);
   const featuredAdmin = publishedAdminScreens(featuredProject)[0];
   const secondaryImage = featuredAdmin
     ? `/work/${featuredAdmin.output}`
@@ -199,21 +207,18 @@ function SelectedWorkSection() {
             <ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} />
           </Reveal>
         </div>
-        <div className={styles.workVisuals}>
-          <Reveal className={styles.publicVisual} delay={0.08}>
-            <span className={styles.visualLabel}>Public Website</span>
-            <DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"} />
-          </Reveal>
-          <Reveal className={styles.adminVisual} delay={0.16}>
-            <span className={styles.visualLabel}>{featuredAdmin ? "Custom Admin Dashboard" : "Public Treatments Page"}</span>
-            <DesktopDevice src={secondaryImage} alt={featuredAdmin ? `${featuredProject.name} ${featuredAdmin.label}` : `${featuredProject.name} public treatments and prices page`} />
-          </Reveal>
-          <Reveal className={styles.phoneVisual} delay={0.22}>
-            <div className={styles.phoneShell} data-device-frame="mobile">
-              <Image src={featuredProject.mobileImage} alt={featuredProject.name + " website on mobile"} width={390} height={844} sizes="(max-width: 767px) 42vw, 15vw" />
-            </div>
-            <span className={`${styles.visualLabel} ${styles.phoneLabel}`}>Responsive Mobile</span>
-          </Reveal>
+        <div className={styles.projectViewer}>
+          <div className={styles.viewerControls} role="group" aria-label="Explore the project">
+            <button type="button" aria-pressed={view==="website"} onClick={()=>setView("website")}>Website</button>
+            <button type="button" aria-pressed={view==="admin"} onClick={()=>setView("admin")}>{featuredAdmin?"Admin dashboard":"Treatments page"}</button>
+            <button type="button" aria-pressed={view==="mobile"} onClick={()=>setView("mobile")}>Mobile</button>
+          </div>
+          <div className={styles.viewerCanvas} data-view={view}>
+            <div hidden={view!=="website"} className={styles.viewerDesktop}><DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"}/></div>
+            <div hidden={view!=="admin"} className={styles.viewerDesktop}><DesktopDevice src={secondaryImage} alt={featuredAdmin ? featuredProject.name+" "+featuredAdmin.label : featuredProject.name+" public treatments and prices page"}/></div>
+            <div hidden={view!=="mobile"} className={styles.viewerPhone}><div className={styles.phoneShell}><Image src={featuredProject.mobileImage} alt={featuredProject.name+" website on mobile"} width={390} height={844} sizes="200px"/></div></div>
+          </div>
+          <p className={styles.viewerCaption} aria-live="polite">{view==="website"?"The website customers see.":view==="admin"?(featuredAdmin?"The management tools built for the business behind it.":"Explore the public treatments and pricing experience."):"The same experience, designed for mobile."}</p>
         </div>
         <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} /></div>
         <div className={styles.featureStrip}>
@@ -228,8 +233,9 @@ function SelectedWorkSection() {
             <h3>More of our work<span aria-hidden="true">.</span></h3>
             <p>Different industries. Different needs. Built for the business behind each website. <Link href={links.work} className={styles.projectTextLink}>View all work <ArrowUpRight aria-hidden="true" /></Link></p>
           </div>
-          <div className={styles.portfolioGrid}>
-            {otherProjects.map((project, index) => (
+          <div className={styles.carouselButtons}><button type="button" aria-label="Previous projects" disabled={!carousel.prev} onClick={()=>moveCarousel(-1)}><ArrowLeft aria-hidden="true"/></button><button type="button" aria-label="Next projects" disabled={!carousel.next} onClick={()=>moveCarousel(1)}><ArrowRight aria-hidden="true"/></button></div>
+          <div className={styles.portfolioGrid+" "+styles.projectCarousel} ref={portfolioRef} role="region" aria-label="More projects, scroll to explore" tabIndex={0} onScroll={updateCarousel}>
+            {otherProjects.map((project) => (
               <article className={styles.portfolioCard} key={project.slug}>
                 <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.portfolioPreview} aria-label={`View ${project.name} website (opens in a new tab)`}>
                   <div className={styles.portfolioBrowserBar} aria-hidden="true"><i /><i /><i /></div>
@@ -252,6 +258,7 @@ function SelectedWorkSection() {
 }
 
 function WhatWeBuildSection() {
+  const [activeArea,setActiveArea]=useState(0);
   return (
     <section id="what-we-build" className={styles.buildSection}>
       <div className={styles.sectionInner}>
@@ -261,11 +268,11 @@ function WhatWeBuildSection() {
           <Reveal delay={0.08}><p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything actually works together.</p></Reveal>
           <div className={styles.buildMicrocopy}>Websites.<br />Management systems.<br />Digital systems.<br />Built for you.</div>
         </div>
-        <div className={styles.buildGrid}>
+        <div className={styles.buildGrid+" "+styles.expandBuild} data-active={activeArea}>
           {buildAreas.map((area, index) => (
-            <Reveal className={styles.buildArea} key={area.number} delay={index * 0.06} amount={0.12}>
+            <Reveal className={styles.buildArea+" "+(activeArea===index?styles.buildAreaActive:"")} key={area.number} delay={index * 0.06} amount={0.12}>
               <div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div>
-              <div className={styles.buildAreaTitleRow}><h3>{area.title}</h3><ServiceInfo title={area.title} triggerClassName={styles.decorativeArrow} /></div>
+              <div className={styles.buildAreaTitleRow}><h3><button type="button" className={styles.buildSelect} aria-pressed={activeArea===index} onClick={()=>setActiveArea(index)}>{area.title}<span aria-hidden="true">{activeArea===index?"−":"+"}</span></button></h3><ServiceInfo title={area.title} triggerClassName={styles.decorativeArrow} /></div>
               <p>{area.body}</p>
               <div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 92vw, 31vw" /></div>
             </Reveal>
@@ -277,56 +284,6 @@ function WhatWeBuildSection() {
 }
 
 export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [journey, setJourney] = useState({ start: 0, end: 0, current: 0, complete: false });
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const root = timelineRef.current;
-      const first = nodeRefs.current[0];
-      const last = nodeRefs.current[processSteps.length - 1];
-      if (!root || !first || !last) return;
-      const rootTop = root.getBoundingClientRect().top;
-      const firstRect = first.getBoundingClientRect();
-      const lastRect = last.getBoundingClientRect();
-      const start = firstRect.top + firstRect.height / 2 - rootTop;
-      const end = lastRect.top + lastRect.height / 2 - rootTop;
-      // Travel only after the first circle crosses the viewport reading line,
-      // and end precisely when the launch circle reaches that same line.
-      const readingLine = window.innerHeight * 0.62;
-      const distance = lastRect.top + lastRect.height / 2 - (firstRect.top + firstRect.height / 2);
-      const progress = distance > 0
-        ? Math.max(0, Math.min(1, (readingLine - (firstRect.top + firstRect.height / 2)) / distance))
-        : 0;
-      const current = start + (end - start) * progress;
-      setJourney(previous =>
-        Math.abs(previous.current - current) < 0.5 &&
-        Math.abs(previous.start - start) < 0.5 &&
-        Math.abs(previous.end - end) < 0.5 &&
-        previous.complete === (progress >= 1)
-          ? previous
-          : { start, end, current, complete: progress >= 1 }
-      );
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    const observer = new ResizeObserver(schedule);
-    if (timelineRef.current) observer.observe(timelineRef.current);
-    nodeRefs.current.forEach(node => { if (node) observer.observe(node); });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    schedule();
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
   return (
     <section id="how-we-work" className={styles.processSection}>
       <div className={styles.sectionInner}>
@@ -336,20 +293,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
           <Reveal delay={0.08}><p className={styles.sectionIntro}>From our first call to launch, we work with you to build something that fits the way your business actually operates. We aim to deliver in 14 days or less, depending on the project.</p></Reveal>
           <div className={styles.processMicrocopy}>Discovery first.<br />Built together.<br />14-day target.</div>
         </div>
-        <div className={styles.timeline} ref={timelineRef}>
-          <div className={styles.timelineLine} aria-hidden="true" />
-          <div className={styles.timelineProgress} style={{ top: journey.start, height: Math.max(0, journey.current - journey.start) }} aria-hidden="true" />
-          <span className={`${styles.timelineTravelDot} ${journey.complete ? styles.timelineTravelDotComplete : ""}`} style={{ top: journey.current }} aria-hidden="true"><Check className={styles.timelineCheck} strokeWidth={3} /></span>
-          {processSteps.map((step, index) => (
-            <Reveal className={styles.timelineStep} key={step.number} delay={index * 0.07} amount={0.2}>
-              <header><strong>{step.number}</strong><i /><span>{step.label}</span></header>
-              <h3>{step.title}</h3>
-              <span ref={node => { nodeRefs.current[index] = node; }} className={`${styles.timelineNode} ${index === processSteps.length - 1 ? styles.timelineNodeFinal : ""}`} aria-hidden="true" />
-              <p>{step.body}</p>
-              <ul>{step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-            </Reveal>
-          ))}
-        </div>
+        <ProcessTimeline compact={homepage} />
         <Reveal className={styles.reassurance} amount={0.1}>
           <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>
@@ -362,5 +306,5 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }

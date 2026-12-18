@@ -56,7 +56,7 @@
 .field input { height: 52px; padding: 0 16px; }
 .field textarea { min-height: 128px; padding: 14px 16px; resize: vertical; line-height: 1.5; }
 .field input::placeholder, .field textarea::placeholder { color: #979898; opacity: 1; }
-.field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(65,96,253,.1); outline: none; }
+.field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(100,51,199,.1); outline: none; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #c94444; }
 .fieldError { display: block; margin-top: 7px; color: #a53838; font-size: 11px; line-height: 1.35; }
 .fullButton { grid-column: 1/-1; width: 100%; margin-top: 5px; }
@@ -71,7 +71,7 @@
 .projectOption input, .compactChoice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .projectOption i, .compactChoice i { position: absolute; right: 12px; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid rgba(17,17,17,.22); border-radius: 50%; color: white; font-style: normal; }
 .projectOption i svg, .compactChoice i svg { width: 11px; stroke-width: 3; }
-.projectOption:has(input:checked), .compactChoice:has(input:checked) { border-color: var(--blue); background: rgba(65,96,253,.055); box-shadow: inset 0 0 0 1px rgba(65,96,253,.18); }
+.projectOption:has(input:checked), .compactChoice:has(input:checked) { border-color: var(--blue); background: rgba(100,51,199,.055); box-shadow: inset 0 0 0 1px rgba(100,51,199,.18); }
 .projectOption:has(input:checked) > svg { color: var(--blue); }
 .projectOption:has(input:checked) i, .compactChoice:has(input:checked) i { border-color: var(--blue); background: var(--blue); }
 .projectOption:has(input:focus-visible), .compactChoice:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -100,7 +100,7 @@
 .nextGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line-light); }
 .nextGrid article { min-width: 0; padding: 28px clamp(18px,2vw,34px) 10px; border-left: 1px solid var(--line-light); }
 .nextGrid article:first-child { border-left: 0; padding-left: 0; }
-.nextGrid article > span { color: #3150f5; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.nextGrid article > span { color: #6433C7; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
 .nextGrid article > i { display: block; width: 38px; height: 1px; margin: 20px 0 42px; background: var(--ink); }
 .nextGrid h3 { min-height: 48px; margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(21px,1.7vw,29px); line-height: 1; }
 .nextGrid p { margin: 0; color: #616366; font-size: 14px; line-height: 1.55; }

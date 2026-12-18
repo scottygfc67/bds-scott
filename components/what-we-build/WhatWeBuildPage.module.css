@@ -219,3 +219,11 @@
 .bigIdea { background:var(--surface-charcoal-deep); }
 .darkSection .blueDot,.darkSection .blueStatement,.darkSection .leadStatement { color:var(--accent-on-dark); }
 .darkSection .sectionCopy > p,.darkSection .smallSupport,.darkSection .modules > p { color:var(--text-muted-dark); }
+
+.bigIdea,.darkSection { background-image:url('/brand-grain.png'),radial-gradient(ellipse at 100% 0%,#36234e,transparent 66%); }
+.darkSection .blueDot,.darkSection .blueStatement { color:#C6F24E; }
+.connectedSystemVisual { min-width:0; }
+.connectedSystemVisual::before { display:none; }
+.bigIdeaGrid,.capabilityGrid { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+.moduleGrid svg { color:#c4b1f3; }
+@media(max-width:900px){.bigIdeaGrid,.capabilityGrid{grid-template-columns:1fr;}}
