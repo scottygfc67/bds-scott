@@ -259,7 +259,6 @@ function SelectedWorkSection() {
 function EnquiryIllustration({shown}:{shown:boolean}) {
   const [sent,setSent]=useState(false);
   return <article className={styles.bentoCard+" "+styles.chatCard} data-shown={shown}>
-    <div className={styles.bentoText}><h3>Less manual work</h3><p>Turn customer enquiries into organised, actionable information.</p></div>
     <div className={styles.chatVisual}>
       <div className={styles.chatMessage}><span className={styles.chatAvatar}><MessageSquareText size={15}/></span><span>Hi, could I get a quote?</span></div>
       <motion.div className={styles.chatMessage+" "+styles.chatReply} aria-hidden={!sent} initial={false} animate={{opacity:sent?1:0,y:sent?0:5}}><span>Of course! We've received your request.</span><span className={styles.chatAvatar}><Zap size={15}/></span></motion.div>

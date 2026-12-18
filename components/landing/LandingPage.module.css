@@ -1172,3 +1172,11 @@
 }
 @media(min-width:901px){.heroContent{padding-block:32px;}}
 .buildSection .labelSquare{background:var(--brand-acid);}
+/* Complete info glyph and an intentional image surround, not white letterboxing. */
+.serviceInfo svg circle{display:block!important;}
+.serviceInfo svg{stroke-width:1.8;}
+.serviceStage{background:#4f249f;padding:clamp(12px,1.4vw,20px);}
+.serviceVisual>img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 9px 32px #18181838;}
+.serviceVisual .chatCard{border-radius:3px;}
+.serviceVisual .chatVisual{margin:auto;}
+@media(max-width:700px){.serviceStage{padding:9px;}}
