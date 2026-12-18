@@ -990,3 +990,5 @@
  .bentoCard:not(.chatCard) .bentoIllustration{padding:0 15px 12px;}
  .bentoCard:not(.chatCard) .bentoIllustration img{max-height:160px;}
 }
+
+.bentoTitle .bentoInfo svg circle{display:block!important;}
