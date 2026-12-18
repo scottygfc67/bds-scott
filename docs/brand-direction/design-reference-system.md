@@ -16,7 +16,7 @@ Updated 18 December 2026. This is an auditable reference workflow, not a replace
 | Source | Use | Access |
 | --- | --- | --- |
 | Unsection | Real shipped sections, art direction, sectional composition | Active ChatGPT connector; verified get_section and search_sections |
-| Mobbin | Real screens and UX flows, especially bespoke client admin panels | ChatGPT plugin available; user installation/account may be required |
+| Mobbin | Real screens and UX flows, especially bespoke client admin panels | ChatGPT plugin connected; live section search refused because Mobbin MCP requires a paid plan |
 | Figma | Own design references, design systems and specifications | Existing plugin |
 | shadcn | Accessible primitives and multi-registry discovery | Repo configured, local MCP handshake verified |
 | React Bits | Grainient, animated backgrounds, restrained text/image effects | Registry via shadcn; free items; Pro needs a license |
@@ -28,7 +28,7 @@ Updated 18 December 2026. This is an auditable reference workflow, not a replace
 | 21st.dev | Search and compare React component ideas; retrieve actual component source where permitted | Configured remote MCP; account OAuth required |
 | Motion AI Kit | Official motion/react examples, spring timing and performance advice | Configured remote free documentation MCP |
 | Kibo UI | Functional calendars, upload, data tables, kanban and dashboards | Configured remote documentation MCP |
-| Context7 | Current documentation/examples for libraries like Next.js, Motion and React | ChatGPT plugin available; user installation required |
+| Context7 | Current documentation/examples for libraries like Next.js, Motion and React | ChatGPT plugin connected; live library resolution and documentation retrieval verified |
 | Motion Primitives | Additional restrained motion examples | Docs https://motion-primitives.com/docs |
 | Shadcn Studio | Components, blocks and illustrations; check free/paid access | Docs https://shadcnstudio.com/docs/getting-started/shadcn-studio-mcp-server |
 
@@ -61,3 +61,14 @@ In a trusted local checkout restart Codex to load the project config, then run `
 - https://github.com/21st-dev/magic-mcp/blob/main/llms-install.md
 - https://motion.dev/docs/ai-kit-install
 - https://www.kibo-ui.com/docs/mcp
+
+## Mobbin admin-panel reference starting points
+
+Mobbin connection is confirmed. Direct MCP section search was refused because the account requires a paid plan. These are independently identified public category starting points from before the MCP became available, not MCP search results:
+- [Admin panels](https://mobbin.com/explore/web/screens/admin-panel) — editing, creation, publishing and reorder flows.
+- [Management dashboards](https://mobbin.com/explore/web/screens/management-dashboards) — bookings, commerce, email, payment and management views.
+- [Settings & preferences](https://mobbin.com/explore/web/screens/settings-preferences) — integrations, connect and unlink flows, permission settings.
+
+Research the clients’ complete content-management workflows here; use Unsection for visitor-facing brand compositions. Use reference patterns, not clones.
+
+Context7 verification: resolved /shadcn-ui/ui and /motiondivision/motion, queried official documentation and the Motion v14 source. The shadcn docs corroborated the multi-registry MCP and project config; the requested shadcn version was not indexed, so Context7 served current docs instead. No paid plan activated or API key committed.

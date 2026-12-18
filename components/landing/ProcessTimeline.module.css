@@ -91,3 +91,14 @@
 .buildNav button:disabled{opacity:.4;cursor:not-allowed;}
 .buildStage :focus-visible{outline-color:#C6F24E;}
 @media(max-width:800px){.workflow{grid-template-columns:1fr;gap:20px;}.stageRow button{min-height:46px;}.stageBody{padding-left:44px;}.buildProgress{gap:7px;}.buildColumn{grid-template-rows:80px 22px 19px;}.blockStack span{height:10px;}.buildOutput{min-height:0;}}
+/* Build modules sit on the baseline, with future modules shown as outlines. */
+.blockStack{justify-content:flex-start;}
+.buildLine{bottom:60px;}
+@media(min-width:801px) and (max-height:760px){
+ .workflow{margin-top:24px;}
+ .buildStage{padding:23px;}
+ .buildColumn{grid-template-rows:104px 24px 21px;}
+ .blockStack span{height:14px;}
+ .buildOutput{min-height:103px;}
+ .buildNav{margin-top:10px;}
+}

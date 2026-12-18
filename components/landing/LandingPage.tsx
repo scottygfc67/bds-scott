@@ -318,7 +318,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
         </div>
         <ProcessTimeline compact={homepage} />
         <Reveal className={styles.reassurance} amount={0.1}>
-          <div className={styles.reassuranceTitle}>You deal with the people<br />actually building it<BlueDot /></div>
+          <div className={styles.reassuranceTitle}>You deal with the people<br />{" "}actually building it<BlueDot /></div>
           <p>We keep you involved from the discovery call through to launch, so the finished website feels right for your business and how you want to run it.</p>
 
           <div className={styles.processActions}><BookingLink /><Link href={homepage ? "#project-form" : links.startProject+"#project-form"}>Send an enquiry</Link></div>
