@@ -1,6 +1,5 @@
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { links } from "@/lib/landing-content";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -42,7 +41,7 @@ export function SiteFooter() {
             <p><MapPin aria-hidden="true" size={17}/><span>Belfast, Northern Ireland<br/><small>Working across UK / Ireland</small></span></p>
           </div>
         </nav>
-        <Image src="/briggs-wordmark-light.png" alt="Briggs Digital Solutions" width={1436} height={396} sizes="(max-width: 767px) 90vw, 1100px" className={styles.footerWordmark} />
+        <div className={styles.footerWordmark} aria-label="Briggs">BRIGGS<span className={styles.footerDot}>.</span></div>
         <div className={styles.footerBottom}>
           <span>© 2026 Briggs Digital Solutions. All rights reserved.</span>
           <nav aria-label="Legal"><Link href={links.privacy}>Privacy</Link><i aria-hidden="true" /><Link href={links.terms}>Terms</Link></nav>
