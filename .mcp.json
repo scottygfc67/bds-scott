@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ]
+    },
+    "motion": {
+      "type": "http",
+      "url": "https://mcp.motion.dev"
+    },
+    "21st": {
+      "type": "http",
+      "url": "https://21st.dev/api/mcp"
+    },
+    "kibo-ui": {
+      "type": "http",
+      "url": "https://www.kibo-ui.com/api/mcp/mcp"
+    }
+  }
+}

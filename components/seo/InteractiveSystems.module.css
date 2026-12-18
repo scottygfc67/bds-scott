@@ -210,3 +210,38 @@
  .demoSection .demoBottom{grid-column:2;grid-row:3;width:100%;margin:0;}
 }
 @media(max-width:760px){.flowSection .demoHeading{grid-template-columns:1fr;gap:10px;}.demoStage{padding:10px;}.flowSection .network{min-height:0;}}
+
+/* A functional orbital integration illustration. The original linear diagram
+   remains on embedded service pages, where a smaller footprint is needed. */
+.flowSection{background:radial-gradient(ellipse at 50% 82%,#342158 0%,#211b30 31%,#181818 72%);}
+.flowSection .demoHeading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;margin-bottom:15px;}
+.flowSection .demoHeading .kicker{justify-content:center;}
+.flowSection .demoHeading>p{margin:0 auto;max-width:66ch;}
+.orbitBoard .flowTop{justify-content:center;}
+.orbitBoard .flowHint{display:none;}
+.flowSection .orbitNetwork{height:330px;min-height:330px;max-width:1160px;display:block;isolation:isolate;}
+.orbitNetwork .orbitRing{stroke:#9b75e2;stroke-width:1;opacity:.25;fill:none;vector-effect:non-scaling-stroke;}
+.orbitNetwork .sourceNode,.orbitNetwork .hubNode{position:absolute;left:50%;transform:translate(-50%,-50%);max-width:220px;padding:9px 13px;border-radius:8px;box-shadow:0 6px 24px #18181850;}
+.orbitNetwork .sourceNode{top:17%;background:#211f26;}
+.orbitNetwork .hubNode{top:49%;background:#2b1e45;border-color:#9673e0;}
+.orbitNetwork .nodeIcon{width:30px;height:30px;}
+.orbitNetwork .hubIcon{width:40px;height:40px;border-radius:7px;}
+.orbitNetwork .hubIcon svg{width:23px;height:23px;}
+.orbitNetwork .sourceNode strong,.orbitNetwork .hubNode strong{font-size:13px;}
+.orbitNetwork .sourceNode>span,.orbitNetwork .hubNode>span{font-size:11px;}
+.orbitNetwork .outputs{display:contents;}
+.orbitNetwork .outputNode{position:absolute;top:83%;width:min(27%,245px);min-height:60px;transform:translate(-50%,-50%);background:#211e27;}
+.orbitNetwork .outputNode:nth-child(1){left:15%;}
+.orbitNetwork .outputNode:nth-child(2){left:50%;}
+.orbitNetwork .outputNode:nth-child(3){left:85%;}
+.orbitBoard .flowBottom{justify-content:center;flex-wrap:wrap;border-top:1px solid #ffffff25;max-width:960px;margin-inline:auto;}
+.orbitBoard .flowBottom p{flex:0 1 auto;}
+.orbitBoard .flowFoot{text-align:center;}
+@media(max-width:650px){
+ .flowSection .orbitNetwork{height:auto;min-height:0;display:grid;grid-template-columns:1fr;padding:15px 0 20px;gap:17px;}
+ .orbitNetwork .sourceNode,.orbitNetwork .hubNode,.orbitNetwork .outputNode{position:relative;left:auto!important;top:auto;transform:none;width:100%;max-width:none;}
+ .orbitNetwork .sourceNode,.orbitNetwork .hubNode{max-width:230px;}
+ .orbitNetwork .outputs{display:grid;grid-template-columns:1fr;gap:7px;}
+ .orbitNetwork .outputNode{min-height:48px;}
+ .orbitNetwork .wires{display:none;}
+}

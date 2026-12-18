@@ -15,17 +15,25 @@ function CompactTimeline() {
   const reduced = useReducedMotion();
   const id = useId();
   function select(index:number) { setActive(index); if(reduced) spring.jump(index/(processSteps.length-1)); else spring.set(index/(processSteps.length-1)); }
-  return <div className={styles.compact}>
-    <div className={styles.steps} role="group" aria-label="Choose a project stage">
-      <div className={styles.rail} aria-hidden="true"><motion.div style={{scaleX:spring}}/></div>
-      {processSteps.map((step,index)=><button key={step.number} type="button" className={styles.stepButton} aria-pressed={active===index} aria-controls={id+"-"+index} onClick={()=>select(index)}><span data-passed={index<=active}>{index<active?<Check size={16} aria-hidden="true"/>:step.number}</span><strong>{step.label}</strong></button>)}
+  const short = ["Brief","Scope","Build","Review","Launch"];
+  const Icon = icons[active];
+  return <div className={styles.workflow}>
+    <div className={styles.stageRail} role="group" aria-label="Choose a project stage">
+      {processSteps.map((step,index)=><article key={step.number} className={styles.stageRow} data-active={active===index}>
+        <button type="button" aria-pressed={active===index} aria-controls={id+"-"+index} onClick={()=>select(index)}><span>{step.number}</span><strong>{step.title}</strong><ArrowRight size={18} aria-hidden="true"/></button>
+        <div id={id+"-"+index} hidden={active!==index} className={styles.stageBody}><p>{step.body}</p></div>
+      </article>)}
     </div>
-    <div className={styles.detailArea}>
-      {processSteps.map((step,index)=>{const Icon=icons[index];return <div key={step.number} id={id+"-"+index} hidden={active!==index} className={styles.detail}>
-        <div className={styles.detailCopy}><span>Stage {step.number} / 05</span><h3>{step.title}</h3><p>{step.body}</p></div>
-        <div className={styles.deliverable}><Icon size={24} aria-hidden="true"/><strong>{previews[index]}</strong><ul>{step.bullets.map(bullet=><li key={bullet}><Check size={14} aria-hidden="true"/>{bullet}</li>)}</ul></div>
-      </div>;})}
-      <div className={styles.nextPrev}><button type="button" disabled={active===0} onClick={()=>select(active-1)}>Previous</button><button type="button" disabled={active===processSteps.length-1} onClick={()=>select(active+1)}>Next stage <ArrowRight size={16} aria-hidden="true"/></button></div>
+    <div className={styles.buildStage}>
+      <div className={styles.buildProgress} aria-hidden="true">
+        <div className={styles.buildLine}><motion.div style={{scaleX:spring}}/></div>
+        {short.map((name,index)=><div key={name} className={styles.buildColumn} data-active={active===index} data-reached={index<=active}>
+          <div className={styles.blockStack}>{Array.from({length:index+1},(_,piece)=><span key={piece} style={{animationDelay:(index*35+piece*35)+"ms"}}/>)}</div>
+          <strong>{name}</strong><span className={styles.buildStatus}>{index<active?<Check size={14}/>:index===active?"In focus":"—"}</span>
+        </div>)}
+      </div>
+      <div className={styles.buildOutput} aria-live="polite"><Icon size={25} aria-hidden="true"/><div><h3>{previews[active]}</h3><ul>{processSteps[active].bullets.map(bullet=><li key={bullet}><Check size={14} aria-hidden="true"/>{bullet}</li>)}</ul></div></div>
+      <div className={styles.buildNav}><button type="button" disabled={active===0} onClick={()=>select(active-1)}>Previous</button><button type="button" disabled={active===processSteps.length-1} onClick={()=>select(active+1)}>Next stage <ArrowRight size={16} aria-hidden="true"/></button></div>
     </div>
   </div>;
 }
