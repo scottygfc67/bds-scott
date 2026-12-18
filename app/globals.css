@@ -41,3 +41,12 @@ button { font: inherit; }
  --blue:var(--brand-violet); --blue-hover:#5126aa; --blue-soft:rgba(100,51,199,.1);
  --text-on-dark:var(--brand-paper); --accent-on-dark:#c4b1f3; --accent-on-light:var(--brand-violet);
 }
+
+:root {
+  /* Brand hierarchy: acid signals action, violet signals interaction/selection. */
+  --cta-bg: var(--brand-acid);
+  --cta-ink: var(--brand-charcoal);
+  --cta-hover: #B5E23F;
+  --frame-max: 1680px;
+  --frame-gutter: clamp(22px, 4vw, 64px);
+}

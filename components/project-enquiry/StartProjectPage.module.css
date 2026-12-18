@@ -322,3 +322,6 @@
 .nextGrid article>i{margin:12px 0 18px;}
 .nextGrid h3{font-size:20px;}
 .discoveryShell,.enquiryShell{padding-block:var(--section-space);gap:clamp(25px,4vw,48px);}
+
+.headerCta,.primaryButton {background:var(--cta-bg);color:var(--cta-ink);}
+.headerCta:hover,.primaryButton:hover {background:var(--cta-hover);color:var(--cta-ink);}

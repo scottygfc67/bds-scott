@@ -265,3 +265,6 @@
 .masonry button svg:first-child{color:#C6F24E;}
 .masonry button svg:last-child{position:absolute;right:12px;top:14px;opacity:.7;}
 @media(max-width:800px){.heroInner,.capabilityGrid{grid-template-columns:1fr;gap:24px;}.stackVisual{min-height:300px;}.masonry{max-width:540px;}.realExamples article{padding:12px 0;}}
+
+.primaryButton,.hero .primaryButton {background:var(--cta-bg);color:var(--cta-ink);}
+.primaryButton:hover,.hero .primaryButton:hover {background:var(--cta-hover);color:var(--cta-ink);}
