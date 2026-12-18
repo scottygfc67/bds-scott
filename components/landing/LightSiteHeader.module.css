@@ -62,3 +62,13 @@
 
 @media(min-width:901px) and (max-width:1150px){ .header,.compact { gap:14px; } .logoLink,.compact .logoLink { width:150px; padding:6px 8px; } .headerCta { padding-inline:14px; gap:10px; } .desktopNav { font-size:13px; } }
 @media(max-width:900px){ .mobileMenu nav { margin-block:0; } }
+
+/* Shared, restrained brand header. Preserve the existing responsive menu. */
+.header,.compact { width:min(100%,1440px); padding:12px clamp(24px,5vw,76px); min-height:86px; gap:clamp(15px,2.4vw,34px); }
+.header .logoLink,.compact .logoLink { width:clamp(150px,15vw,220px); padding:8px 9px; }
+.header .desktopNav,.compact .desktopNav { font-size:14px; }
+.header .headerCta,.compact .headerCta { font-size:14px; min-height:48px; padding:0 17px; gap:17px; }
+.mobileMenu { background:var(--ink); }
+.mobileMenu a[aria-current="page"] { color:var(--acid); }
+@media(max-width:900px) { .header,.compact { min-height:78px; padding:10px clamp(24px,5vw,76px); } .header .logoLink,.compact .logoLink { width:166px; padding:7px 7px; } .mobileMenu { padding-top:94px; } }
+@media(min-width:901px) and (max-width:1100px) { .header .logoLink,.compact .logoLink { width:154px; } .header,.compact { gap:13px; } .header .desktopNav,.compact .desktopNav { font-size:13px; } }

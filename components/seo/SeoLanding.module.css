@@ -155,3 +155,23 @@
 .directorySection h3 { font-family:var(--font-display); font-size:clamp(25px,3vw,42px); font-weight:650; margin:0 0 16px; }
 .directorySection .row h4 { font-size:20px; font-weight:600; line-height:1.25; margin:0; }
 @media(max-width:900px){ .fundingGrid,.grantEntry { grid-template-columns:1fr; } }
+
+/* New brand rhythm: readable, quieter commercial and editorial surfaces. */
+.wrap { max-width:1440px; padding-inline:clamp(24px,5vw,76px); }
+.hero { padding-block:clamp(44px,5vw,78px) clamp(30px,4vw,52px); }
+.heading { font-size:clamp(40px,5vw,72px); max-width:900px; }
+.intro { font-size:clamp(17px,1.5vw,21px); max-width:680px; }
+.section { padding-block:clamp(44px,5vw,76px); }
+.sectionTitle { font-size:clamp(30px,3.6vw,52px); }
+.packageSection { padding-bottom:clamp(42px,5vw,76px); }
+.grid { gap:16px; border:0; }
+.card,.cardDark { border:1px solid var(--line-light); border-radius:5px; background:var(--paper-bright); color:var(--ink); padding:clamp(20px,2.4vw,34px); gap:16px; }
+.card+.card { border:1px solid var(--line-light); }
+.cardDark .priceNote { color:var(--text-muted-light); }
+.cardDark .features { border-color:var(--line-light); }
+.cardDark .index,.cardDark .features li>svg { color:var(--violet); }
+.cardDark :focus-visible { outline-color:var(--violet); }
+.price { font-size:clamp(40px,4vw,60px); }
+.card h2 { font-size:clamp(23px,2.3vw,31px); }
+.previewHero { background:#eee8f8; }
+@media(max-width:900px) { .grid { gap:14px; } }

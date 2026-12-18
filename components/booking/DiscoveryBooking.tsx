@@ -9,9 +9,9 @@ import styles from "./DiscoveryBooking.module.css";
 type OpenBooking = (trigger: HTMLAnchorElement) => boolean;
 const BookingContext = createContext<OpenBooking | null>(null);
 const embedUrl = new URL(DISCOVERY_CALL_URL);
-embedUrl.searchParams.set("background_color", "faf9f5");
-embedUrl.searchParams.set("text_color", "111111");
-embedUrl.searchParams.set("primary_color", "4160fd");
+embedUrl.searchParams.set("background_color", "f7f7f2");
+embedUrl.searchParams.set("text_color", "181818");
+embedUrl.searchParams.set("primary_color", "6433c7");
 
 export function DiscoveryBookingProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);

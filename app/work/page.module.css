@@ -160,3 +160,22 @@
 .darkBand .textLink,.darkBand .related a { color:var(--accent-on-dark); }
 .darkBand :focus-visible { outline-color:var(--accent-on-dark); }
 .compactCase .narrative.darkBand { padding-block:clamp(24px,3.2vw,44px); margin-bottom:0; }
+
+.galleryMain { width:min(100%,1440px); padding:clamp(37px,5vw,74px) clamp(24px,5vw,76px) clamp(45px,6vw,84px); margin:auto; }
+.galleryIntro { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:38px; }
+.galleryIntro h1 { margin:12px 0 0; font-family:var(--font-display); font-weight:650; letter-spacing:-.045em; line-height:1; font-size:clamp(48px,6.5vw,90px); }
+.galleryIntro h1 span { color:var(--violet); }
+.galleryIntro p:not(.eyebrow) { max-width:465px; margin:0; color:var(--text-muted-light); font-size:17px; line-height:1.6; }
+.galleryGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(27px,4vw,58px) clamp(18px,3vw,42px); }
+.galleryImage { display:block; position:relative; aspect-ratio:16/10; background:#e7e6e2; overflow:hidden; border-radius:5px; }
+.galleryImage img { object-fit:cover; object-position:top center; transition:transform .35s; }
+.galleryImage:hover img { transform:scale(1.035); }
+.galleryArrow { position:absolute; right:14px; bottom:14px; display:grid; place-items:center; background:var(--acid); color:var(--ink); width:42px; height:42px; border-radius:50%; }
+.galleryCopy { padding-top:16px; display:grid; gap:10px; }
+.galleryCategory { color:var(--text-muted-light); text-transform:uppercase; letter-spacing:.06em; font-size:11px; font-weight:600; margin:0 0 6px; }
+.galleryCopy h2 { font-size:clamp(23px,2.6vw,35px); line-height:1.16; letter-spacing:-.025em; margin:0 0 8px; font-weight:650; }
+.galleryCopy p:not(.galleryCategory) { margin:0; color:var(--text-muted-light); font-size:16px; line-height:1.55; max-width:65ch; }
+.galleryLink { display:inline-flex; gap:6px; align-items:center; font-size:14px; font-weight:600; color:var(--violet); width:fit-content; border-bottom:1px solid currentColor; }
+.galleryCta { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:clamp(42px,6vw,84px); padding-top:28px; border-top:1px solid var(--line-light); }
+.galleryCta h2 { font-family:var(--font-display); font-weight:650; letter-spacing:-.04em; line-height:1.1; font-size:clamp(35px,4.5vw,62px); margin:0; }
+@media(max-width:700px) { .galleryIntro,.galleryCta { flex-direction:column; align-items:flex-start; } .galleryGrid { grid-template-columns:1fr; } }

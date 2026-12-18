@@ -5,9 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./SiteNavigation.module.css";
 
 const groups = [
-  { label:"Services", links:[["What we build","/what-we-build"],["Website design","/small-business-web-design"],["E-commerce","/ecommerce-web-design"],["Custom software","/bespoke-software-development"],["How we work","/how-we-work"]] },
-  { label:"Industries", links:[["Explore all industries","/industries"],["Trades","/industries/tradesmen"],["Construction","/industries/construction"],["Aesthetic clinics","/industries/aesthetics"]] },
-  { label:"Resources", links:[["All guides & resources","/resources"],["Business grants","/business-grants"],["Website cost calculator","/website-cost-calculator"],["Website cost guide","/guides/website-design-cost"]] },
+  { label:"Services", links:[["What we build","/what-we-build"],["Website design","/small-business-web-design"],["Management systems","/custom-cms-development"],["E-commerce","/ecommerce-web-design"],["Custom software","/bespoke-software-development"],["How we work","/how-we-work"]] },
+  { label:"Resources", links:[["All guides & resources","/resources"],["Explore industries","/industries"],["Business grants","/business-grants"],["Website cost calculator","/website-cost-calculator"],["Website cost guide","/guides/website-design-cost"]] },
 ] as const;
 
 export function SiteNavigation({ mobile=false, visible=true, onNavigate, active }: {mobile?:boolean; visible?:boolean; onNavigate?:()=>void; active?:string}) {
@@ -32,6 +31,6 @@ export function SiteNavigation({ mobile=false, visible=true, onNavigate, active 
       {expanded===group.label&&<div className={styles.links}>{group.links.map(([label,href])=><Link href={href} key={href} onClick={close}>{label}<ArrowRight size={15} aria-hidden="true"/></Link>)}</div>}
     </div>)}
     {direct("Pricing","/pricing","pricing")}
-    {direct("Enquire","/start-a-project","start-a-project")}
+    {mobile&&direct("Enquire","/start-a-project","start-a-project")}
   </div>;
 }

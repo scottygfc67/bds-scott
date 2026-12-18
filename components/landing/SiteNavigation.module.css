@@ -17,3 +17,7 @@
 .mobile .links a { font-family:var(--font-body); font-size:16px; font-weight:500; letter-spacing:0; line-height:1.4; padding:12px 0; text-transform:none; }
 .mobile .links a:last-child { border-bottom:0; }
 @media(min-width:901px) and (max-width:1150px){ .desktop { gap:11px; } .trigger svg { width:12px; } }
+
+.desktop { gap:clamp(17px,2.2vw,34px); }
+.desktop .links { border:1px solid var(--line-light); border-radius:5px; padding:8px 16px; box-shadow:0 15px 40px rgba(24,24,24,.1); }
+.mobile .links { border-left-color:var(--acid); }

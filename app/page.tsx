@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LandingPage } from "@/components/landing/LandingPage";
+import { BriggsHome } from "@/components/landing/BriggsHome";
 import { CONTACT_EMAIL } from "@/lib/site";
 import {
   absoluteUrl,
@@ -45,7 +45,7 @@ export default function Home() {
           __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <LandingPage />
+      <BriggsHome />
     </>
   );
 }

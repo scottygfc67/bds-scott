@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4f2ed; --paper-bright: #faf9f5; --ink: #111111; --ink-soft: #20201f;
-  --dark: #121211; --dark-deep: #0b0d0e; --blue: #4160fd; --blue-hover: #3150f5;
-  --blue-soft: rgba(65, 96, 253, 0.1); --text-on-dark: #f7f6f2; --text-muted-dark: #b8b8b5;
+  --paper: #F7F7F2; --paper-bright: #ffffff; --ink: #181818; --ink-soft: #292928;
+  --violet: #6433C7; --acid: #C6F24E;
+  --dark: #181818; --dark-deep: #181818; --blue: var(--violet); --blue-hover: #5122ad;
+  --blue-soft: rgba(100, 51, 199, 0.1); --text-on-dark: #F7F7F2; --text-muted-dark: #b8b8b5;
   --text-muted-light: #66686b; --line-light: rgba(17, 17, 17, 0.22); --line-dark: rgba(255, 255, 255, 0.26);
   /* Industrial Editorial surface roles. Light and dark text are paired intentionally. */
   --surface-paper: var(--paper); --surface-paper-bright: var(--paper-bright);
-  --surface-charcoal: var(--dark); --surface-charcoal-deep: #090b0c;
-  --accent-on-dark: #aab7ff; --accent-on-light: var(--blue-hover);
-  --page-gutter: clamp(22px, 4vw, 72px); --content-max: 1680px; --radius-card: 16px; --radius-button: 2px;
+  --surface-charcoal: var(--dark); --surface-charcoal-deep: #181818;
+  --accent-on-dark: var(--acid); --accent-on-light: var(--blue-hover);
+  --page-gutter: clamp(22px, 4vw, 72px); --content-max: 1680px; --radius-card: 8px; --radius-button: 4px;
   /* Industrial Editorial: hierarchy is driven by role, not maximum weight. */
-  --type-hero-weight: 700; --type-heading-weight: 650; --type-subheading-weight: 600;
-  --type-hero-tracking: -.025em; --type-heading-tracking: -.015em;
+  --type-hero-weight: 650; --type-heading-weight: 620; --type-subheading-weight: 600;
+  --type-hero-tracking: -.045em; --type-heading-tracking: -.035em;
   --type-hero-leading: 1.02; --type-heading-leading: 1.12; --type-body-leading: 1.65;
   --type-reading-width: 68ch;
   --shadow-device: 0 22px 70px rgba(0, 0, 0, 0.18), 0 5px 20px rgba(0, 0, 0, 0.1);
@@ -26,7 +27,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-body
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
-::selection { background: var(--blue); color: white; }
+::selection { background: var(--acid); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
