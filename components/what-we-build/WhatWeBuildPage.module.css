@@ -220,7 +220,7 @@
 .darkSection .blueDot,.darkSection .blueStatement,.darkSection .leadStatement { color:var(--accent-on-dark); }
 .darkSection .sectionCopy > p,.darkSection .smallSupport,.darkSection .modules > p { color:var(--text-muted-dark); }
 
-.bigIdea,.darkSection { background-image:url('/brand-grain.png'),radial-gradient(ellipse at 100% 0%,#36234e,transparent 66%); }
+.bigIdea,.darkSection { background-image:radial-gradient(ellipse at 100% 0%,#36234e,transparent 66%); }
 .darkSection .blueDot,.darkSection .blueStatement { color:#C6F24E; }
 .connectedSystemVisual { min-width:0; }
 .connectedSystemVisual::before { display:none; }
@@ -258,9 +258,9 @@
 .integrationDetail p{margin:4px 0 0;font-size:14px;color:#51495e;line-height:1.45;}
 .masonry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;}
 .masonry>div{display:grid;gap:10px;}
-.masonry button{display:grid;gap:12px;position:relative;text-align:left;align-content:space-between;padding:17px;color:#F7F7F2;background:#181818 url('/brand-grain.png');border:1px solid #ffffff18;border-radius:10px;min-height:100px;cursor:pointer;font-size:14px;transition:transform .25s,background .25s,border-color .25s;}
-.masonry>div:first-child button:nth-child(2),.masonry>div:last-child button:first-child{min-height:135px;background:#33294b url('/brand-grain.png');}
-.masonry button[aria-pressed=true]{background:#6433C7 url('/brand-grain.png')!important;border-color:#6433C7;}
+.masonry button{display:grid;gap:12px;position:relative;text-align:left;align-content:space-between;padding:17px;color:#F7F7F2;background:#181818;border:1px solid #ffffff18;border-radius:10px;min-height:100px;cursor:pointer;font-size:14px;transition:transform .25s,background .25s,border-color .25s;}
+.masonry>div:first-child button:nth-child(2),.masonry>div:last-child button:first-child{min-height:135px;background:#33294b;}
+.masonry button[aria-pressed=true]{background:#6433C7!important;border-color:#6433C7;}
 .masonry button:hover{transform:translateY(-3px);}
 .masonry button svg:first-child{color:#C6F24E;}
 .masonry button svg:last-child{position:absolute;right:12px;top:14px;opacity:.7;}

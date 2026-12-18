@@ -21,3 +21,6 @@ Purpose: demonstrate the approved brand mission through functional, plain-langua
 - Adapted the visible composition of the Aceternity references with original Briggs components; no gated source copied. Preserve brand marks and cutout footer.
 
 Browser review at 1536×695 identified oversized compositions. Final compact pass: 1060px max width, 36–52px vertical section padding, 30–38px section heading; featured case study and more-projects carousel are separate sections, mobile service tabs keep the selected bento tile in place.
+
+## Texture restraint
+Grain is an optional editorial accent, never a general surface token. The homepage automation illustration uses a single subtle 18%-opacity grain treatment; hero photography, panels, project frames, dashboards, integrations, pricing, articles, and content bands otherwise stay clean. Brand colours and original imagery carry the design.

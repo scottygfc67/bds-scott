@@ -156,7 +156,7 @@
 .directorySection .row h4 { font-size:20px; font-weight:600; line-height:1.25; margin:0; }
 @media(max-width:900px){ .fundingGrid,.grantEntry { grid-template-columns:1fr; } }
 
-.dark { background-image:url('/brand-grain.png'),radial-gradient(ellipse at top right,#34254b,transparent 64%); }
+.dark { background-image:radial-gradient(ellipse at top right,#34254b,transparent 64%); }
 .dark .sectionTitle span { color:#C6F24E; }
 
 /* Accordion presentation; native details retains keyboard and accessible disclosure behavior. */

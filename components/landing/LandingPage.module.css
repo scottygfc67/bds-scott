@@ -740,11 +740,11 @@
 
 /* Interactive brand preview: keep the original cinematic hero and cutout footer. */
 .heroMedia { filter:saturate(.79); }
-.heroOverlay { background-image:url('/brand-grain.png'),linear-gradient(90deg,rgba(20,16,30,.89) 0%,rgba(25,17,37,.65) 37%,rgba(18,13,27,.25) 77%,rgba(18,13,27,.17) 100%),linear-gradient(180deg,rgba(12,10,15,.14),rgba(12,10,15,.09) 48%,rgba(12,10,15,.58)); }
+.heroOverlay { background-image:linear-gradient(90deg,rgba(20,16,30,.89) 0%,rgba(25,17,37,.65) 37%,rgba(18,13,27,.25) 77%,rgba(18,13,27,.17) 100%),linear-gradient(180deg,rgba(12,10,15,.14),rgba(12,10,15,.09) 48%,rgba(12,10,15,.58)); }
 .primaryButton { background:#6433C7; }
 .primaryButton:hover { background:#5126aa; }
 .hero .blueDot,.buildSection .blueDot { color:#C6F24E; }
-.buildSection { background-image:url('/brand-grain.png'),radial-gradient(ellipse at 100% 0%,#382450 0%,transparent 65%); }
+.buildSection { background-image:radial-gradient(ellipse at 100% 0%,#382450 0%,transparent 65%); }
 .buildSection .sectionInner { padding-block:clamp(48px,5vw,84px); }
 .buildHeader .sectionTitle { max-width:960px; }
 .buildMicrocopy,.processMicrocopy { display:none; }
@@ -765,7 +765,7 @@
 .viewerControls { display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:10px; }
 .viewerControls button { border:1px solid #18181828;border-radius:4px;background:transparent;color:#181818;cursor:pointer;padding:8px 13px;min-height:40px;font-size:13px;font-weight:600;transition:background .2s,color .2s; }
 .viewerControls button[aria-pressed=true] { background:#6433C7;color:#F7F7F2;border-color:#6433C7; }
-.viewerCanvas { aspect-ratio:1.44;display:grid;place-items:center;min-width:0;overflow:hidden;border-radius:9px;padding:clamp(12px,2.2vw,30px);background:url('/brand-grain.png'),linear-gradient(135deg,#25173d,#6433C7); }
+.viewerCanvas { aspect-ratio:1.44;display:grid;place-items:center;min-width:0;overflow:hidden;border-radius:9px;padding:clamp(12px,2.2vw,30px);background:linear-gradient(135deg,#25173d,#6433C7); }
 .viewerDesktop { width:100%;min-width:0; }
 .viewerDesktop[hidden],.viewerPhone[hidden] { display:none; }
 .viewerDesktop img { max-height:100%;object-fit:contain; }
@@ -779,7 +779,7 @@
 @media(max-width:1050px) { .expandBuild,.expandBuild[data-active] { grid-template-columns:repeat(3,minmax(0,1fr)); } .expandBuild .buildArea h3 { font-size:24px; } }
 @media(max-width:900px) { .projectViewer { margin:24px 0 0; } }
 @media(max-width:767px) {
- .heroOverlay { background-image:url('/brand-grain.png'),linear-gradient(180deg,rgba(20,16,30,.85) 0%,rgba(20,16,30,.68) 43%,rgba(20,16,30,.22) 70%,rgba(20,16,30,.65) 100%); }
+ .heroOverlay { background-image:linear-gradient(180deg,rgba(20,16,30,.85) 0%,rgba(20,16,30,.68) 43%,rgba(20,16,30,.22) 70%,rgba(20,16,30,.65) 100%); }
  .expandBuild,.expandBuild[data-active] { grid-template-columns:1fr;gap:10px; }
  .expandBuild .buildArea { padding:16px; }
  .expandBuild .buildArea:not(.buildAreaActive) .buildImage { display:none; }
@@ -830,7 +830,7 @@
 .projectViewer {margin:0;align-self:center;order:0;}
 .viewerControls {justify-content:center;}
 .viewerControls button {min-height:40px;border-radius:6px;padding:7px 12px;}
-.viewerCanvas {aspect-ratio:1.7;border:1px solid #18181819;padding:20px;background:url('/brand-grain.png'),radial-gradient(ellipse at 85% 0%,#dcd2f6,#e9e6ef 75%);}
+.viewerCanvas {aspect-ratio:1.7;border:1px solid #18181819;padding:20px;background:radial-gradient(ellipse at 85% 0%,#dcd2f6,#e9e6ef 75%);}
 .viewerCaption {text-align:center;margin-top:8px;}
 .desktopDevice {border-radius:7px;box-shadow:0 7px 22px #1818182b;}
 .browserBar {height:20px;}
@@ -876,7 +876,7 @@
 .bentoCard:hover .bentoIllustration img {transform:translateY(0);}
 .bentoCard[data-area="0"] .bentoIllustration,.bentoCard[data-area="1"] .bentoIllustration {max-height:172px;}
 .bentoCard[data-area="2"] .bentoIllustration {max-height:170px;}
-.chatCard {background:url('/brand-grain.png'),radial-gradient(ellipse at right top,#43306a,#181818 80%);color:#F7F7F2;}
+.chatCard {background:radial-gradient(ellipse at right top,#43306a,#181818 80%);color:#F7F7F2;}
 .chatCard .bentoText p {color:#d8d4e1;}
 .chatVisual {display:grid;gap:8px;max-width:420px;width:100%;margin:auto;padding:0 20px 15px;}
 .chatMessage {display:flex;gap:7px;align-items:center;font-size:13px;line-height:1.4;}
@@ -992,3 +992,7 @@
 }
 
 .bentoTitle .bentoInfo svg circle{display:block!important;}
+
+/* Grain is a deliberate decorative accent on the automation illustration only. */
+.chatCard {isolation:isolate;}
+.chatCard::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url('/brand-grain.png');}

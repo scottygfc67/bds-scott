@@ -7,9 +7,9 @@
 .card{overflow:hidden;border:1px solid #18181821;border-radius:9px;background:#fdfdf9;}
 .card[hidden]{display:none;}
 .link{display:block;height:100%;}
-.art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:2.1;overflow:hidden;background:url('/brand-grain.png'),linear-gradient(130deg,#181818,#473278);color:#C6F24E;}
-.art[data-variant="1"]{background:url('/brand-grain.png'),linear-gradient(130deg,#412387,#6433C7);color:#F7F7F2;}
-.art[data-variant="2"]{background:url('/brand-grain.png'),linear-gradient(130deg,#252525,#181818);color:#C6F24E;}
+.art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:2.1;overflow:hidden;background:linear-gradient(130deg,#181818,#473278);color:#C6F24E;}
+.art[data-variant="1"]{background:linear-gradient(130deg,#412387,#6433C7);color:#F7F7F2;}
+.art[data-variant="2"]{background:linear-gradient(130deg,#252525,#181818);color:#C6F24E;}
 .art span{position:absolute;z-index:-1;right:-25%;width:80%;height:140%;background:#ffffff12;transform:rotate(-45deg);transition:transform .4s;}
 .link:hover .art span{transform:rotate(-45deg) translateX(-18px);}
 .body{display:grid;gap:9px;padding:20px;}
