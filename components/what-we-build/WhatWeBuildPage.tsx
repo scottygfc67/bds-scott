@@ -2,9 +2,12 @@
 
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
+import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
+  CreditCard,
+  Zap,
   BookOpen,
   CalendarDays,
   Database,
@@ -153,7 +156,16 @@ function ManagementSection() {
   </section>;
 }
 
+const integrationTypes=[
+  {name:"Bookings",Icon:CalendarDays,detail:"Manage appointments, availability and confirmations from your own system."},
+  {name:"Payments",Icon:CreditCard,detail:"Connect payment services to orders, bookings and invoices."},
+  {name:"Customer records",Icon:Users,detail:"Keep enquiries and customer information organised in one place."},
+  {name:"Email",Icon:Mail,detail:"Send confirmations and notifications when something happens."},
+  {name:"Data",Icon:Database,detail:"Connect the information your team needs to use."},
+  {name:"Automation",Icon:Zap,detail:"Trigger the next step without repeating the same manual tasks."},
+];
 function ConnectedSystemsSection() {
+  const [active,setActive]=useState(0);
   return <section className={`${styles.section} ${styles.lightSection} ${styles.connected}`}>
     <div className={styles.sectionInner}>
       <div className={styles.capabilityGrid}>
@@ -162,8 +174,10 @@ function ConnectedSystemsSection() {
           <h2>The parts that make everything work together<BlueDot /></h2>
           <strong className={styles.leadStatement}>A form shouldn’t just send an email.</strong>
           <p>It could create an enquiry, notify the right person, store the customer, send an acknowledgement and trigger the next step automatically.</p>
+          <div className={styles.integrationDetail} aria-live="polite"><strong>{integrationTypes[active].name}</strong><p>{integrationTypes[active].detail}</p></div>
+          <PrimaryLink>Discuss your integrations</PrimaryLink>
         </Reveal>
-        <Reveal className={`${styles.sectionMockup} ${styles.integrationMockup}`} delay={.08}><Image src="/whatwedo_mockup_3(new).png" alt="Example connected digital system linking forms, payments, email, calendar, CRM, database, APIs and workflows" width={1580} height={995} sizes="(max-width: 900px) 92vw, 58vw" /></Reveal>
+        <Reveal className={styles.masonry} delay={.08}>{[0,1].map(col=><div key={col}>{integrationTypes.map(({name,Icon},i)=>i%2===col?<button type="button" key={name} aria-pressed={active===i} onClick={()=>setActive(i)}><Icon size={29} strokeWidth={1.5}/><span>{name}</span><ArrowRight size={16} aria-hidden="true"/></button>:null)}</div>)}</Reveal>
       </div>
       <Reveal className={styles.realExamples}>
         <span className={styles.microLabel}>REAL EXAMPLES</span>

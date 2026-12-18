@@ -12,3 +12,10 @@ Purpose: demonstrate the approved brand mission through functional, plain-langua
 - Pricing from lib/pricing.ts; resource categories retain all original routes and content. Article and FAQ treatments are presentation-only.
 - Design inspirations supplied by the owner: Aceternity chat conversation, illustrated bento grid, three-column image grid (supplied URL not accessible), masonry CTA, photo carousel, pricing, categorized blog, blog content and FAQ blocks. Original implementations, no gated block code copied.
 - Follow-up experiments: more bespoke product illustrations, hero pattern studies, fuller integration masonry composition, and article treatments for any remaining long-form guides. Confirm design at desktop and mobile widths before merging.
+
+## Compact Aceternity-inspired layout iteration
+- 1120px maximum page container; 1280px navigation. Section headings 32–46px, body generally 15–16px, buttons around 44px high. Centre section introductions; preserve original practical copy and navigation.
+- Illustrated asymmetric bento on homepage with a simulated chat/enquiry interaction. Project previews use a click-to-expand photo composition; project links and real website screenshots remain.
+- Compact side-by-side editorial pricing comparison, article-led resource directory, dashed-divider FAQ, and selectable masonry integrations on the capability page.
+- Existing live-edit demo and animated connected-system workflow remain simulated, with no real external writes, and sit inside narrower, predominantly neutral frames.
+- Adapted the visible composition of the Aceternity references with original Briggs components; no gated source copied. Preserve brand marks and cutout footer.

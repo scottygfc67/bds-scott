@@ -127,3 +127,35 @@
  .outputNode { min-height:48px; }
  .flowHint { display:none; }
 }
+
+.demoSection,.flowSection {padding-block:var(--section-space);}
+.demoHeading {display:block;max-width:650px;text-align:center;margin:0 auto 24px;}
+.kicker {justify-content:center;letter-spacing:.12em;}
+.demoHeading h2 {font-size:clamp(32px,3.5vw,46px);line-height:1.12;letter-spacing:-.035em;margin:9px 0 11px;text-wrap:balance;}
+.demoHeading>p {font-size:16px;max-width:590px;margin-inline:auto;line-height:1.55;}
+.exampleSelect {justify-content:center;}
+.demoStage {max-width:980px;margin-inline:auto;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.05fr);padding:22px;background:url('/brand-grain.png'),radial-gradient(ellipse at 90% 10%,#d9c8f4,#eae7ed 70%);border:1px solid #1818181e;border-radius:12px;}
+.adminWindow,.websiteWindow {box-shadow:0 8px 25px #18181822;}
+.editor {gap:8px;padding:15px;}
+.editor label:not(.toggleLabel) {font-size:12px;}
+.editor input:not([type=checkbox]) {font-size:14px;}
+.moreFields {border-top:1px dashed #1818182e;font-size:12px;color:#6433C7;}
+.moreFields summary {min-height:32px;padding:6px 0;cursor:pointer;font-weight:600;}
+.moreFields label {margin:7px 0;color:#181818;}
+.sampleHero {min-height:165px;padding:20px;}
+.sampleCopy h3 {font-size:clamp(25px,3vw,34px);}
+.sampleOffer {padding:16px;}
+.demoBottom {max-width:980px;margin-inline:auto;}
+.flowSection {background:var(--paper-bright);color:var(--ink);border-top:1px solid #18181818;}
+.flowSection .demoHeading h2 span {color:#6433C7;}
+.flowSection .kicker::before {background:#6433C7;}
+.flowBoard {max-width:920px;margin-inline:auto;padding:20px;}
+.network {min-height:245px;}
+.outputNode {min-height:55px;}
+.flowTabs button {min-height:38px;}
+@media(max-width:760px){.demoStage {grid-template-columns:1fr;padding:12px;}.sampleHero{min-height:170px;}.flowBoard{padding:12px;}}
+@media(max-width:600px){.network{min-height:auto;}}
+@container (max-width:540px){.network{min-height:auto;}}
+.connector{color:#6433C7;}
+.connector span{background:#6433C760;}
+.connector div{border-color:#6433C760;background:#F7F7F2;}

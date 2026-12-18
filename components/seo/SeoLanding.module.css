@@ -169,3 +169,24 @@
 .dark .faq summary::after { color:#C6F24E; }
 .faq details[open] summary::after { content:"−"; }
 .faq details > p { margin:0;padding:0 0 19px;line-height:1.65;font-size:16px;color:inherit;opacity:.87; }
+.hero{padding-block:clamp(38px,5vw,68px) 32px;}
+.hero .wrap{text-align:center;max-width:780px;}
+.hero .label{justify-content:center;margin-bottom:14px;}
+.heading{font-size:clamp(36px,4.5vw,56px);margin:0 auto 14px;line-height:1.08;letter-spacing:-.035em;}
+.intro{font-size:16px;line-height:1.62;max-width:620px;margin-inline:auto;}
+.hero .actions{justify-content:center;margin-top:18px;}
+.section,.packageSection{padding-block:var(--section-space);}
+.packageSection{padding-top:0;}
+.sectionTitle{font-size:clamp(29px,3.4vw,43px);line-height:1.15;margin-bottom:18px;}
+.wrap:has(>.faq)>.sectionTitle,.wrap:has(>.faq)>.label{text-align:center;justify-content:center;}
+.faq{max-width:680px;margin:24px auto 0;border-top:1px dashed #18181836;gap:0;}
+.faq details{border:0;border-bottom:1px dashed #18181836;border-radius:0;padding:0;background:transparent;color:inherit;}
+.dark .faq,.dark .faq details{border-color:#ffffff36;background:transparent;color:inherit;}
+.faq summary{font-size:15px;min-height:56px;line-height:1.45;padding:12px 0;}
+.faq details>p{font-size:15px;padding-bottom:16px;}
+.split{gap:clamp(24px,4vw,48px);}
+.card{padding:22px;gap:14px;}
+.price{font-size:clamp(34px,3.7vw,46px);}
+.prose{font-size:16px;}
+.row h3{font-size:19px;}
+.row p{font-size:15px;}

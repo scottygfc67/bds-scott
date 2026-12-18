@@ -20,3 +20,8 @@
 .related a{display:flex;justify-content:space-between;align-items:start;gap:10px;border-top:1px solid #ffffff2b;padding-top:10px;font-size:15px;}
 .related svg{color:#C6F24E;flex:none;}
 @media(max-width:800px){.heroGrid,.readingGrid{grid-template-columns:1fr;gap:24px;}.heroArt{aspect-ratio:2.6;}.toc{position:static;padding-bottom:10px;}.content p{font-size:16px;}}
+.hero h1{font-size:clamp(34px,4.5vw,52px);line-height:1.12;}
+.heroGrid{gap:36px;}
+.heroArt{border-radius:10px;clip-path:none;aspect-ratio:1.45;}
+.readingGrid{max-width:1010px;gap:40px;padding-block:var(--section-space);}
+.content h2{font-size:clamp(26px,3vw,34px);}

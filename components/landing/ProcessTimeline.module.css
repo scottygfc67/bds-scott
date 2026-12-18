@@ -31,3 +31,10 @@
 .scrollIndex { position:absolute;left:-68px;top:16px;display:grid;place-items:center;width:45px;height:45px;border-radius:50%;border:2px solid #6433C7;background:#F7F7F2;color:#6433C7;font-size:13px;font-weight:650; }
 @keyframes detailIn { from { opacity:.55;transform:translateY(4px); } to { opacity:1;transform:translateY(0); } }
 @media(max-width:760px) { .detail,.scrollStep { grid-template-columns:1fr;gap:17px;min-height:0; } .detail { padding:17px; } .stepButton strong { font-size:10px; } .stepButton > span { width:36px;height:36px; } .rail { top:17px; } .steps { gap:4px; } .detailCopy p,.scrollCopy p { font-size:15px; } .scrollTimeline { padding-left:49px;gap:34px; } .verticalRail { left:16px; } .scrollIndex { left:-49px;width:34px;height:34px; } .scrollStep { padding-block:8px 22px; } }
+.compact{margin-top:24px;}
+.detailArea{max-width:980px;margin-inline:auto;}
+.detail{min-height:180px;padding:20px 24px;gap:24px;}
+.detailCopy h3,.scrollCopy h3{font-size:clamp(24px,2.7vw,34px);margin:6px 0 10px;}
+.detailCopy p,.scrollCopy p{font-size:15px;}
+.deliverable{padding:16px;}
+.nextPrev{padding:6px 24px;}

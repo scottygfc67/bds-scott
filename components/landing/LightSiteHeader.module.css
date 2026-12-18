@@ -62,3 +62,8 @@
 
 @media(min-width:901px) and (max-width:1150px){ .header,.compact { gap:14px; } .logoLink,.compact .logoLink { width:150px; padding:6px 8px; } .headerCta { padding-inline:14px; gap:10px; } .desktopNav { font-size:13px; } }
 @media(max-width:900px){ .mobileMenu nav { margin-block:0; } }
+.header {width:min(100%,1280px);min-height:80px;gap:24px;padding-block:14px;}
+.logoLink {width:180px;padding:10px 12px;}
+.desktopNav {gap:clamp(12px,1.4vw,22px);font-size:14px;}
+.headerCta {min-height:44px;padding-inline:16px;gap:10px;font-size:14px;white-space:nowrap;}
+@media(max-width:900px){.logoLink{width:160px;}.header{gap:12px;}}

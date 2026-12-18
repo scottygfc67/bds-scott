@@ -34,7 +34,7 @@ export function WebsiteAdminDemo({ dark = false, initialKind = "website" }: { da
   return <section id="website-admin-demo" className={styles.demoSection + (dark ? " " + styles.demoDark : "")} aria-labelledby={title}>
     <div className={styles.wrap}>
       <header className={styles.demoHeading}>
-        <div><p className={styles.kicker}>Your management system</p><h2 id={title}>Your website.<br/>Your control<span>.</span></h2></div>
+        <div><p className={styles.kicker}>Your management system</p><h2 id={title}>Your website. Your control<span>.</span></h2></div>
         <p>We build the tools behind your website around your business. Try changing something below and watch your customer-facing website respond.</p>
       </header>
       <div className={styles.exampleSelect} role="group" aria-label="Choose an example business">
@@ -45,11 +45,10 @@ export function WebsiteAdminDemo({ dark = false, initialKind = "website" }: { da
           <div className={styles.windowBar}><span><PanelsTopLeft size={16} aria-hidden="true"/> Your admin dashboard</span><span className={styles.state}><i/>{dirty ? "Unpublished" : "Up to date"}</span></div>
           <form className={styles.editor} onSubmit={event=>{event.preventDefault();setPublished({...draft});setMode("published");setStatus("Published to the example website.");}}>
             <div className={styles.editorTitle}><Icon size={20} aria-hidden="true"/><div><strong>Website content</strong><small>Edit the details your customers see.</small></div></div>
-            <label>Business name<input value={draft.name} required maxLength={40} onChange={e=>change("name",e.target.value)}/></label>
             <label>Homepage headline<input value={draft.headline} required maxLength={65} onChange={e=>change("headline",e.target.value)}/></label>
-            <label>Introduction<input value={draft.description} maxLength={100} onChange={e=>change("description",e.target.value)}/></label>
             <div className={styles.editorRow}><label>{config.field}<input value={draft.item} maxLength={40} onChange={e=>change("item",e.target.value)}/></label><label>Price (£)<input type="number" min="0" max="100000" step="0.01" value={draft.price} onChange={e=>change("price",e.target.value)}/></label></div>
             <label className={styles.toggleLabel}><span>{config.control}</span><input type="checkbox" checked={draft.enabled} onChange={e=>change("enabled",e.target.checked)}/><span className={styles.switchTrack} aria-hidden="true"/></label>
+            <details className={styles.moreFields}><summary>More content fields</summary><label>Business name<input value={draft.name} maxLength={40} onChange={e=>change("name",e.target.value)}/></label><label>Introduction<input value={draft.description} maxLength={100} onChange={e=>change("description",e.target.value)}/></label></details>
             <div className={styles.editorActions}><button type="submit" className={styles.publish}>Publish changes <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className={styles.reset} onClick={()=>{choose(kind);setStatus("Demo reset.");}}>Reset</button></div>
           </form>
         </div>

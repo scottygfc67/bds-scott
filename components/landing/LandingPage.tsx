@@ -3,11 +3,10 @@
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  ArrowLeft,
   ArrowUpRight,
   BarChart3,
   CalendarDays,
@@ -15,6 +14,9 @@ import {
   Globe2,
   Mail,
   MessageSquareText,
+  Check,
+  Send,
+  Zap,
 } from "lucide-react";
 import {
   buildAreas,
@@ -183,11 +185,7 @@ function ProjectActions({ url, slug }: { url: string; slug: string }) {
 
 function SelectedWorkSection() {
   const [view,setView] = useState<"website"|"admin"|"mobile">("website");
-  const portfolioRef=useRef<HTMLDivElement>(null);
-  const [carousel,setCarousel]=useState({prev:false,next:true});
-  function updateCarousel() { const el=portfolioRef.current;if(!el)return;setCarousel({prev:el.scrollLeft>3,next:el.scrollLeft+el.clientWidth<el.scrollWidth-3}); }
-  function moveCarousel(direction:number) { const el=portfolioRef.current;if(!el)return;el.scrollBy({left:direction*Math.max(200,el.clientWidth*.62),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
-  useEffect(()=>{const el=portfolioRef.current;if(!el)return;const observer=new ResizeObserver(()=>{const prev=el.scrollLeft>3,next=el.scrollLeft+el.clientWidth<el.scrollWidth-3;setCarousel({prev,next});});observer.observe(el);return()=>observer.disconnect();},[]);
+  const [activeProject,setActiveProject]=useState(0);
   const featuredAdmin = publishedAdminScreens(featuredProject)[0];
   const secondaryImage = featuredAdmin
     ? `/work/${featuredAdmin.output}`
@@ -195,10 +193,12 @@ function SelectedWorkSection() {
   return (
     <section id="work" className={styles.selectedWork}>
       <div className={styles.selectedInner}>
+        <div className={styles.workHeading}>
+          <SectionLabel>Selected Work</SectionLabel>
+          <h2 className={styles.sectionTitle}>Designed by us<BlueDot /></h2>
+          <p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p>
+        </div>
         <div className={styles.workCopy}>
-          <Reveal><SectionLabel>Selected Work</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Designed by us<BlueDot /></h2></Reveal>
-          <Reveal delay={0.08}><p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p></Reveal>
           <Reveal className={styles.projectCopy} delay={0.1}>
             <div className={styles.projectMeta}><span>{featuredProject.year}</span><i /></div>
             <h3>{featuredProject.titleLines.map((line, index) => <span key={line}>{line}{index < featuredProject.titleLines.length - 1 && <br />}</span>)}</h3>
@@ -233,20 +233,15 @@ function SelectedWorkSection() {
             <h3>More of our work<span aria-hidden="true">.</span></h3>
             <p>Different industries. Different needs. Built for the business behind each website. <Link href={links.work} className={styles.projectTextLink}>View all work <ArrowUpRight aria-hidden="true" /></Link></p>
           </div>
-          <div className={styles.carouselButtons}><button type="button" aria-label="Previous projects" disabled={!carousel.prev} onClick={()=>moveCarousel(-1)}><ArrowLeft aria-hidden="true"/></button><button type="button" aria-label="Next projects" disabled={!carousel.next} onClick={()=>moveCarousel(1)}><ArrowRight aria-hidden="true"/></button></div>
-          <div className={styles.portfolioGrid+" "+styles.projectCarousel} ref={portfolioRef} role="region" aria-label="More projects, scroll to explore" tabIndex={0} onScroll={updateCarousel}>
-            {otherProjects.map((project) => (
-              <article className={styles.portfolioCard} key={project.slug}>
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.portfolioPreview} aria-label={`View ${project.name} website (opens in a new tab)`}>
-                  <div className={styles.portfolioBrowserBar} aria-hidden="true"><i /><i /><i /></div>
-                  <div className={styles.portfolioScreenshot}>
-                    <Image src={project.desktopImage} alt={`${project.name} homepage screenshot`} fill sizes="(max-width: 767px) 92vw, 44vw" />
-                  </div>
-                </a>
-                <div className={styles.portfolioCardMeta}><span>{project.year}</span><span>{project.category}</span></div>
-                <div className={styles.portfolioCardBottom}>
-                  <div><h4>{project.name}</h4><p>{project.description}</p></div>
-                  <Link href={caseStudyPath(project)} aria-label={`Explore ${project.name} case study`} className={styles.portfolioVisit}><ArrowUpRight aria-hidden="true" /></Link>
+          <div className={styles.photoProjects} style={{gridTemplateColumns:otherProjects.map((_,i)=>i===activeProject?"2.25fr":"1fr").join(" ")}}>
+            {otherProjects.map((project,i) => (
+              <article className={styles.photoProject} key={project.slug} data-active={i===activeProject}>
+                <Image src={project.desktopImage} alt={project.name+" homepage screenshot"} fill sizes="(max-width: 700px) 90vw, 400px" />
+                <button className={styles.photoSelect} type="button" aria-pressed={i===activeProject} aria-label={"Show "+project.name} onClick={()=>setActiveProject(i)}><span>{project.name}</span><ArrowUpRight size={18} aria-hidden="true"/></button>
+                <div className={styles.photoDetails} hidden={i!==activeProject}>
+                  <small>{project.category} · {project.year}</small><p>{project.description}</p>
+                  <Link href={caseStudyPath(project)}>Explore project <ArrowUpRight size={15} aria-hidden="true"/></Link>
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">Live website <ArrowUpRight size={15} aria-hidden="true"/></a>
                 </div>
               </article>
             ))}
@@ -257,26 +252,34 @@ function SelectedWorkSection() {
   );
 }
 
+function EnquiryIllustration() {
+  const [sent,setSent]=useState(false);
+  return <article className={styles.bentoCard+" "+styles.chatCard}>
+    <div className={styles.bentoText}><h3>Less manual work</h3><p>Turn customer enquiries into organised, actionable information.</p></div>
+    <div className={styles.chatVisual}>
+      <div className={styles.chatMessage}><span className={styles.chatAvatar}><MessageSquareText size={15}/></span><span>Hi, could I get a quote?</span></div>
+      <motion.div className={styles.chatMessage+" "+styles.chatReply} aria-hidden={!sent} initial={false} animate={{opacity:sent?1:0,y:sent?0:5}}><span>Of course! We've received your request.</span><span className={styles.chatAvatar}><Zap size={15}/></span></motion.div>
+      <div className={styles.chatFooter}><button type="button" onClick={()=>setSent(v=>!v)}>{sent?"Reset example":"Send example enquiry"}<Send size={14} aria-hidden="true"/></button><span role="status">{sent?<><Check size={14}/> Enquiry saved</>:"Example workflow"}</span></div>
+    </div>
+  </article>;
+}
 function WhatWeBuildSection() {
-  const [activeArea,setActiveArea]=useState(0);
   return (
     <section id="what-we-build" className={styles.buildSection}>
       <div className={styles.sectionInner}>
         <div className={styles.buildHeader}>
-          <Reveal><SectionLabel inverse>What We Build</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2></Reveal>
-          <Reveal delay={0.08}><p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything actually works together.</p></Reveal>
-          <div className={styles.buildMicrocopy}>Websites.<br />Management systems.<br />Digital systems.<br />Built for you.</div>
+          <SectionLabel>What We Build</SectionLabel>
+          <h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2>
+          <p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything works together.</p>
         </div>
-        <div className={styles.buildGrid+" "+styles.expandBuild} data-active={activeArea}>
-          {buildAreas.map((area, index) => (
-            <Reveal className={styles.buildArea+" "+(activeArea===index?styles.buildAreaActive:"")} key={area.number} delay={index * 0.06} amount={0.12}>
-              <div className={styles.buildAreaMeta}><span>{area.label}</span><i /></div>
-              <div className={styles.buildAreaTitleRow}><h3><button type="button" className={styles.buildSelect} aria-pressed={activeArea===index} onClick={()=>setActiveArea(index)}>{area.title}<span aria-hidden="true">{activeArea===index?"−":"+"}</span></button></h3><ServiceInfo title={area.title} triggerClassName={styles.decorativeArrow} /></div>
-              <p>{area.body}</p>
-              <div className={styles.buildImage}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 767px) 92vw, 31vw" /></div>
-            </Reveal>
+        <div className={styles.bentoGrid}>
+          {buildAreas.map((area,index)=>(
+            <article className={styles.bentoCard} key={area.number} data-area={index}>
+              <div className={styles.bentoText}><div className={styles.bentoTitle}><h3>{area.title}</h3><ServiceInfo title={area.title} triggerClassName={styles.bentoInfo}/></div><p>{area.body}</p></div>
+              <div className={styles.bentoIllustration}><Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 700px) 90vw, 520px"/></div>
+            </article>
           ))}
+          <EnquiryIllustration/>
         </div>
       </div>
     </section>
@@ -289,7 +292,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
       <div className={styles.sectionInner}>
         <div className={styles.processHeader}>
           <Reveal><SectionLabel>How We Work</SectionLabel></Reveal>
-          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Clear process.<br />No surprises<BlueDot /></h2></Reveal>
+          <Reveal delay={0.04}><h2 className={styles.sectionTitle}>Clear process. No surprises<BlueDot /></h2></Reveal>
           <Reveal delay={0.08}><p className={styles.sectionIntro}>From our first call to launch, we work with you to build something that fits the way your business actually operates. We aim to deliver in 14 days or less, depending on the project.</p></Reveal>
           <div className={styles.processMicrocopy}>Discovery first.<br />Built together.<br />14-day target.</div>
         </div>
