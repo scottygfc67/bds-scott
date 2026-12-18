@@ -23,7 +23,7 @@ Purpose: demonstrate the approved brand mission through functional, plain-langua
 Browser review at 1536×695 identified oversized compositions. Final compact pass: 1060px max width, 36–52px vertical section padding, 30–38px section heading; featured case study and more-projects carousel are separate sections, mobile service tabs keep the selected bento tile in place.
 
 ## Texture restraint
-Grain is an optional editorial accent, never a general surface token. The homepage automation illustration uses a single subtle 18%-opacity grain treatment; hero photography, panels, project frames, dashboards, integrations, pricing, articles, and content bands otherwise stay clean. Brand colours and original imagery carry the design.
+Grain is an optional editorial accent, never a general surface token. The hero uses the approved violet photographic overlay and grain; the homepage automation illustration retains a subtle 18%-opacity grain treatment. Panels, project frames, dashboards, integrations, pricing, articles, and content bands otherwise stay clean. Brand colours and original imagery carry the design.
 
 ## Action colour and varied alignment
 Primary conversion buttons use acid #C6F24E with charcoal foreground; a darker acid hover preserves legibility. Violet stays on interface selection, illustrations, and accents. Outlined secondary actions retain hierarchy. Hero, global navigation, and photographic cutout footer use the wide 1680px frame; interior content retains 1060px. Alternate centred introductions with left-led, split editorial headings. Service/industry hero copy is left-aligned; pricing and resource introductions remain centred.

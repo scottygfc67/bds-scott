@@ -993,7 +993,7 @@
 
 .bentoTitle .bentoInfo svg circle{display:block!important;}
 
-/* Grain is a deliberate decorative accent on the automation illustration only. */
+/* Grain is restrained to the hero and automation illustration. */
 .chatCard {isolation:isolate;}
 .chatCard::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url('/brand-grain.png');}
 
@@ -1001,9 +1001,9 @@
 .hero > .header,.heroContent,.heroProof,.footerInner {
   width:min(100%,var(--frame-max));max-width:var(--frame-max);padding-inline:var(--frame-gutter);
 }
-.heroMedia {filter:none;}
+.heroMedia {filter:saturate(.79);}
 .heroOverlay {
-  background-image:linear-gradient(90deg,rgba(5,12,17,.88) 0%,rgba(5,12,17,.69) 38%,rgba(5,12,17,.34) 72%,rgba(5,12,17,.22) 100%),linear-gradient(180deg,rgba(4,8,11,.12) 0%,rgba(4,8,11,.06) 52%,rgba(3,7,9,.58) 100%);
+  background-image:url("/brand-grain.png"),linear-gradient(90deg,rgba(20,16,30,.89) 0%,rgba(25,17,37,.65) 37%,rgba(18,13,27,.25) 77%,rgba(18,13,27,.17) 100%),linear-gradient(180deg,rgba(12,10,15,.14),rgba(12,10,15,.09) 48%,rgba(12,10,15,.58));
 }
 .hero .primaryButton,.primaryButton,.footerBooking {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-weight:650;}
 .hero .primaryButton:hover,.primaryButton:hover,.footerBooking:hover {background:var(--cta-hover);color:var(--cta-ink);border-color:var(--cta-hover);}
@@ -1051,7 +1051,7 @@
  .footerWordmark {font-size:clamp(75px,22.7vw,200px);}
 }
 @media(max-width:767px){
- .heroOverlay {background-image:linear-gradient(180deg,rgba(4,12,18,.91) 0%,rgba(4,12,18,.76) 43%,rgba(3,8,12,.25) 70%,rgba(2,6,9,.65) 100%);}
+ .heroOverlay {background-image:url("/brand-grain.png"),linear-gradient(180deg,rgba(20,16,30,.85) 0%,rgba(20,16,30,.68) 43%,rgba(20,16,30,.22) 70%,rgba(20,16,30,.65) 100%);}
  .hero>.header .logoLink {width:168px;}
  .buildHeader,.processHeader {grid-template-columns:minmax(0,1fr);gap:9px;text-align:left;}
  .buildHeader>.sectionLabel,.processHeader>div:first-child {grid-column:1;}
