@@ -6,13 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BarChart3,
-  CalendarDays,
-  FileText,
-  Globe2,
-  Mail,
   MessageSquareText,
   Check,
   Send,
@@ -23,7 +17,7 @@ import {
   links,
   proofMetrics,
 } from "@/lib/landing-content";
-import { featuredProject, otherProjects, publishedAdminScreens, caseStudyPath } from "@/lib/portfolio";
+import { PortfolioShowcase } from "./PortfolioShowcase";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
@@ -154,108 +148,6 @@ function HeroSection() {
   );
 }
 
-function DesktopDevice({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
-  return (
-    <div className={`${styles.desktopDevice} ${className}`} data-device-frame="desktop">
-      <div className={styles.browserBar}><span /><span /><span /></div>
-      <Image src={src} alt={alt} width={1522} height={692} sizes="(max-width: 767px) 94vw, 62vw" />
-    </div>
-  );
-}
-
-function FeatureIcon({ name }: { name: string }) {
-  const props = { size: 28, strokeWidth: 1.6, "aria-hidden": true } as const;
-  if (name === "file") return <FileText {...props} />;
-  if (name === "calendar") return <CalendarDays {...props} />;
-  if (name === "mail") return <Mail {...props} />;
-  if (name === "chart") return <BarChart3 {...props} />;
-  return <Globe2 {...props} />;
-}
-
-function ProjectActions({ url, slug }: { url: string; slug: string }) {
-  return (
-    <div className={styles.projectActions}>
-      <a href={url} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>
-        <span>View Project</span><ArrowUpRight aria-hidden="true" />
-      </a>
-      <Link href={`/work/${slug}`} className={styles.projectTextLink}>Explore the system <ArrowRight aria-hidden="true" /></Link>
-    </div>
-  );
-}
-
-function SelectedWorkSection() {
-  const [view,setView] = useState<"website"|"admin"|"mobile">("website");
-  const [activeProject,setActiveProject]=useState(0);
-  const featuredAdmin = publishedAdminScreens(featuredProject)[0];
-  const secondaryImage = featuredAdmin
-    ? `/work/${featuredAdmin.output}`
-    : ("secondaryImage" in featuredProject ? featuredProject.secondaryImage : undefined) ?? featuredProject.desktopImage;
-  return (<>
-    <section id="work" className={styles.selectedWork}>
-      <div className={styles.selectedInner}>
-        <div className={styles.workHeading}>
-          <SectionLabel>Selected Work</SectionLabel>
-          <h2 className={styles.sectionTitle}>Designed by us<BlueDot /></h2>
-          <p className={styles.sectionIntro}>Good design gets attention. The right technology turns that attention into something useful.</p>
-        </div>
-        <div className={styles.workCopy}>
-          <Reveal className={styles.projectCopy} delay={0.1}>
-            <div className={styles.projectMeta}><span>{featuredProject.year}</span><i /></div>
-            <h3>{featuredProject.titleLines.map((line, index) => <span key={line}>{line}{index < featuredProject.titleLines.length - 1 && <br />}</span>)}</h3>
-            <h4>{featuredProject.headline}</h4>
-            <p>{featuredProject.description}</p>
-            <ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} />
-          </Reveal>
-        </div>
-        <div className={styles.projectViewer}>
-          <div className={styles.viewerControls} role="group" aria-label="Explore the project">
-            <button type="button" aria-pressed={view==="website"} onClick={()=>setView("website")}>Website</button>
-            <button type="button" aria-pressed={view==="admin"} onClick={()=>setView("admin")}>{featuredAdmin?"Admin dashboard":"Treatments page"}</button>
-            <button type="button" aria-pressed={view==="mobile"} onClick={()=>setView("mobile")}>Mobile</button>
-          </div>
-          <div className={styles.viewerCanvas} data-view={view}>
-            <div hidden={view!=="website"} className={styles.viewerDesktop}><DesktopDevice src={featuredProject.desktopImage} alt={featuredProject.name + " website on desktop"}/></div>
-            <div hidden={view!=="admin"} className={styles.viewerDesktop}><DesktopDevice src={secondaryImage} alt={featuredAdmin ? featuredProject.name+" "+featuredAdmin.label : featuredProject.name+" public treatments and prices page"}/></div>
-            <div hidden={view!=="mobile"} className={styles.viewerPhone}><div className={styles.phoneShell}><Image src={featuredProject.mobileImage} alt={featuredProject.name+" website on mobile"} width={390} height={844} sizes="200px"/></div></div>
-          </div>
-          <p className={styles.viewerCaption} aria-live="polite">{view==="website"?"The website customers see.":view==="admin"?(featuredAdmin?"The management tools built for the business behind it.":"Explore the public treatments and pricing experience."):"The same experience, designed for mobile."}</p>
-        </div>
-        <div className={styles.mobileProjectActions}><ProjectActions url={featuredProject.url} slug={featuredProject.caseSlug} /></div>
-        <div className={styles.featureStrip}>
-          {featuredProject.features.map((feature) => (
-            <div key={feature.title} className={styles.featureItem}>
-              <FeatureIcon name={feature.icon} /><div><strong>{feature.title}</strong><span>{feature.detail}</span></div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-    <section className={styles.moreWorkSection} aria-label="More projects">
-      <div className={styles.sectionInner}>
-        <div className={styles.portfolioMore}>
-          <div className={styles.portfolioMoreHeading}>
-            <h3>More of our work<span aria-hidden="true">.</span></h3>
-            <p>Different industries. Different needs. Built for the business behind each website. <Link href={links.work} className={styles.projectTextLink}>View all work <ArrowUpRight aria-hidden="true" /></Link></p>
-          </div>
-          <div className={styles.photoProjects} style={{gridTemplateColumns:otherProjects.map((_,i)=>i===activeProject?"2.25fr":"1fr").join(" ")}}>
-            {otherProjects.map((project,i) => (
-              <article className={styles.photoProject} key={project.slug} data-active={i===activeProject}>
-                <div className={styles.photoMedia}><Image src={project.desktopImage} alt={project.name+" homepage screenshot"} fill sizes="(max-width: 700px) 90vw, 480px" /></div>
-                <button className={styles.photoSelect} type="button" aria-pressed={i===activeProject} aria-label={"Show "+project.name} onClick={()=>setActiveProject(i)}><span>{project.name}</span><ArrowUpRight size={18} aria-hidden="true"/></button>
-                <div className={styles.photoDetails} hidden={i!==activeProject}>
-                  <small>{project.category} · {project.year}</small><p>{project.description}</p>
-                  <Link href={caseStudyPath(project)}>Explore project <ArrowUpRight size={15} aria-hidden="true"/></Link>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">Live website <ArrowUpRight size={15} aria-hidden="true"/></a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  </>);
-}
-
 function EnquiryIllustration({shown}:{shown:boolean}) {
   const [sent,setSent]=useState(false);
   return <article className={styles.bentoCard+" "+styles.chatCard} data-shown={shown}>
@@ -329,5 +221,6 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><SelectedWorkSection /><WhatWeBuildSection /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><WhatWeBuildSection /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
+
