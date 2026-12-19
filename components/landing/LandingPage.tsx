@@ -5,15 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import {
-  ArrowUpRight,
-  MessageSquareText,
-  Check,
-  Send,
-  Zap,
-} from "lucide-react";
-import {
-  buildAreas,
   links,
   proofMetrics,
 } from "@/lib/landing-content";
@@ -21,7 +14,7 @@ import { PortfolioShowcase } from "./PortfolioShowcase";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
-import { ServiceInfo } from "./ServiceInfo";
+import { ServicesTriptych } from "./ServicesTriptych";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
 import { IntegrationPlayground } from "@/components/seo/IntegrationPlayground";
@@ -148,56 +141,6 @@ function HeroSection() {
   );
 }
 
-function EnquiryIllustration({shown}:{shown:boolean}) {
-  const [sent,setSent]=useState(false);
-  return <article className={styles.bentoCard+" "+styles.chatCard} data-shown={shown}>
-    <div className={styles.chatVisual}>
-      <div className={styles.chatMessage}><span className={styles.chatAvatar}><MessageSquareText size={15}/></span><span>Hi, could I get a quote?</span></div>
-      <motion.div className={styles.chatMessage+" "+styles.chatReply} aria-hidden={!sent} initial={false} animate={{opacity:sent?1:0,y:sent?0:5}}><span>Of course! We've received your request.</span><span className={styles.chatAvatar}><Zap size={15}/></span></motion.div>
-      <div className={styles.chatFooter}><button type="button" onClick={()=>setSent(v=>!v)}>{sent?"Reset example":"Send example enquiry"}<Send size={14} aria-hidden="true"/></button><span role="status">{sent?<><Check size={14}/> Enquiry saved</>:"Example workflow"}</span></div>
-    </div>
-  </article>;
-}
-function WhatWeBuildSection() {
-  const [active,setActive]=useState(0);
-  return (
-    <section id="what-we-build" className={styles.buildSection}>
-      <div className={styles.sectionInner}>
-        <div className={styles.buildHeader}>
-          <SectionLabel>What We Build</SectionLabel>
-          <h2 className={styles.sectionTitle}>Built around how your business actually works<BlueDot /></h2>
-          <p className={styles.sectionIntro}>Every business is different. We design the public-facing experience, then build the custom tools, integrations and workflows behind it — so everything works together.</p>
-        </div>
-        <div className={styles.serviceShowcase}>
-          <div className={styles.serviceRail} role="group" aria-label="Explore our services">
-            {buildAreas.map((area,index)=>(
-              <article className={styles.serviceRow} key={area.number} data-active={active===index}>
-                <div className={styles.serviceRowTop}>
-                  <h3><button className={styles.servicePick} type="button" aria-pressed={active===index} onClick={()=>setActive(index)}>{area.title}<ArrowUpRight size={20} aria-hidden="true"/></button></h3>
-                  <ServiceInfo title={area.title} triggerClassName={styles.serviceInfo}/>
-                </div>
-                <p hidden={active!==index}>{area.body}</p>
-              </article>
-            ))}
-            <article className={styles.serviceRow} data-active={active===3}>
-              <div className={styles.serviceRowTop}><h3><button className={styles.servicePick} type="button" aria-pressed={active===3} onClick={()=>setActive(3)}>Automation<ArrowUpRight size={20} aria-hidden="true"/></button></h3></div>
-              <p hidden={active!==3}>Turn customer enquiries into organised, actionable information.</p>
-            </article>
-          </div>
-          <div className={styles.serviceStage}>
-            {buildAreas.map((area,index)=>(
-              <div className={styles.serviceVisual} key={area.number} hidden={active!==index}>
-                <Image src={area.image} alt={area.alt} width={1536} height={1024} sizes="(max-width: 800px) 90vw, 55vw"/>
-              </div>
-            ))}
-            <div className={styles.serviceVisual} hidden={active!==3}><EnquiryIllustration shown={active===3}/></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
   return (
     <section id="how-we-work" className={styles.processSection}>
@@ -221,6 +164,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><PortfolioShowcase /><WhatWeBuildSection /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
+
 
