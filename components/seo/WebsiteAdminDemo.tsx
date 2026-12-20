@@ -16,7 +16,7 @@ function initial(kind: DemoKind): Draft {
   return { name, headline, description, item, price, enabled };
 }
 
-export function WebsiteAdminDemo({ dark = false, initialKind = "website" }: { dark?: boolean; initialKind?: DemoKind } = {}) {
+export function WebsiteAdminDemo({ dark = false, initialKind = "website", neutral = false }: { dark?: boolean; initialKind?: DemoKind; neutral?: boolean } = {}) {
   const [kind, setKind] = useState<DemoKind>(initialKind);
   const [draft, setDraft] = useState<Draft>(() => initial(initialKind));
   const [published, setPublished] = useState<Draft>(() => initial(initialKind));
@@ -31,7 +31,7 @@ export function WebsiteAdminDemo({ dark = false, initialKind = "website" }: { da
   function change<K extends keyof Draft>(key: K, value: Draft[K]) { setDraft(old => ({ ...old, [key]: value })); setMode("preview"); setStatus(""); }
   function choose(next: DemoKind) { setKind(next); setDraft(initial(next)); setPublished(initial(next)); setMode("preview"); setStatus(""); }
 
-  return <section id="website-admin-demo" className={styles.demoSection + (dark ? " " + styles.demoDark : "")} aria-labelledby={title}>
+  return <section id="website-admin-demo" className={styles.demoSection + (dark ? " " + styles.demoDark : "") + (neutral ? " " + styles.demoPaper : "")} aria-labelledby={title}>
     <div className={styles.wrap}>
       <header className={styles.demoHeading}>
         <div><p className={styles.kicker}>Your management system</p><h2 id={title}>Your website. Your control<span>.</span></h2></div>

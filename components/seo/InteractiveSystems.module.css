@@ -249,3 +249,8 @@
  .flowSection{padding-block:46px;}
  .flowSection .orbitNetwork{height:315px;min-height:315px;}
 }
+
+/* A neutral stage lets the admin illustration breathe before the dark workflow. */
+.demoSection.demoPaper { background: var(--brand-paper, #F7F7F2); }
+.demoPaper .demoStage { background: #eeeee8; border-color: #18181820; }
+.demoPaper .adminWindow, .demoPaper .websiteWindow { box-shadow: 0 12px 35px #18181814; }

@@ -143,7 +143,7 @@ function HeroSection() {
 
 export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
   return (
-    <section id="how-we-work" className={styles.processSection}>
+    <section id="how-we-work" className={`${styles.processSection}${homepage ? " " + styles.processPaper : ""}`}>
       <div className={styles.sectionInner}>
         <div className={styles.processHeader}>
           <Reveal><SectionLabel>How We Work</SectionLabel></Reveal>
@@ -164,7 +164,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
 
 
