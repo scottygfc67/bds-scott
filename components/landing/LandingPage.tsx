@@ -17,7 +17,7 @@ import { SiteNavigation } from "./SiteNavigation";
 import { ServicesTriptych } from "./ServicesTriptych";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
-import { IntegrationPlayground } from "@/components/seo/IntegrationPlayground";
+import { ConnectedWorkflow } from "./ConnectedWorkflow";
 import { ProcessTimeline } from "./ProcessTimeline";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -164,7 +164,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo /><IntegrationPlayground /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
 
 
