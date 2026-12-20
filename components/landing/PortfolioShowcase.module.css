@@ -2,7 +2,8 @@
   --portfolio-acid: #C6F24E;
   --portfolio-violet: #6433C7;
   color: #F7F7F2;
-  background: radial-gradient(ellipse at 61% 65%, #352050 0%, #21192e 25%, #181818 60%);
+  background: linear-gradient(to bottom, var(--brand-charcoal, #181818) 0, rgba(24,24,24,0) 180px), radial-gradient(ellipse at 61% 65%, #352050 0%, #21192e 25%, #181818 60%);
+  background-color: var(--brand-charcoal, #181818);
   isolation: isolate;
   overflow: clip;
 }

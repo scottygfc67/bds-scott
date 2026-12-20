@@ -1189,3 +1189,13 @@
 .processPaper .reassurance { border-color: #18181829; }
 .processPaper .processActions .primaryButton { background: var(--cta-bg, #C6F24E); color: var(--cta-ink, #181818); border-color: var(--cta-bg, #C6F24E); }
 .processPaper .processActions .primaryButton:hover { background: var(--cta-hover, #B5E23F); color: var(--cta-ink, #181818); border-color: var(--cta-hover, #B5E23F); }
+
+/* Continue the city photograph into the portfolio's charcoal surface, with no hard seam.
+   This is a local image fade only; the hero's purple colour treatment remains unchanged. */
+.hero { background-color: var(--brand-charcoal, #181818); }
+.heroOverlay::after {
+  content: ""; position: absolute; inset: auto 0 0; height: clamp(150px, 27vh, 265px);
+  background: linear-gradient(to bottom, transparent 0%, rgba(24,24,24,.18) 28%, rgba(24,24,24,.75) 76%, var(--brand-charcoal, #181818) 100%);
+  pointer-events: none;
+}
+@media(max-width:767px) { .heroOverlay::after { height: clamp(125px, 22vh, 195px); } }
