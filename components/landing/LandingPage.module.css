@@ -567,6 +567,7 @@
 /* A symmetrical violet highlight behind the original light headline. */
 .heroHighlight {
   position: relative;
+  top: 3px;
   display: inline-block;
   isolation: isolate;
   color: inherit;
@@ -578,6 +579,7 @@
   position: absolute;
   z-index: -1;
   inset: -.035em 0;
+  transform: translateY(-3px);
   background: var(--brand-violet, #6433C7);
   pointer-events: none;
 }
