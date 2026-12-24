@@ -1248,5 +1248,5 @@
 @media (min-width: 901px) {
   .heroContent { padding-block: clamp(16px, 2.5vh, 26px); }
   .heroTitle { margin-bottom: clamp(26px, 4.2vh, 40px); }
-  .heroHighlight { margin-top: .055em; }
+  .heroHighlight { margin-top: .055em; top: 9px; }
 }
