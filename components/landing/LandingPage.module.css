@@ -564,7 +564,7 @@
 
 /* Single semantic hero title; breakpoint-only line breaks preserve the original layout. */
 .heroSemanticTitle { display: block; animation: fadeUp .65s cubic-bezier(.22,1,.36,1) .22s both; }
-/* A violet marker stroke behind the original light headline, not a text tint. */
+/* A symmetrical violet highlight behind the original light headline. */
 .heroHighlight {
   position: relative;
   display: inline-block;
@@ -576,10 +576,8 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -.015em -.065em -.025em;
+  inset: -.02em -.065em;
   background: var(--brand-violet, #6433C7);
-  transform: skewX(-7deg) rotate(-1deg);
-  clip-path: polygon(1% 4%, 99% 0, 100% 93%, 0 100%);
   pointer-events: none;
 }
 .mobileHeroBreak { display: none; }
@@ -1026,7 +1024,7 @@
 .hero .primaryButton,.primaryButton,.footerBooking {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-weight:650;}
 .hero .primaryButton:hover,.primaryButton:hover,.footerBooking:hover {background:var(--cta-hover);color:var(--cta-ink);border-color:var(--cta-hover);}
 .hero .secondaryButton {background:transparent;border:1px solid #ffffff80;color:#F7F7F2;}
-.hero .secondaryButton:hover {border-color:var(--cta-bg);color:var(--cta-bg);}
+.hero .secondaryButton:hover {border-color:#A887FF;color:#A887FF;}
 .footerInner {padding-top:54px;padding-bottom:32px;}
 .footerWordmark {font-size:clamp(150px,22.7vw,380px);}
 .footerDirectory {gap:clamp(30px,5vw,76px);}
