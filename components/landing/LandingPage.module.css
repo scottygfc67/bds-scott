@@ -1240,3 +1240,11 @@
   .heroActions svg { flex: 0 0 16px; width: 16px; height: 16px; }
   .heroProof { margin-top: 0; padding-block: 22px 26px; }
 }
+
+
+/* On desktop, spend the spare vertical space around the content on the headline accent. */
+@media (min-width: 901px) {
+  .heroContent { padding-block: clamp(16px, 2.5vh, 26px); }
+  .heroTitle { margin-bottom: clamp(26px, 4.2vh, 40px); }
+  .heroHighlight { margin-top: .055em; }
+}
