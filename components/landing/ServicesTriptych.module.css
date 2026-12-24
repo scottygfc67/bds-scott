@@ -187,15 +187,28 @@
   .plus { width: 34px; height: 34px; }
 }
 @media (min-width: 1001px) and (max-height: 820px) {
-  .inner { padding-block: 34px 30px; }
-  .header { margin-bottom: 38px; }
-  .kicker { margin-bottom: 10px; }
-  .header h2 { font-size: clamp(40px, 4.45vw, 72px); }
-  .panels { height: clamp(380px, calc(100svh - 273px), 500px); }
-  .hint { margin-top: 24px; }
+  /* Reserve usable space for illustrations and links, not oversized margins. */
+  .inner { padding-block: 28px 22px; }
+  .header { margin-bottom: 24px; }
+  .kicker { margin-bottom: 8px; }
+  .header h2 { font-size: clamp(38px, 4vw, 66px); }
+  .panels { height: clamp(445px, calc(100svh - 220px), 550px); }
+  .hint { margin-top: 18px; }
   .websiteTeaser { height: 68%; min-height: 205px; }
-  .serviceTitle { font-size: clamp(27px, 3vw, 52px); }
-  .summary { font-size: clamp(17px, 1.3vw, 23px); }
+  .serviceTitle { font-size: clamp(27px, 2.7vw, 46px); }
+  .summary { font-size: clamp(17px, 1.2vw, 21px); }
+  .panel[data-expanded="true"] .visual { margin-bottom: 8px; }
+  /* Fit the browser mockup to the available illustration height; wide but
+     short laptop viewports otherwise cause it to cover the service link. */
+  .panel[data-service="management"][data-expanded="true"] .visual { container-type: size; }
+  .managementDemo { width: min(100%, 275cqh); margin-inline: auto; }
+  .managementChoices { padding: 7px; gap: 5px; }
+  .managementChoices button { min-height: 42px; font-size: clamp(14px, 1.15vw, 18px); padding: 7px; white-space: normal; }
+  .managementChoices button svg { width: 18px; }
+  .workflowSource { padding: 8px; gap: 6px; }
+  .workflowSource button { padding: 6px; }
+  .workflowOutputs { gap: 6px; }
+  .workflowOutputs > div { padding: 7px; }
 }
 @media (max-width: 1000px) {
   .inner { padding: 52px clamp(20px, 5.5vw, 55px) 36px; }
