@@ -44,6 +44,8 @@ button { font: inherit; }
 
 :root {
   /* Brand hierarchy: acid signals action, violet signals interaction/selection. */
+  /* Light editorial distinction without introducing an unrelated brand hue. */
+  --surface-paper-tint: #eee8f7;
   --cta-bg: var(--brand-acid);
   --cta-ink: var(--brand-charcoal);
   --cta-hover: #B5E23F;

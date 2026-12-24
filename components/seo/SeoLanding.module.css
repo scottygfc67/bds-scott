@@ -206,3 +206,9 @@
  .wrap:has(>.faq)>.sectionTitle,.wrap:has(>.faq)>.label{grid-column:1;text-align:left;justify-content:flex-start;}
  .wrap:has(>.faq)>.faq{grid-column:2;grid-row:1/4;width:100%;max-width:none;margin:0;}
 }
+
+/* Consecutive editorial light bands need a perceptible seam; keep related hero
+   and pricing-package content continuous and retain existing dark section roles. */
+.section:not(.dark) + .section:not(.dark) {
+  background: var(--surface-paper-tint, #eee8f7);
+}

@@ -34,3 +34,11 @@ Primary conversion buttons use acid #C6F24E with charcoal foreground; a darker a
 - Agency-style work composition and image-led project chooser; violet service rail with stationary media stage and four selectable services; wide live admin demo and charcoal integration workflow. Acid process band with dark CTA for contrast.
 - Reference patterns (adapted to Briggs content and brand, not copied): Unsection agency sections, portfolio/carousel and tabbed process patterns (https://unsection.com/), paired with Aceternity-style functional illustrations (https://ui.aceternity.com/blocks/illustrations/chat-conversation and https://ui.aceternity.com/blocks/bento-grids/feature-grid-with-illustrations-and-bento).
 - Preserve existing copy, links, project previews and booking workflows. No new site-wide grain.
+
+## Section contrast and brand balance — 24 December 2026
+
+- Homepage sequence: photographed dark hero → paper portfolio → charcoal services → bright paper admin demo → charcoal connected workflow → paper process → charcoal discovery → bright paper enquiry → existing dark photographic footer.
+- Keep the three service panel colours and their functional interactions, using a visible outline for the charcoal panel. Violet is reserved for active states and illustration accents; lime for actions and key signals. Use the existing branded palette, not the older blue theme.
+- Aim for an approximate visual balance of 55% light surfaces, 30% charcoal, 10% violet and 5% lime. This is an art-direction heuristic across a composition, not a strict section count, a pixel quota or a WCAG rule. Prefer a distinct dark/light transition every two or three major bands; consecutive neutral editorial bands may use a pale violet tint, while continuous reading and form areas remain comfortable.
+- Check foreground/background pairs against WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text and applicable non-text controls. Dark and light backgrounds do not themselves have a mandatory minimum contrast ratio. Keep the approved logo, hero image, photographic footer, layouts, pricing, SEO routes and functionality unchanged.
+- Verify preview at desktop and mobile widths before any production merge.

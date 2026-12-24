@@ -3,8 +3,9 @@
   --service-charcoal: #181818;
   --service-violet: #6433c7;
   --service-acid: #c6f24e;
-  background: var(--service-paper);
-  color: var(--service-charcoal);
+  /* Contrast the light portfolio and live-admin sections on either side. */
+  background: var(--brand-charcoal, #181818);
+  color: var(--service-paper);
   font-family: var(--font-body, Inter), Arial, sans-serif;
   overflow: hidden;
   scroll-margin-top: 0;
@@ -22,6 +23,7 @@
   margin-bottom: clamp(44px, 4.75vw, 82px);
 }
 .kicker {
+  color: var(--accent-on-dark, #c4b1f3);
   font-size: clamp(18px, 1.45vw, 24px);
   font-weight: 700;
   letter-spacing: -.045em;
@@ -37,6 +39,7 @@
   margin: 0;
 }
 .intro {
+  color: #deded9;
   font-size: clamp(15px, 1.26vw, 22px);
   line-height: 1.27;
   letter-spacing: -.032em;
@@ -66,7 +69,7 @@
   isolation: isolate;
   container-type: inline-size;
 }
-.panel[data-service="website"] { --panel-bg: var(--service-charcoal); --panel-ink: var(--service-paper); --plus-bg: var(--service-acid); --plus-ink: var(--service-charcoal); }
+.panel[data-service="website"] { --panel-bg: var(--service-charcoal); --panel-ink: var(--service-paper); --plus-bg: var(--service-acid); --plus-ink: var(--service-charcoal); outline: 1px solid #757575; outline-offset: -1px; }
 .panel[data-service="management"] { --panel-bg: var(--service-violet); --panel-ink: var(--service-paper); --plus-bg: var(--service-acid); --plus-ink: var(--service-charcoal); }
 .panel[data-service="systems"] { --panel-bg: var(--service-acid); --panel-ink: var(--service-charcoal); --plus-bg: var(--service-charcoal); --plus-ink: var(--service-paper); }
 .serviceTitle { margin: 0; font-size: clamp(27px, 3.23vw, 57px); line-height: 1.02; font-weight: 750; letter-spacing: -.05em; font-family: var(--font-display, Inter), Arial, sans-serif; }
@@ -100,7 +103,7 @@
 }
 .explore svg { flex-shrink: 0; transition: transform .2s; }
 .explore:hover svg { transform: translate(2px, -2px); }
-.hint { margin: clamp(28px, 2.4vw, 44px) 0 0; padding-top: 11px; border-top: 1px solid var(--service-charcoal); font-size: clamp(14px, 1vw, 17px); font-weight: 500; letter-spacing: -.03em; line-height: 1.35; }
+.hint { margin: clamp(28px, 2.4vw, 44px) 0 0; padding-top: 11px; border-top: 1px solid #ffffff40; color: #deded9; font-size: clamp(14px, 1vw, 17px); font-weight: 500; letter-spacing: -.03em; line-height: 1.35; }
 .websiteTeaser {
   position: absolute; top: auto; bottom: calc(-1 * clamp(17px, 1.46vw, 26px)); left: clamp(10px, 1.25vw, 22px); width: calc(100% + 26px);
   height: clamp(230px, 18.7vw, 340px); border: 2.5px solid var(--service-paper); border-bottom: 0; border-radius: 12px 0 0 0; overflow: hidden;

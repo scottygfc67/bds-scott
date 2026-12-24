@@ -250,7 +250,8 @@
  .flowSection .orbitNetwork{height:315px;min-height:315px;}
 }
 
-/* A neutral stage lets the admin illustration breathe before the dark workflow. */
-.demoSection.demoPaper { background: var(--brand-paper, #F7F7F2); }
-.demoPaper .demoStage { background: #eeeee8; border-color: #18181820; }
+/* A bright paper band separates the charcoal services and connected-workflow sections.
+   Violet is limited to the illustration surround; actual demo fields stay light. */
+.demoSection.demoPaper { background: var(--surface-paper-bright); color: var(--ink); }
+.demoPaper .demoStage { background: var(--surface-paper-tint, #eee8f7); border-color: #18181820; }
 .demoPaper .adminWindow, .demoPaper .websiteWindow { box-shadow: 0 12px 35px #18181814; }
