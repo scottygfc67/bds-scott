@@ -1214,26 +1214,14 @@
 /* Keep the eyebrow close to the headline, and make phone CTAs a single row. */
 .heroTitle { margin-top: 10px; }
 @media (max-width: 767px) {
-  /* Fill the first usable mobile viewport, without clipping content on short screens.
-     Explicit flexible spacer rows distribute the extra height around the hero content. */
-  .hero { min-height: 100vh; min-height: 100svh; }
+  .hero { min-height: 0; }
   .heroContent {
-    flex: 1 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(16px, .8fr) auto auto minmax(18px, 1.3fr) auto minmax(16px, 1fr) auto minmax(12px, .9fr);
-    align-content: stretch;
-    justify-content: stretch;
-    align-items: start;
-    justify-items: start;
-    padding-block: 0;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding-block: clamp(16px, 2.8vh, 24px) 0;
   }
-  .heroEyebrow { grid-row: 2; }
-  .heroTitle { grid-row: 3; margin: 10px 0 0; }
-  .heroCopy { grid-row: 5; margin: 0; }
+  .heroTitle { margin-top: 9px; }
   .heroActions {
-    grid-row: 7;
-    margin: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
