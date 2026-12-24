@@ -68,7 +68,7 @@ export const seoPages: SeoPage[] = [
     "related": [
       "/industries/tradesmen",
       "/bespoke-software-development",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -130,8 +130,8 @@ export const seoPages: SeoPage[] = [
         "No position can be guaranteed. We can build crawlable, relevant pages and support local search visibility, while rankings also depend on competition, reputation and other factors."
       ],
       [
-        "How much does a tradesman website cost?",
-        "Our standard website package is £495 with the first year of domain, professional email and SEO maintenance included, then £120/year from year two, subject to agreed scope. See our pricing page for the current package details."
+        "How do I get a quote for a tradesman website?",
+        "Tell us about the services, content and features your business needs. We will agree the scope and provide a written quotation."
       ]
     ],
     "related": [
@@ -140,7 +140,7 @@ export const seoPages: SeoPage[] = [
       "/industries/electricians",
       "/industries/roofers",
       "/small-business-web-design",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -273,12 +273,12 @@ export const seoPages: SeoPage[] = [
     "approachTitle": "Start with a website. Add what your business needs.",
     "approach": [
       "A brochure website may be enough for a business that takes enquiries by phone or email. Appointment-led businesses may need a booking provider; retailers may need an online store.",
-      "Use the pricing page to compare our packages or the website cost calculator to identify an indicative fit. More than eight pages or advanced systems are custom quoted."
+      "Tell us what you need during a discovery call or enquiry. We will recommend a scope based on your business and requirements."
     ],
     "faq": [
       [
-        "How much does a small business website cost?",
-        "The standard Briggs package is £495, with up to eight pages, an editable admin panel and first-year domain, professional email and SEO maintenance included. Annual renewal is £120 from year two. The agreed scope and other charges are confirmed in your quote."
+        "How do I get a quote for a small business website?",
+        "We provide a quotation based on your requirements, with the scope, functionality and ongoing service arrangements confirmed in writing."
       ],
       [
         "Do you work with businesses outside Belfast?",
@@ -290,12 +290,11 @@ export const seoPages: SeoPage[] = [
       ]
     ],
     "related": [
-      "/pricing",
-      "/website-cost-calculator",
       "/industries/tradesmen",
       "/business-grants",
       "/industries/startups",
-      "/ecommerce-web-design"
+      "/ecommerce-web-design",
+      "/start-a-project"
     ],
     "demo": true
   },
@@ -367,7 +366,7 @@ export const seoPages: SeoPage[] = [
       "/custom-cms-development",
       "/industries/beauty-salons",
       "/industries/dentists",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -581,7 +580,7 @@ export const seoPages: SeoPage[] = [
     "related": [
       "/bespoke-software-development",
       "/small-business-web-design",
-      "/pricing"
+      "/start-a-project"
     ],
     "demo": true
   },
@@ -651,7 +650,7 @@ export const seoPages: SeoPage[] = [
     "related": [
       "/custom-cms-development",
       "/small-business-web-design",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   ...phaseTwoPages
