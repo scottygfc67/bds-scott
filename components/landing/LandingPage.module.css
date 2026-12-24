@@ -571,12 +571,13 @@
   isolation: isolate;
   color: inherit;
   white-space: nowrap;
+  padding-inline: .16em;
 }
 .heroHighlight::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -.02em -.065em;
+  inset: -.035em 0;
   background: var(--brand-violet, #6433C7);
   pointer-events: none;
 }
