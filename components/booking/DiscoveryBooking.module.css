@@ -35,21 +35,17 @@
 .header,.footer { flex:none; }
 .calendar { flex:1; min-height:0; }
 .calendar iframe { height:100%; }
+/* Phone booking: use the available Safari viewport for the calendar, not repeated event details. */
 @media(max-width:600px) {
- .dialog { height:100dvh; }
- .header { padding: max(24px,env(safe-area-inset-top)) 22px 22px; }
- .logo { margin-bottom:18px; }
- .label { margin-bottom:12px; }
- .header h2 { margin-bottom:12px; line-height:1.15; font-size:clamp(24px,6.5vw,27px); text-wrap:balance; }
- .summary { line-height:1.55; }
- .close { top:max(24px,env(safe-area-inset-top)); right:22px; }
- .footer { gap:6px; font-size:11px; }
-}
-/* Preserve calendar space on short screens while keeping the close button accessible. */
-@media(max-width:600px) and (max-height:650px) {
- .header { padding-top:max(18px,env(safe-area-inset-top)); padding-bottom:18px; }
- .close { top:max(18px,env(safe-area-inset-top)); }
- .logo { margin-bottom:12px; }
- .label { margin-bottom:8px; }
+ .dialog { inset:0; margin:0; height:100dvh; max-height:100dvh; }
+ .header { display:flex; align-items:center; min-height:calc(max(12px,env(safe-area-inset-top)) + 56px); padding:max(12px,env(safe-area-inset-top)) 72px 12px 18px; }
+ .logo { margin-bottom:0; }
+ .label,.summary { display:none; }
+ /* Keep the dialog's accessible name even though Calendly repeats the title. */
+ .header h2 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+ .close { top:max(12px,env(safe-area-inset-top)); right:18px; }
+ .calendar { flex:1 1 0; min-height:0; }
+ .calendar iframe { height:100%; }
+ .footer { padding:8px 18px max(8px,env(safe-area-inset-bottom)); gap:4px 12px; font-size:11px; line-height:1.4; }
 }
 @media(max-height:480px){ .dialog[open] { overflow:auto; } .shell { height:auto; } .calendar iframe { height:570px; } }
