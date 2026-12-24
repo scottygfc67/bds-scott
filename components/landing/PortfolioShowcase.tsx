@@ -56,15 +56,17 @@ function DemoStage({ project, demo }: { project: PortfolioProject; demo: Demo })
       const y1 = a.top + a.height / 2 - root.top;
       const x2 = b.left + b.width / 2 - root.left;
       const y2 = b.top + b.height / 2 - root.top;
-      const bend = Math.min(18, Math.abs(y2 - y1) / 2);
-      const sign = y2 >= y1 ? 1 : -1;
-      setPath(`M ${x1} ${y1} V ${y2 - sign * bend} Q ${x1} ${y2} ${x1 - bend} ${y2} H ${x2}`);
+      // Connect the facing edges only, so the line cannot cross either card or its status.
+      const middle = (x1 + x2) / 2;
+      setPath(`M ${x1} ${y1} C ${middle} ${y1}, ${middle} ${y2}, ${x2} ${y2}`);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
     observer.observe(source);
     observer.observe(target);
+    if (source.parentElement) observer.observe(source.parentElement);
+    if (target.parentElement) observer.observe(target.parentElement);
     window.addEventListener("resize", measure);
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
   }, [published]);

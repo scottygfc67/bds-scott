@@ -1208,3 +1208,36 @@
 .processPaper .processActions .primaryButton { background: var(--cta-bg, #C6F24E); color: var(--cta-ink, #181818); border-color: var(--cta-bg, #C6F24E); }
 .processPaper .processActions .primaryButton:hover { background: var(--cta-hover, #B5E23F); color: var(--cta-ink, #181818); border-color: var(--cta-hover, #B5E23F); }
 
+
+
+/* Keep the eyebrow close to the headline, and make phone CTAs a single row. */
+.heroTitle { margin-top: 10px; }
+@media (max-width: 767px) {
+  .hero { min-height: 0; }
+  .heroContent {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding-block: clamp(16px, 2.8vh, 24px) 0;
+  }
+  .heroTitle { margin-top: 9px; }
+  .heroActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 420px;
+    gap: 8px;
+  }
+  .heroActions .primaryButton, .heroActions .secondaryButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    height: auto;
+    padding: 11px clamp(8px, 2.4vw, 16px);
+    gap: 5px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .heroActions svg { flex: 0 0 16px; width: 16px; height: 16px; }
+  .heroProof { margin-top: 0; padding-block: 22px 26px; }
+}
