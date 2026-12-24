@@ -10,13 +10,11 @@ const footerGroups = [
     { label: "Our work", href: links.work },
     { label: "What we build", href: links.whatWeBuild },
     { label: "How we work", href: links.howWeWork },
-    { label: "Pricing", href: links.pricing },
   ] },
   { heading: "Resources", links: [
     { label: "Industries", href: "/industries" },
-    { label: "Guides & insights", href: "/resources" },
+    { label: "Project resources", href: "/resources" },
     { label: "Business grants", href: "/business-grants" },
-    { label: "Cost calculator", href: "/website-cost-calculator" },
   ] },
 ] as const;
 

@@ -8,7 +8,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import styles from "./LightSiteHeader.module.css";
 import { SiteNavigation } from "./SiteNavigation";
 
-export function LightSiteHeader({ active, compact = false }: { active?: "work" | "what-we-build" | "how-we-work" | "pricing" | "start-a-project"; compact?: boolean }) {
+export function LightSiteHeader({ active, compact = false }: { active?: "work" | "what-we-build" | "how-we-work" | "start-a-project"; compact?: boolean }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

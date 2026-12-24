@@ -9,7 +9,7 @@ import { IntegrationPlayground } from "@/components/seo/IntegrationPlayground";
 import { seoPages, type SeoPage } from "@/lib/seo-pages";
 import styles from "./SeoLanding.module.css";
 
-const relatedLabels: Record<string,string> = {"/pricing":"Website design packages","/website-cost-calculator":"Website cost calculator","/what-we-build":"What we build","/business-grants":"Northern Ireland small business grants","/guides/ecommerce-website-cost":"E-commerce website cost guide","/guides/website-maintenance-cost":"Website maintenance costs"};
+const relatedLabels: Record<string,string> = {"/what-we-build":"What we build","/business-grants":"Northern Ireland small business grants","/start-a-project":"Discuss your project"};
 export function ServiceLanding({ page }: { page: SeoPage }) {
   const shop=page.path.includes("ecommerce");
   const booking=/aesthetics|booking/.test(page.path);

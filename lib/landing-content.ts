@@ -5,7 +5,6 @@ export const links = {
   work: "/work",
   whatWeBuild: "/what-we-build",
   howWeWork: "/how-we-work",
-  pricing: "/pricing",
   email: CONTACT_EMAIL_HREF,
   privacy: "/privacy",
   terms: "/terms",
@@ -15,7 +14,6 @@ export const navItems = [
   { label: "Work", href: links.work },
   { label: "What We Build", href: links.whatWeBuild },
   { label: "How We Work", href: links.howWeWork },
-  { label: "Pricing", href: links.pricing },
   { label: "Enquire", href: links.startProject },
 ] as const;
 

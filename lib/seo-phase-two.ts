@@ -60,14 +60,14 @@ export const phaseTwoPages: SeoPage[] = [
         "Yes. A form can collect location and basic job details, with further fields agreed before development."
       ],
       [
-        "What does a plumber's website cost?",
-        "Our standard £495 package includes up to eight pages, an admin panel and first-year annual service. £120/year from year two; advanced tools are quoted separately."
+        "How do I request a quote for a plumber's website?",
+        "Tell us the pages, content and features you need. We will confirm the scope and ongoing service arrangements in a written quotation."
       ]
     ],
     "related": [
       "/industries/tradesmen",
       "/industries/construction",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -136,7 +136,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/industries/tradesmen",
       "/industries/construction",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -205,7 +205,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/industries/tradesmen",
       "/industries/construction",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -274,7 +274,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/ecommerce-web-design",
       "/small-business-web-design",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -324,7 +324,7 @@ export const phaseTwoPages: SeoPage[] = [
     "approachTitle": "Connect the website to the agency's workflow",
     "approach": [
       "A manual property editor may be suitable for a small independent agency, while a larger office may need a verified feed. Data licences, listing permissions and integration charges need agreement.",
-      "Property portals, financial information and tenant applications involve additional requirements; they are not automatically included in the £495 package."
+      "Property portals, financial information and tenant applications involve additional requirements that must be agreed as part of your project scope."
     ],
     "faq": [
       [
@@ -343,7 +343,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/custom-cms-development",
       "/bespoke-software-development",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -481,7 +481,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/industries/aesthetics",
       "/custom-cms-development",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -542,7 +542,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/bespoke-software-development",
       "/custom-cms-development",
-      "/pricing"
+      "/start-a-project"
     ]
   },
   {
@@ -588,8 +588,8 @@ export const phaseTwoPages: SeoPage[] = [
     ],
     "faq": [
       [
-        "Can a startup launch for £495?",
-        "The standard package may fit a focused website of up to eight pages; a product platform is separately quoted."
+        "Can a startup begin with a small website?",
+        "Yes. We can scope a focused website first and assess more advanced product-platform requirements separately."
       ],
       [
         "Can you build an MVP?",
@@ -642,15 +642,15 @@ export const phaseTwoPages: SeoPage[] = [
       ]
     ],
     "proof": [],
-    "approachTitle": "A clear starting price, an agreed operational scope",
+    "approachTitle": "An agreed scope for your online shop",
     "approach": [
-      "Our e-commerce development package is £1,000. Product count, imports, payment processing, subscriptions, shipping rules and ongoing service terms are agreed in your quote.",
+      "Product count, imports, payment processing, subscriptions, shipping rules and ongoing service terms are agreed in your project quotation.",
       "We do not claim a specific platform is right for every retailer. More advanced inventory, marketplace and accounting integrations need separate assessment."
     ],
     "faq": [
       [
-        "How much does an ecommerce website cost?",
-        "Our development package starts at £1,000; the cost guide explains the other items to budget for."
+        "How do I request an ecommerce website quote?",
+        "Tell us about your catalogue, checkout, delivery and integrations. We will confirm the scope and associated services in a written quotation."
       ],
       [
         "Can I use an existing payment provider?",
@@ -662,9 +662,8 @@ export const phaseTwoPages: SeoPage[] = [
       ]
     ],
     "related": [
-      "/guides/ecommerce-website-cost",
-      "/pricing",
-      "/custom-cms-development"
+      "/custom-cms-development",
+      "/start-a-project"
     ]
   },
   {
@@ -732,8 +731,8 @@ export const phaseTwoPages: SeoPage[] = [
     ],
     "related": [
       "/industries/aesthetics",
-      "/pricing",
-      "/small-business-web-design"
+      "/small-business-web-design",
+      "/start-a-project"
     ]
   },
   {
@@ -794,7 +793,7 @@ export const phaseTwoPages: SeoPage[] = [
     "related": [
       "/custom-cms-development",
       "/small-business-web-design",
-      "/pricing"
+      "/start-a-project"
     ]
   }
 ];
