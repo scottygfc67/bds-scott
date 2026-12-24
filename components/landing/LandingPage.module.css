@@ -564,6 +564,8 @@
 
 /* Single semantic hero title; breakpoint-only line breaks preserve the original layout. */
 .heroSemanticTitle { display: block; animation: fadeUp .65s cubic-bezier(.22,1,.36,1) .22s both; }
+/* A brighter violet keeps the headline accent legible on the dark photograph. */
+.heroHighlight { color: #A887FF; }
 .mobileHeroBreak { display: none; }
 .desktopHeroBreak { display: initial; }
 @media (max-width: 767px) {

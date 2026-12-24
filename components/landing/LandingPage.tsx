@@ -118,7 +118,7 @@ function HeroSection() {
           <span className={styles.heroSemanticTitle}>
             WEB DESIGN<br />{" "}
             THAT DOES<br className={styles.heroOptionalBreak} />{" "}
-            MORE<span className={styles.blueDot}>.</span>
+            <span className={styles.heroHighlight}>MORE</span>
           </span>
         </h1>
         <motion.p className={styles.heroCopy} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.48, ease: easing }}>
