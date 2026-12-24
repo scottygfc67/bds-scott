@@ -42,3 +42,7 @@ Primary conversion buttons use acid #C6F24E with charcoal foreground; a darker a
 - Aim for an approximate visual balance of 55% light surfaces, 30% charcoal, 10% violet and 5% lime. This is an art-direction heuristic across a composition, not a strict section count, a pixel quota or a WCAG rule. Prefer a distinct dark/light transition every two or three major bands; consecutive neutral editorial bands may use a pale violet tint, while continuous reading and form areas remain comfortable.
 - Check foreground/background pairs against WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text and applicable non-text controls. Dark and light backgrounds do not themselves have a mandatory minimum contrast ratio. Keep the approved logo, hero image, photographic footer, layouts, pricing, SEO routes and functionality unchanged.
 - Verify preview at desktop and mobile widths before any production merge.
+
+### Hero photography override — 24 December 2026
+
+- Remove the violet colour wash from the Belfast hero. Use a neutral black readability gradient at the existing opacity and preserve the photo, layout, lime calls to action and all other section colours.
