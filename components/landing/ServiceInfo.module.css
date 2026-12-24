@@ -30,3 +30,5 @@ button.trigger svg { width:44px; height:44px; stroke-width:2.15; flex:none; }
 .link { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--blue-hover); color:white; padding:14px 20px; min-height:48px; border-radius:2px; font-size:15px; font-weight:600; }
 .link:hover { background:var(--blue); }
 @media(max-width:600px) { .dialog { width:calc(100% - 24px); max-height:calc(100dvh - 24px); } .header { padding:24px 65px 24px 22px; } .logo { width:120px; margin-bottom:18px; } .close { top:22px; right:16px; } .body { padding:24px 22px; } .dialog .body h3 { font-size:22px; } }
+
+.link{background:var(--cta-bg);color:var(--cta-ink);}.link:hover{background:var(--cta-hover);color:var(--cta-ink);}

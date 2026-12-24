@@ -9,7 +9,7 @@
   --surface-paper: var(--paper); --surface-paper-bright: var(--paper-bright);
   --surface-charcoal: var(--dark); --surface-charcoal-deep: #090b0c;
   --accent-on-dark: #aab7ff; --accent-on-light: var(--blue-hover);
-  --page-gutter: clamp(22px, 4vw, 72px); --content-max: 1680px; --radius-card: 16px; --radius-button: 2px;
+  --page-gutter: clamp(20px, 2.5vw, 32px); --content-max: 1060px; --radius-card: 12px; --radius-button: 7px; --section-space: clamp(36px, 3.2vw, 52px);
   /* Industrial Editorial: hierarchy is driven by role, not maximum weight. */
   --type-hero-weight: 700; --type-heading-weight: 650; --type-subheading-weight: 600;
   --type-hero-tracking: -.025em; --type-heading-tracking: -.015em;
@@ -32,4 +32,30 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+/* Approved palette. Legacy --blue variable remains as an alias for existing components. */
+:root {
+ --brand-charcoal:#181818; --brand-paper:#F7F7F2; --brand-violet:#6433C7; --brand-acid:#C6F24E;
+ --paper:var(--brand-paper); --paper-bright:#fdfdf9; --ink:var(--brand-charcoal); --dark:var(--brand-charcoal);
+ --blue:var(--brand-violet); --blue-hover:#5126aa; --blue-soft:rgba(100,51,199,.1);
+ --text-on-dark:var(--brand-paper); --accent-on-dark:#c4b1f3; --accent-on-light:var(--brand-violet);
+}
+
+:root {
+  /* Brand hierarchy: acid signals action, violet signals interaction/selection. */
+  /* Light editorial distinction without introducing an unrelated brand hue. */
+  --surface-paper-tint: #eee8f7;
+  --cta-bg: var(--brand-acid);
+  --cta-ink: var(--brand-charcoal);
+  --cta-hover: #B5E23F;
+  --frame-max: 1680px;
+  --frame-gutter: clamp(22px, 4vw, 64px);
+}
+
+/* Wide editorial canvas; long-form reading widths remain local to each page. */
+:root {
+  --page-gutter:clamp(22px,4vw,64px);
+  --content-max:1680px;
+  --section-space:clamp(42px,4vw,68px);
 }

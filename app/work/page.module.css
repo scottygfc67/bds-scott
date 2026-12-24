@@ -160,3 +160,5 @@
 .darkBand .textLink,.darkBand .related a { color:var(--accent-on-dark); }
 .darkBand :focus-visible { outline-color:var(--accent-on-dark); }
 .compactCase .narrative.darkBand { padding-block:clamp(24px,3.2vw,44px); margin-bottom:0; }
+
+.button{background:var(--cta-bg);color:var(--cta-ink);}.button:hover{background:var(--cta-hover);color:var(--cta-ink);}

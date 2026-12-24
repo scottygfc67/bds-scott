@@ -1,36 +1,69 @@
 "use client";
-import { ArrowUpRight, Circle } from "lucide-react";
-import { useState } from "react";
-import styles from "./SeoLanding.module.css";
-const initial = { name: "Your Business", headline: "Good work. Great service.", description: "Tell your customers what makes your business different.", service: "Our main service", price: "£75" };
-export function WebsiteAdminDemo({ dark = false }: { dark?: boolean } = {}) {
-  const [draft, setDraft] = useState(initial);
-  const [published, setPublished] = useState(initial);
+
+import { ArrowRight, CalendarDays, Check, FileText, Globe2, PanelsTopLeft, ShoppingBag } from "lucide-react";
+import { useId, useState } from "react";
+import styles from "./InteractiveSystems.module.css";
+
+export type DemoKind = "website" | "booking" | "shop";
+const examples = {
+  website: { label: "Service business", name: "Northridge Studio", headline: "Better spaces. Better living.", description: "Thoughtful design for the places we call home.", item: "Design consultation", price: "75", enabled: true, action: "Request a quote", inactive: "Enquiries paused", field: "Featured service", control: "Accept enquiries", Icon: FileText },
+  booking: { label: "Bookings", name: "Forma Studio", headline: "Make time for yourself.", description: "Personal treatments, designed around you.", item: "Signature treatment", price: "45", enabled: true, action: "Book a treatment", inactive: "Bookings paused", field: "Treatment name", control: "Accept bookings", Icon: CalendarDays },
+  shop: { label: "Online shop", name: "Field Supply", headline: "Made for the everyday.", description: "Considered essentials, built to last.", item: "Everyday carry bag", price: "60", enabled: true, action: "Add to basket", inactive: "Out of stock", field: "Product name", control: "Product in stock", Icon: ShoppingBag },
+} as const;
+type Draft = { name: string; headline: string; description: string; item: string; price: string; enabled: boolean };
+function initial(kind: DemoKind): Draft {
+  const { name, headline, description, item, price, enabled } = examples[kind];
+  return { name, headline, description, item, price, enabled };
+}
+
+export function WebsiteAdminDemo({ dark = false, initialKind = "website", neutral = false }: { dark?: boolean; initialKind?: DemoKind; neutral?: boolean } = {}) {
+  const [kind, setKind] = useState<DemoKind>(initialKind);
+  const [draft, setDraft] = useState<Draft>(() => initial(initialKind));
+  const [published, setPublished] = useState<Draft>(() => initial(initialKind));
+  const [mode, setMode] = useState<"preview" | "published">("preview");
   const [status, setStatus] = useState("");
-  const dirty = Object.keys(initial).some(key => draft[key as keyof typeof initial] !== published[key as keyof typeof initial]);
-  function change(key: keyof typeof initial, value: string) { setDraft(old => ({ ...old, [key]: value })); setStatus(""); }
-  return <section className={styles.section+(dark?" "+styles.dark:"")} aria-labelledby="demo-title"><div className={styles.wrap}>
-    <p className={styles.label}>Behind the website / interactive demo</p>
-    <h2 id="demo-title" className={styles.sectionTitle}>Your website. <br/>Your control<span>.</span></h2>
-    <p className={styles.intro}>Edit the sample content in the admin panel, then publish it to see the website update. No code required.</p>
-    <div className={styles.demoGrid} style={{marginTop:32}}>
-      <div className={styles.demoPanel}>
-        <div className={styles.demoBar}><span>ADMIN PANEL</span><span>{dirty ? "Draft changes" : "Up to date"}</span></div>
-        <form className={styles.demoForm} onSubmit={e=>{e.preventDefault();setPublished({...draft});setStatus("Changes published to the demo website.");}}>
-          <label className={styles.field}>Business name<input required maxLength={40} value={draft.name} onChange={e=>change("name",e.target.value)}/></label>
-          <label className={styles.field}>Homepage headline<input required maxLength={72} value={draft.headline} onChange={e=>change("headline",e.target.value)}/></label>
-          <label className={styles.field}>Introduction<textarea maxLength={180} value={draft.description} onChange={e=>change("description",e.target.value)}/></label>
-          <label className={styles.field}>Featured service<input maxLength={60} value={draft.service} onChange={e=>change("service",e.target.value)}/></label>
-          <label className={styles.field}>Displayed price<input maxLength={18} value={draft.price} onChange={e=>change("price",e.target.value)}/></label>
-          <div className={styles.actions}><button className={styles.button} type="submit">Publish changes <ArrowUpRight aria-hidden="true" size={20}/></button><button className={styles.reset} type="button" onClick={()=>{setDraft(initial);setPublished(initial);setStatus("Demo reset.");}}>Reset demo</button></div>
-          <p role="status" className={styles.note}>{status}</p>
-        </form>
+  const title = useId();
+  const config = examples[kind];
+  const dirty = JSON.stringify(draft) !== JSON.stringify(published);
+  const shown = mode === "preview" ? draft : published;
+  const Icon = config.Icon;
+  const price = shown.price === "" ? "Price on enquiry" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 }).format(Number(shown.price) || 0);
+  function change<K extends keyof Draft>(key: K, value: Draft[K]) { setDraft(old => ({ ...old, [key]: value })); setMode("preview"); setStatus(""); }
+  function choose(next: DemoKind) { setKind(next); setDraft(initial(next)); setPublished(initial(next)); setMode("preview"); setStatus(""); }
+
+  return <section id="website-admin-demo" className={styles.demoSection + (dark ? " " + styles.demoDark : "") + (neutral ? " " + styles.demoPaper : "")} aria-labelledby={title}>
+    <div className={styles.wrap}>
+      <header className={styles.demoHeading}>
+        <div><p className={styles.kicker}>Your management system</p><h2 id={title}>Your website. Your control<span>.</span></h2></div>
+        <p>We build the tools behind your website around your business. Try changing something below and watch your customer-facing website respond.</p>
+      </header>
+      <div className={styles.exampleSelect} role="group" aria-label="Choose an example business">
+        {(Object.keys(examples) as DemoKind[]).map(key => { const ExampleIcon = examples[key].Icon; return <button key={key} type="button" aria-pressed={kind===key} onClick={()=>choose(key)}><ExampleIcon size={17} aria-hidden="true"/>{examples[key].label}</button>; })}
       </div>
-      <div className={styles.demoPanel} aria-label="Published example website">
-        <div className={styles.demoBar}><span>PUBLIC WEBSITE</span><span className={styles.demoStatus}><Circle aria-hidden="true" size={8} fill="currentColor"/> Preview</span></div>
-        <div className={styles.preview}><div className={styles.previewBrand}>{published.name}</div><div className={styles.previewHero}><h3>{published.headline}</h3><p>{published.description}</p></div><div className={styles.previewService}><strong>{published.service}</strong><span>{published.price}</span></div></div>
+      <div className={styles.demoStage}>
+        <div className={styles.adminWindow}>
+          <div className={styles.windowBar}><span><PanelsTopLeft size={16} aria-hidden="true"/> Your admin dashboard</span><span className={styles.state}><i/>{dirty ? "Unpublished" : "Up to date"}</span></div>
+          <form className={styles.editor} onSubmit={event=>{event.preventDefault();setPublished({...draft});setMode("published");setStatus("Published to the example website.");}}>
+            <div className={styles.editorTitle}><Icon size={20} aria-hidden="true"/><div><strong>Website content</strong><small>Edit the details your customers see.</small></div></div>
+            <label>Homepage headline<input value={draft.headline} required maxLength={65} onChange={e=>change("headline",e.target.value)}/></label>
+            <div className={styles.editorRow}><label>{config.field}<input value={draft.item} maxLength={40} onChange={e=>change("item",e.target.value)}/></label><label>Price (£)<input type="number" min="0" max="100000" step="0.01" value={draft.price} onChange={e=>change("price",e.target.value)}/></label></div>
+            <label className={styles.toggleLabel}><span>{config.control}</span><input type="checkbox" checked={draft.enabled} onChange={e=>change("enabled",e.target.checked)}/><span className={styles.switchTrack} aria-hidden="true"/></label>
+            <details className={styles.moreFields}><summary>More content fields</summary><label>Business name<input value={draft.name} maxLength={40} onChange={e=>change("name",e.target.value)}/></label><label>Introduction<input value={draft.description} maxLength={100} onChange={e=>change("description",e.target.value)}/></label></details>
+            <div className={styles.editorActions}><button type="submit" className={styles.publish}>Publish changes <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className={styles.reset} onClick={()=>{choose(kind);setStatus("Demo reset.");}}>Reset</button></div>
+          </form>
+        </div>
+        <div className={styles.connector} aria-hidden="true"><span/><div><ArrowRight size={18}/></div><span/></div>
+        <div className={styles.websiteWindow}>
+          <div className={styles.windowBar}><span><Globe2 size={16} aria-hidden="true"/> Customer-facing website</span><div className={styles.previewSelect} role="group" aria-label="Website view"><button type="button" aria-pressed={mode==="preview"} onClick={()=>setMode("preview")}>Live preview</button><button type="button" aria-pressed={mode==="published"} onClick={()=>setMode("published")}>Published</button></div></div>
+          <div className={styles.sampleSite}>
+            <div className={styles.sampleNav}><strong>{shown.name || "Your business"}</strong><span>Home&nbsp; &nbsp; {kind==="shop"?"Shop":"Services"}</span></div>
+            <div className={styles.sampleHero}><div className={styles.sampleShape} aria-hidden="true"/><div className={styles.sampleCopy}><h3>{shown.headline || "Your headline"}</h3><p>{shown.description}</p></div></div>
+            <div className={styles.sampleOffer}><div><span>{kind==="shop"?"Featured product":"Featured service"}</span><strong>{shown.item || "Your offer"}</strong><b>{price}</b></div><span className={styles.sampleButton} data-enabled={shown.enabled}>{shown.enabled ? config.action : config.inactive}{shown.enabled && <ArrowRight size={14} aria-hidden="true"/>}</span></div>
+            <div className={styles.sampleFooter}>Example website preview</div>
+          </div>
+        </div>
       </div>
+      <div className={styles.demoBottom}><p role="status" aria-live="polite">{status ? <><Check size={16} aria-hidden="true"/>{status}</> : mode==="preview" ? "Live preview reflects your edits immediately." : dirty ? "Publish your edits to update this view." : "You're viewing the published example."}</p><small>Interactive illustration only. No data is saved or sent. The actual dashboard is built around your agreed requirements.</small></div>
     </div>
-    <p className={styles.note}>Illustrative, local-only demo. Changes are not stored or sent anywhere. Actual admin features depend on the agreed project scope.</p>
-  </div></section>;
+  </section>;
 }

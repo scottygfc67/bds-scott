@@ -155,3 +155,60 @@
 .directorySection h3 { font-family:var(--font-display); font-size:clamp(25px,3vw,42px); font-weight:650; margin:0 0 16px; }
 .directorySection .row h4 { font-size:20px; font-weight:600; line-height:1.25; margin:0; }
 @media(max-width:900px){ .fundingGrid,.grantEntry { grid-template-columns:1fr; } }
+
+.dark { background-image:radial-gradient(ellipse at top right,#34254b,transparent 64%); }
+.dark .sectionTitle span { color:#C6F24E; }
+
+/* Accordion presentation; native details retains keyboard and accessible disclosure behavior. */
+.faq { display:grid;gap:8px;max-width:920px; }
+.faq details { border:1px solid #18181826;border-radius:6px;padding:0 20px;background:#fdfdf9;color:#181818; }
+.dark .faq details { background:#242424;color:#F7F7F2;border-color:#ffffff24; }
+.faq summary { cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:600;min-height:60px;padding:14px 0; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+";font-size:23px;line-height:1;font-weight:400;color:#6433C7; }
+.dark .faq summary::after { color:#C6F24E; }
+.faq details[open] summary::after { content:"−"; }
+.faq details > p { margin:0;padding:0 0 19px;line-height:1.65;font-size:16px;color:inherit;opacity:.87; }
+.hero{padding-block:clamp(38px,5vw,68px) 32px;}
+.hero .wrap{text-align:center;max-width:780px;}
+.hero .label{justify-content:center;margin-bottom:14px;}
+.heading{font-size:clamp(36px,4.5vw,56px);margin:0 auto 14px;line-height:1.08;letter-spacing:-.035em;}
+.intro{font-size:16px;line-height:1.62;max-width:620px;margin-inline:auto;}
+.hero .actions{justify-content:center;margin-top:18px;}
+.section,.packageSection{padding-block:var(--section-space);}
+.packageSection{padding-top:0;}
+.sectionTitle{font-size:clamp(29px,3.4vw,43px);line-height:1.15;margin-bottom:18px;}
+.wrap:has(>.faq)>.sectionTitle,.wrap:has(>.faq)>.label{text-align:center;justify-content:center;}
+.faq{max-width:680px;margin:24px auto 0;border-top:1px dashed #18181836;gap:0;}
+.faq details{border:0;border-bottom:1px dashed #18181836;border-radius:0;padding:0;background:transparent;color:inherit;}
+.dark .faq,.dark .faq details{border-color:#ffffff36;background:transparent;color:inherit;}
+.faq summary{font-size:15px;min-height:56px;line-height:1.45;padding:12px 0;}
+.faq details>p{font-size:15px;padding-bottom:16px;}
+.split{gap:clamp(24px,4vw,48px);}
+.card{padding:22px;gap:14px;}
+.price{font-size:clamp(34px,3.7vw,46px);}
+.prose{font-size:16px;}
+.row h3{font-size:19px;}
+.row p{font-size:15px;}
+.hero{padding-block:clamp(28px,3vw,45px) 24px;}
+.heading{font-size:clamp(34px,3.8vw,48px);}
+.hero .intro{font-size:15px;}
+
+.button {background:var(--cta-bg);color:var(--cta-ink);border:1px solid #18181812;}
+.button:hover {background:var(--cta-hover);color:var(--cta-ink);}
+.editorialHero .wrap {text-align:left;max-width:var(--content-max);}
+.editorialHero .label {justify-content:flex-start;}
+.editorialHero .heading,.editorialHero .intro {margin-inline:0;}
+.editorialHero .actions {justify-content:flex-start;}
+
+@media(min-width:900px){
+ .wrap:has(>.faq){display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);column-gap:clamp(28px,6vw,92px);align-items:start;}
+ .wrap:has(>.faq)>.sectionTitle,.wrap:has(>.faq)>.label{grid-column:1;text-align:left;justify-content:flex-start;}
+ .wrap:has(>.faq)>.faq{grid-column:2;grid-row:1/4;width:100%;max-width:none;margin:0;}
+}
+
+/* Consecutive editorial light bands need a perceptible seam; keep related hero
+   and pricing-package content continuous and retain existing dark section roles. */
+.section:not(.dark) + .section:not(.dark) {
+  background: var(--surface-paper-tint, #eee8f7);
+}
