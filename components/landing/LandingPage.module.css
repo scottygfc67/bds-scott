@@ -564,8 +564,24 @@
 
 /* Single semantic hero title; breakpoint-only line breaks preserve the original layout. */
 .heroSemanticTitle { display: block; animation: fadeUp .65s cubic-bezier(.22,1,.36,1) .22s both; }
-/* A brighter violet keeps the headline accent legible on the dark photograph. */
-.heroHighlight { color: #A887FF; }
+/* A violet marker stroke behind the original light headline, not a text tint. */
+.heroHighlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: inherit;
+  white-space: nowrap;
+}
+.heroHighlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -.015em -.065em -.025em;
+  background: var(--brand-violet, #6433C7);
+  transform: skewX(-7deg) rotate(-1deg);
+  clip-path: polygon(1% 4%, 99% 0, 100% 93%, 0 100%);
+  pointer-events: none;
+}
 .mobileHeroBreak { display: none; }
 .desktopHeroBreak { display: initial; }
 @media (max-width: 767px) {
