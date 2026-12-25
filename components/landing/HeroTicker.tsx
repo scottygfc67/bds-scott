@@ -1,23 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Code, Globe, LayoutDashboard, Pause, Play, ShoppingCart, Workflow } from "lucide-react";
 import styles from "./HeroTicker.module.css";
 
 const services = [
-  "Bespoke websites",
-  "Management systems",
-  "Custom software",
-  "Ecommerce",
-  "Integrations & automation",
+  { label: "Bespoke websites", Icon: Globe },
+  { label: "Management systems", Icon: LayoutDashboard },
+  { label: "Custom software", Icon: Code },
+  { label: "Ecommerce", Icon: ShoppingCart },
+  { label: "Integrations & automation", Icon: Workflow },
 ];
 
 function TickerGroup({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <ul className={styles.group} aria-hidden={duplicate || undefined}>
-      {services.map((service) => (
-        <li key={service} className={styles.item}>
-          {service}<span className={styles.separator} aria-hidden="true" />
+      {services.map(({ label, Icon }) => (
+        <li key={label} className={styles.item}>
+          <Icon className={styles.serviceIcon} size={18} strokeWidth={2} aria-hidden="true" />
+          {label}
         </li>
       ))}
     </ul>
