@@ -11,7 +11,6 @@ import {
   proofMetrics,
 } from "@/lib/landing-content";
 import { PortfolioShowcase } from "./PortfolioShowcase";
-import { HeroTicker } from "./HeroTicker";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
@@ -165,7 +164,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><HeroTicker /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
 }
 
 
