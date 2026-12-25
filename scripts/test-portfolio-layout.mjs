@@ -67,6 +67,46 @@ try {
             assert(device.right <= width + 1, `${pathname} at ${width}px crops the right of a ${device.kind} device (${device.right}px)`);
           }
 
+          if (pathname === "/") {
+            const showcase = page.locator("#work");
+            const sectionBox = await showcase.boundingBox();
+            assert(sectionBox, "Selected work section should be visible");
+            if (width === 375 || width === 390) {
+              assert(sectionBox.height <= 760, `Selected work at ${width}px should fit within 760px (got ${sectionBox.height}px)`);
+            }
+            const order = ["lustra", "arbworx", "schoolofthought", "dbm"];
+            const values = [
+              { input: "60", output: "£60", original: "£45" },
+              { input: "19 Feb", output: "19 Feb", original: "12 Feb" },
+              { input: "Wed · 11:00", output: "Wed · 11:00", original: "Mon · 10:00" },
+              { input: "Dublin", output: "Dublin", original: "Belfast" },
+            ];
+            for (let index = 0; index < order.length; index++) {
+              const entry = portfolio.projects.find(project => project.slug === order[index]);
+              const example = values[index];
+              assert(entry, "Expected project missing from portfolio data");
+              await assertVisible(showcase.getByRole("heading", { name: new RegExp(entry.name) }), entry.name);
+              assert.equal(await showcase.getByRole("link", { name: "Live website" }).getAttribute("href"), entry.url);
+              assert.equal(await showcase.getByRole("link", { name: "Explore project" }).getAttribute("href"), `/work/${entry.caseSlug}`);
+              const field = showcase.locator("#portfolio-demo-field");
+              if (index === 0) await field.fill(example.input);
+              else await field.selectOption(example.input);
+              await showcase.getByRole("button", { name: "Publish change" }).click();
+              for (const device of ["desktop", "mobile"]) {
+                await assertVisible(showcase.locator(`[data-device-frame="${device}"]`).getByText(example.output, { exact: true }), `${entry.name} ${device} updated`);
+              }
+              assert.equal((await showcase.getByRole("status").innerText()).trim(), "Both website previews updated");
+              await showcase.getByRole("button", { name: "Reset demo" }).click();
+              for (const device of ["desktop", "mobile"]) {
+                await assertVisible(showcase.locator(`[data-device-frame="${device}"]`).getByText(example.original, { exact: true }), `${entry.name} ${device} reset`);
+              }
+              await showcase.getByRole("button", { name: "Next project" }).click();
+            }
+            await assertVisible(showcase.getByRole("heading", { name: /Lustra Beauty Clinic/ }), "Project carousel wraps");
+            await showcase.getByRole("button", { name: "Previous project" }).click();
+            await assertVisible(showcase.getByRole("heading", { name: /David Browne Murray/ }), "Previous project wraps");
+          }
+
           if (pathname === "/work" && width <= 767) {
             for (const project of portfolio.projects) {
               const article = page.locator(`article[id="${project.slug}"]`);
