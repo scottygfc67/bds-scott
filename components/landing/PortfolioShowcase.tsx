@@ -10,9 +10,6 @@ import { links } from "@/lib/landing-content";
 import styles from "./PortfolioShowcase.module.css";
 
 type Demo = {
-  title: string;
-  section: string;
-  nav: string[];
   item: string;
   field: string;
   initial: string;
@@ -22,10 +19,10 @@ type Demo = {
 };
 
 const demos: Record<string, Demo> = {
-  lustra: { title: "Treatment management", section: "Treatments", nav: ["Skincare", "Results", "Content"], item: "Skin consultation", field: "Price (£)", initial: "45", price: true, summary: "Website & bespoke management system" },
-  arbworx: { title: "Course scheduling", section: "Courses", nav: ["Applications", "Content", "Media"], item: "Example chainsaw course", field: "Course date", initial: "12 Feb", options: ["12 Feb", "19 Feb", "26 Feb"], summary: "Training website & course management" },
-  schoolofthought: { title: "Timetable management", section: "Timetable", nav: ["Learning areas", "Services", "News"], item: "Example learning session", field: "Session time", initial: "Mon · 10:00", options: ["Mon · 10:00", "Wed · 11:00", "Fri · 13:00"], summary: "Education website & administration system" },
-  dbm: { title: "Gig management", section: "Performances", nav: ["Music", "Content", "Campaigns"], item: "Example live performance", field: "Venue", initial: "Belfast", options: ["Belfast", "Dublin", "Galway"], summary: "Artist website & event management" },
+  lustra: { item: "Skin consultation", field: "Price (£)", initial: "45", price: true, summary: "Website & bespoke management system" },
+  arbworx: { item: "Example chainsaw course", field: "Course date", initial: "12 Feb", options: ["12 Feb", "19 Feb", "26 Feb"], summary: "Training website & course management" },
+  schoolofthought: { item: "Example learning session", field: "Session time", initial: "Mon · 10:00", options: ["Mon · 10:00", "Wed · 11:00", "Fri · 13:00"], summary: "Education website & administration system" },
+  dbm: { item: "Example live performance", field: "Venue", initial: "Belfast", options: ["Belfast", "Dublin", "Galway"], summary: "Artist website & event management" },
 };
 
 const order = ["lustra", "arbworx", "schoolofthought", "dbm"];
@@ -99,22 +96,20 @@ function DemoStage({ project, demo }: { project: PortfolioProject; demo: Demo })
       </div>
       <div className={styles.demoSide}>
         <div className={styles.admin}>
-          <div className={styles.adminHeader}><strong>{project.name}</strong><span>Admin demo</span></div>
-          <div className={styles.adminBody}>
-            <div className={styles.adminNav} aria-hidden="true"><strong>{demo.section}</strong>{demo.nav.map((item) => <span key={item}>{item}</span>)}</div>
-            <form className={styles.adminForm} onSubmit={publish}>
-              <h3>{demo.title}</h3>
-              <p>Try an update to the example website.</p>
-              <div className={styles.formFields}>
-                <div className={styles.itemField}><span>{demo.section === "Treatments" ? "Treatment" : "Item"}</span><strong>{demo.item}</strong></div>
-                <label className={styles.inputField}><span>{demo.field}</span>{demo.price ? <input type="number" min="0" max="9999" step="1" required value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={demo.field}/> : <select value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={demo.field}>{demo.options?.map((option) => <option key={option}>{option}</option>)}</select>}</label>
-              </div>
-              <div className={styles.formActions}><button type="submit" className={styles.publish}>Publish change <ArrowUpRight size={14} aria-hidden="true"/></button><button type="button" className={styles.reset} aria-label="Reset demo" title="Reset demo" onClick={reset} disabled={!revision && !changed}><RotateCcw size={15} aria-hidden="true"/></button></div>
-            </form>
-          </div>
+          <form className={styles.adminForm} onSubmit={publish}>
+            <div className={styles.adminHeader}>
+              <h3>Try the management system</h3>
+              <button type="button" className={styles.reset} aria-label="Reset demo" title="Reset demo" onClick={reset} disabled={!revision && !changed}><RotateCcw size={17} aria-hidden="true"/></button>
+            </div>
+            <label className={styles.fieldLabel} htmlFor="portfolio-demo-field">{demo.item} <span>· {demo.field}</span></label>
+            <div className={styles.formActions}>
+              {demo.price ? <input id="portfolio-demo-field" type="number" min="0" max="9999" step="1" required value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={demo.field}/> : <select id="portfolio-demo-field" value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={demo.field}>{demo.options?.map((option) => <option key={option}>{option}</option>)}</select>}
+              <button type="submit" className={styles.publish}>Publish change <ArrowUpRight size={14} aria-hidden="true"/></button>
+            </div>
+            <div className={styles.status} data-published={revision > 0} role="status" aria-live="polite">{revision > 0 ? <><Check size={15} aria-hidden="true"/> Both website previews updated</> : <><span className={styles.statusDot}/> Changes appear on both previews</>}</div>
+          </form>
           <span ref={sourceRef} className={styles.sourceAnchor} data-published={revision > 0} aria-hidden="true"/>
         </div>
-        <div className={styles.status} data-published={revision > 0} role="status" aria-live="polite">{revision > 0 ? <><Check size={15} aria-hidden="true"/> Website preview updated</> : <><span className={styles.statusDot}/> Changes appear on both previews</>}</div>
       </div>
       {path && <svg className={styles.connector} aria-hidden="true" width="100%" height="100%"><path d={path} className={styles.connectorBase}/>{revision > 0 && <path key={revision} d={path} pathLength="1" className={styles.connectorPulse}/>}</svg>}
     </motion.div>
@@ -129,14 +124,20 @@ export function PortfolioShowcase() {
   return (
     <section id="work" className={styles.section} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
-        <div className={styles.heading}><div><span className={styles.eyebrow}>Selected work</span><h2 id="selected-work-heading">Built for real businesses.</h2></div><Link href={links.work} className={styles.allWork}>View all work <ArrowUpRight size={19} aria-hidden="true"/></Link></div>
-        <div className={styles.projectNav} role="group" aria-label="Select a project">{projects.map((entry, index) => <button type="button" key={entry.slug} aria-pressed={active === index} onClick={() => setActive(index)}>{entry.name}</button>)}</div>
-        <DemoStage key={project.slug} project={project} demo={demo}/>
-        <div className={styles.caption}>
-          <div className={styles.projectInfo}><h3>{project.name}</h3><p>{demo.summary}</p></div>
-          <div className={styles.projectActions}><a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.liveLink}>Live website <ArrowUpRight size={15} aria-hidden="true"/></a><Link href={caseStudyPath(project)} className={styles.explore}>Explore project <ArrowUpRight size={19} aria-hidden="true"/></Link></div>
-          <div className={styles.pagination} aria-label="Project navigation"><button type="button" onClick={() => step(-1)} aria-label="Previous project"><ArrowLeft size={23} aria-hidden="true"/></button><span aria-live="polite">{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span><button type="button" onClick={() => step(1)} aria-label="Next project"><ArrowRight size={23} aria-hidden="true"/></button></div>
+        <div className={styles.heading}>
+          <div className={styles.headingTop}><span className={styles.eyebrow}>Selected work</span><Link href={links.work} className={styles.allWork}>View all work <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
+          <h2 id="selected-work-heading">Built for real businesses.</h2>
         </div>
+        <div className={styles.projectNav} role="group" aria-label="Select a project">
+          <button type="button" onClick={() => step(-1)} aria-label="Previous project"><ArrowLeft size={21} aria-hidden="true"/></button>
+          <div className={styles.projectInfo} aria-live="polite">
+            <h3>{project.name}<span className={styles.projectCount}> {active + 1}/{projects.length}</span></h3>
+            <p>{demo.summary}</p>
+          </div>
+          <button type="button" onClick={() => step(1)} aria-label="Next project"><ArrowRight size={21} aria-hidden="true"/></button>
+        </div>
+        <DemoStage key={project.slug} project={project} demo={demo}/>
+        <div className={styles.projectActions}><a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.liveLink}>Live website <ArrowUpRight size={15} aria-hidden="true"/></a><Link href={caseStudyPath(project)} className={styles.explore}>Explore project <ArrowUpRight size={19} aria-hidden="true"/></Link></div>
       </div>
     </section>
   );
