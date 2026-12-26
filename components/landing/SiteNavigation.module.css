@@ -10,10 +10,32 @@
 .desktop .links a::after { display:none; }
 .desktop .links a:hover,.desktop .links a:focus-visible { color:var(--blue-hover); }
 .desktop .links svg { flex:none; }
-.mobile { display:grid; width:100%; }
-.mobile .trigger { width:100%; padding:clamp(13px,2.5vh,22px) 0; border-bottom:1px solid var(--line-dark); font-family:var(--font-display); font-size:clamp(30px,7vw,49px); font-weight:var(--type-heading-weight); letter-spacing:var(--type-heading-tracking); line-height:1.2; }
-.mobile .trigger svg { width:24px; height:24px; }
-.mobile .links { padding:4px 0 10px 18px; border-left:2px solid var(--blue); }
-.mobile .links a { font-family:var(--font-body); font-size:16px; font-weight:500; letter-spacing:0; line-height:1.4; padding:12px 0; text-transform:none; }
-.mobile .links a:last-child { border-bottom:0; }
+/* The mobile dialog owns sizing tokens; links and dropdown triggers share one row treatment. */
+.mobile { display: flex; flex-direction: column; width: 100%; }
+.mobile > .direct, .mobile .trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--mobile-nav-row, 60px);
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid #ffffff2c;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: var(--mobile-nav-font, 26px);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+  line-height: 1.2;
+  text-align: left;
+  text-transform: none;
+  background: transparent;
+  color: inherit;
+}
+.mobile > .direct svg, .mobile .trigger svg { width: 24px; height: 24px; flex: none; stroke-width: 1.8; }
+.mobile > .direct[aria-current="page"], .mobile .trigger[aria-expanded="true"] { color: var(--accent-on-dark, #c4b1f3); }
+.mobile .links { margin: 4px 0 6px; border-left: 2px solid var(--brand-violet, #6433C7); padding: 0 0 0 16px; }
+.mobile .links a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 10px; padding: 9px 0; color: inherit; font-family: var(--font-body), Arial, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.4; text-transform: none; }
+.mobile .links a svg { flex: none; }
+.mobile .links a:hover, .mobile .links a:focus-visible { color: var(--accent-on-dark, #c4b1f3); }
 @media(min-width:901px) and (max-width:1150px){ .desktop { gap:11px; } .trigger svg { width:12px; } }

@@ -122,9 +122,40 @@ try {
           }
           const menuButton = page.getByRole("button", { name: "Open menu" });
           if (await menuButton.isVisible()) {
+            const testHeight = width <= 320 ? 568 : width <= 375 ? 667 : width <= 440 ? 740 : 900;
+            await page.setViewportSize({ width, height: testHeight });
             await menuButton.click();
-            await assertVisible(page.getByRole("navigation", { name: "Mobile primary" }), `${pathname} at ${width}px mobile navigation`);
-            await page.getByRole("button", { name: "Close menu" }).click();
+            const mobileDialog = page.getByRole("dialog", { name: "Navigation menu" });
+            const mobileNav = mobileDialog.getByRole("navigation", { name: "Mobile primary" });
+            await assertVisible(mobileNav, `${pathname} at ${width}px mobile navigation`);
+            const menuMetrics = await mobileDialog.evaluate(dialog => {
+              const rect = dialog.getBoundingClientRect();
+              const nav = dialog.querySelector("nav");
+              const rows = Array.from(nav.querySelectorAll("a, button")).map(row => {
+                const box = row.getBoundingClientRect();
+                return { fontSize: getComputedStyle(row).fontSize, height: box.height, bottom: box.bottom };
+              });
+              return { top: rect.top, left: rect.left, width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight, rows };
+            });
+            assert(Math.abs(menuMetrics.top) <= 1 && Math.abs(menuMetrics.left) <= 1, "Mobile menu must begin at the viewport origin");
+            assert(menuMetrics.width >= menuMetrics.viewportWidth - 1 && menuMetrics.height >= menuMetrics.viewportHeight - 1, "Mobile menu must cover the full viewport");
+            assert.equal(menuMetrics.rows.length, 6, "All six collapsed navigation items must be present");
+            assert.equal(new Set(menuMetrics.rows.map(row => row.fontSize)).size, 1, "Primary mobile navigation font sizes must match");
+            assert(menuMetrics.rows.every(row => row.height >= 44 && row.bottom <= menuMetrics.viewportHeight + 1), "Collapsed menu rows must be touchable and visible");
+            if (pathname === "/" || pathname === "/work") {
+              for (const [group, firstLink] of [["Services", "What we build"], ["Industries", "Explore all industries"], ["Resources", "All resources"]]) {
+                const toggle = mobileNav.getByRole("button", { name: group, exact: true });
+                await toggle.click();
+                await assertVisible(mobileNav.getByRole("link", { name: firstLink, exact: true }), `${group} expanded`);
+                await toggle.click();
+              }
+              await mobileNav.getByRole("link", { name: "Book a Call", exact: true }).click();
+              await assertVisible(page.getByRole("dialog", { name: "Let's talk about your project." }), "Booking opens from mobile navigation");
+              await page.getByRole("button", { name: "Close booking calendar" }).click();
+              await menuButton.click();
+            }
+            await mobileDialog.getByRole("button", { name: "Close menu" }).click();
+            await page.setViewportSize({ width, height: 900 });
           } else {
             await assertVisible(page.getByRole("navigation", { name: "Primary" }), `${pathname} at ${width}px desktop navigation`);
           }
