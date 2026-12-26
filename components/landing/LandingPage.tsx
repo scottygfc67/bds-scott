@@ -3,7 +3,6 @@
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -14,6 +13,7 @@ import { PortfolioShowcase } from "./PortfolioShowcase";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
+import { MobileSiteNavigation } from "./MobileSiteNavigation";
 import { ServicesTriptych } from "./ServicesTriptych";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
@@ -55,23 +55,6 @@ function BookingLink({ className = "", children = "Book a Call" }: { className?:
 }
 
 function LandingHeader() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousRootOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousRootOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
     <motion.header className={styles.header} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: easing }}>
       <Link href="/" aria-label="Briggs Digital Solutions — home" className={styles.logoLink}>
@@ -89,15 +72,7 @@ function LandingHeader() {
         <SiteNavigation />
       </nav>
       <BookingLink className={styles.headerCta} />
-      <button className={styles.menuButton} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
-        <span /><span /><span />
-      </button>
-      <div id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileMenuOpen : ""}`} aria-hidden={!open}>
-        <nav aria-label="Mobile primary">
-          <SiteNavigation mobile visible={open} onNavigate={()=>setOpen(false)} />
-          <DiscoveryCallLink tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Book a Call<ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>
-        </nav>
-      </div>
+      <MobileSiteNavigation menuId="mobile-menu" />
     </motion.header>
   );
 }
