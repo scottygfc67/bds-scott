@@ -13,13 +13,14 @@ try {
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   await page.goto(url,{waitUntil:"domcontentloaded"});
   await page.evaluate(()=>document.fonts.ready);
+  await page.waitForFunction(()=>[...document.querySelectorAll("main[data-studio-home] > section, main[data-studio-home] + footer")].length===9 && [...document.querySelectorAll("main[data-studio-home] > section, main[data-studio-home] + footer")].every(el=>el.getBoundingClientRect().height>0));
   await page.waitForTimeout(200);
   const rows=await page.locator("main[data-studio-home] > section, main[data-studio-home] + footer").evaluateAll(els=>els.map(el=>({section:el.id||el.getAttribute("aria-labelledby")||"footer",height:Math.ceil(el.getBoundingClientRect().height)})));
   console.log(width+"x"+height, JSON.stringify(rows));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal overflow at "+width);
   // Prefer natural growth to cutting off expanded content, but measure the
   // default experience and the alternate portfolio, service and process states.
-  for(const row of rows)assert(row.height<=height+3,`${width}x${height} ${row.section} is ${row.height}px tall`);
+  for(const row of rows)assert(row.height>0 && row.height<=height+3,`${width}x${height} ${row.section} is ${row.height}px tall`);
   const admin=page.locator("#website-admin-demo");
   await admin.getByRole("textbox",{name:"Homepage headline"}).fill("A better website");
   await admin.getByRole("button",{name:"Publish changes"}).click();
