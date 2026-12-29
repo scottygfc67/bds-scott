@@ -225,10 +225,10 @@ function ChoiceGroup({ name, legend, options, selected, onSelect }: { name: "bud
   return <fieldset className={styles.choiceGroup}><legend>{legend}</legend><div>{options.map((option) => <label className={styles.compactChoice} key={option}><input type="radio" name={name} value={option} checked={selected === option} onChange={() => onSelect(option)} /><span>{option}</span><i aria-hidden="true">{selected === option && <Check />}</i></label>)}</div></fieldset>;
 }
 
-export function ProjectContactSection({ homepage = false }: { homepage?: boolean }) {
+export function ProjectContactSection({ homepage = false, showDiscovery = true }: { homepage?: boolean; showDiscovery?: boolean }) {
   const Heading = homepage ? "h2" : "h1";
   return <>
-    <section className={styles.projectSection+" "+styles.contactDark} aria-labelledby="contact-heading">
+    {showDiscovery && <section className={styles.projectSection+" "+styles.contactDark} aria-labelledby="contact-heading">
       <div className={styles.projectShell+" "+styles.discoveryShell}>
         <div className={styles.intro}>
           <SectionLabel>START A PROJECT</SectionLabel>
@@ -246,7 +246,7 @@ export function ProjectContactSection({ homepage = false }: { homepage?: boolean
           <div className={styles.location}><MapPin aria-hidden="true" /><span>BASED IN BELFAST<small>WORKING ACROSS UK / IRELAND</small></span></div>
         </div>
       </div>
-    </section>
+    </section>}
     <section id="project-form" className={styles.projectSection+" "+styles.enquiryBand} aria-labelledby="enquiry-heading">
       <div className={styles.projectShell+" "+styles.enquiryShell}>
         <div className={styles.enquiryIntro}>

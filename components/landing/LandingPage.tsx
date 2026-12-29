@@ -14,7 +14,7 @@ import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
 import { MobileSiteNavigation } from "./MobileSiteNavigation";
-import { ServicesTriptych } from "./ServicesTriptych";
+import { Feature73, Process1, Cta38 } from "./ShadcnHomeSections";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
 import { ConnectedWorkflow } from "./ConnectedWorkflow";
@@ -139,7 +139,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><PortfolioShowcase /><ServicesTriptych /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><HowWeWorkSection homepage /><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <><main><HeroSection /><PortfolioShowcase /><Feature73 /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><Process1 /><Cta38 /><ProjectContactSection homepage showDiscovery={false} /></main><SiteFooter /></>;
 }
 
 

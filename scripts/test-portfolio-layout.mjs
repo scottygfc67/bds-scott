@@ -22,7 +22,7 @@ async function waitForServer() {
 }
 
 if (!process.env.PORTFOLIO_TEST_URL) {
-  server = spawn(process.execPath, [resolve("node_modules/next/dist/bin/next"), "start", "-p", String(port)], {
+  server = spawn(process.execPath, [resolve("node_modules/next/dist/bin/next"), "start", "-p", String(port), "-H", "127.0.0.1"], {
     cwd: process.cwd(),
     stdio: "inherit",
   });
@@ -30,7 +30,7 @@ if (!process.env.PORTFOLIO_TEST_URL) {
 
 try {
   await waitForServer();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) });
   try {
     for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
@@ -68,6 +68,38 @@ try {
           }
 
           if (pathname === "/") {
+            const services = page.locator("#what-we-build");
+            const serviceLinks = [
+              ["Explore websites", "/small-business-web-design"],
+              ["Explore management systems", "/custom-cms-development"],
+              ["Explore digital systems", "/bespoke-software-development"],
+            ];
+            for (const [name, href] of serviceLinks) {
+              const link = services.getByRole("link", { name, exact: true });
+              await assertVisible(link, name);
+              assert.equal(await link.getAttribute("href"), href);
+              const box = await link.boundingBox();
+              assert(box && box.width >= 44 && box.height >= 44 && box.x >= -1 && box.x + box.width <= width + 1,
+                `Service card "${name}" must fit the viewport at ${width}px`);
+            }
+            const process = page.locator("#how-we-work");
+            const stepButtons = process.getByRole("button");
+            assert.equal(await stepButtons.count(), 5, "All five project stages are available");
+            for (const button of await stepButtons.all()) {
+              if (await button.getAttribute("aria-expanded") !== "true") await button.click();
+              assert.equal(await process.locator('button[aria-expanded="true"]').count(), 1, "One process stage is expanded at a time");
+              const panelId = await button.getAttribute("aria-controls");
+              const panel = page.locator(`[id="${panelId}"]`);
+              await assertVisible(panel, "Selected process deliverables");
+            }
+            const cta = page.locator('section[aria-labelledby="contact-heading"]');
+            await assertVisible(cta.getByRole("link", { name: "Book a Call" }), "Booking CTA is available");
+            assert.equal(await cta.getByRole("link", { name: "Send an enquiry" }).getAttribute("href"), "#project-form");
+            await assertVisible(page.locator("#project-form"), "Enquiry form remains on the homepage");
+            await cta.getByRole("link", { name: "Book a Call" }).click();
+            await assertVisible(page.getByRole("dialog", { name: "Let's talk about your project." }), "New booking CTA opens the existing dialog");
+            await page.getByRole("button", { name: "Close booking calendar" }).click();
+            
             const showcase = page.locator("#work");
             const sectionBox = await showcase.boundingBox();
             assert(sectionBox, "Selected work section should be visible");
