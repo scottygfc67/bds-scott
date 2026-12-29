@@ -192,7 +192,7 @@ try {
           } else {
             await assertVisible(page.getByRole("navigation", { name: "Primary" }), `${pathname} at ${width}px desktop navigation`);
           }
-          await assertVisible(page.getByRole("navigation", { name: "Footer" }), `${pathname} at ${width}px footer navigation`);
+          await assertVisible(page.getByRole("navigation", { name: "Explore Briggs Digital Solutions" }), `${pathname} at ${width}px footer navigation`);
           await page.close();
         }
 
