@@ -1,20 +1,16 @@
 "use client";
 
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import {
   links,
-  proofMetrics,
 } from "@/lib/landing-content";
 import { PortfolioShowcase } from "./PortfolioShowcase";
 import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
-import { SiteNavigation } from "./SiteNavigation";
-import { MobileSiteNavigation } from "./MobileSiteNavigation";
-import { Feature73, Process1, Cta38 } from "./ShadcnHomeSections";
+import { StudioHero, StudioServices, StudioProcess, StudioCTA } from "./StudioPreview";
 import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { WebsiteAdminDemo } from "@/components/seo/WebsiteAdminDemo";
 import { ConnectedWorkflow } from "./ConnectedWorkflow";
@@ -54,68 +50,6 @@ function BookingLink({ className = "", children = "Book a Call" }: { className?:
   return <DiscoveryCallLink className={`${styles.primaryButton} ${className}`}><span>{children}</span><ArrowUpRight aria-hidden="true" /></DiscoveryCallLink>;
 }
 
-function LandingHeader() {
-  return (
-    <motion.header className={styles.header} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: easing }}>
-      <Link href="/" aria-label="Briggs Digital Solutions — home" className={styles.logoLink}>
-        <Image
-          src="/briggs-wordmark-light.png"
-          alt="Briggs Digital Solutions"
-          width={1436}
-          height={396}
-          sizes="(max-width: 420px) 168px, (max-width: 767px) 185px, 255px"
-          className={styles.logo}
-          priority
-        />
-      </Link>
-      <nav aria-label="Primary" className={styles.desktopNav}>
-        <SiteNavigation />
-      </nav>
-      <BookingLink className={styles.headerCta} />
-      <MobileSiteNavigation menuId="mobile-menu" />
-    </motion.header>
-  );
-}
-
-function HeroSection() {
-  return (
-    <section id="top" className={styles.hero}>
-      <motion.div className={styles.heroMedia} initial={false} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: easing }}>
-        <Image src="/hero.png" alt="Belfast skyline at dusk with the Harland and Wolff cranes" fill priority sizes="100vw" className={styles.heroImage} />
-      </motion.div>
-      <div className={styles.heroOverlay} aria-hidden="true" />
-      <LandingHeader />
-      <div className={styles.heroContent}>
-        <motion.div className={styles.heroEyebrow} initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.15 }}>
-          Belfast, Northern Ireland <span>/</span> UK &amp; Ireland <i aria-hidden="true" />
-        </motion.div>
-        <h1 className={styles.heroTitle}>
-          <span className={styles.heroSemanticTitle}>
-            WEB DESIGN<br />{" "}
-            THAT DOES<br className={styles.heroOptionalBreak} />{" "}
-            <span className={styles.heroHighlight}>MORE</span>
-          </span>
-        </h1>
-        <motion.p className={styles.heroCopy} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.48, ease: easing }}>
-          We’re a Belfast web design and development agency building bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.
-        </motion.p>
-        <motion.div className={styles.heroActions} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.58, ease: easing }}>
-          <BookingLink />
-          <Link href={links.work} className={styles.secondaryButton}>View Our Work <ArrowUpRight aria-hidden="true" /></Link>
-        </motion.div>
-      </div>
-      <div className={styles.heroMicrocopy}>Design<br />Development<br />Systems</div>
-      <motion.div className={styles.heroProof} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.72, ease: easing }}>
-        {proofMetrics.map((metric) => (
-          <div key={metric.number} className={styles.proofMetric}>
-            <strong>{metric.title}</strong><small>{metric.detail}</small>
-          </div>
-        ))}
-      </motion.div>
-    </section>
-  );
-}
-
 export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = {}) {
   return (
     <section id="how-we-work" className={`${styles.processSection}${homepage ? " " + styles.processPaper : ""}`}>
@@ -139,7 +73,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><PortfolioShowcase /><Feature73 /><WebsiteAdminDemo neutral /><ConnectedWorkflow /><Process1 /><Cta38 /><ProjectContactSection homepage showDiscovery={false} /></main><SiteFooter /></>;
+  return <><main><StudioHero /><PortfolioShowcase /><StudioServices /><WebsiteAdminDemo neutral studio /><ConnectedWorkflow /><StudioProcess /><StudioCTA /><ProjectContactSection homepage showDiscovery={false} /></main><SiteFooter /></>;
 }
 
 

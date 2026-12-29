@@ -208,3 +208,20 @@
   .section[data-visible="false"] .output::after { animation-play-state: paused; }
   @keyframes mobileSignal { 0%,65% { transform: translateX(0); opacity: 0; } 70% { opacity: 1; } 96% { transform: translateX(12px); opacity: 1; } 100% { transform: translateX(12px); opacity: 0; } }
 }
+
+/* Studio preview: an inset interactive network, with a subtle orbit around the hub. */
+.section{padding-block:clamp(45px,5.2vw,80px);}
+.heading h2{font:650 clamp(38px,4.5vw,70px)/1.02 var(--font-display),Arial,sans-serif;letter-spacing:-.048em;}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-on-dark);margin-bottom:12px;}
+.kicker:after{display:none;}
+.heading{margin-bottom:clamp(24px,3vw,40px);}
+.board{background:#222125;border:1px solid #ffffff22;border-radius:22px;padding-inline:clamp(16px,2.2vw,34px);overflow:hidden;}
+.diagram{background:radial-gradient(ellipse at 49% 50%,#6433c720 0,transparent 57%);isolation:isolate;}
+.network{position:relative;}
+.network:before{content:"";position:absolute;width:51%;aspect-ratio:1;max-height:90%;border:1px solid #9f82e324;border-radius:50%;top:50%;left:48%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;box-shadow:0 0 0 22px #9f82e30a,0 0 0 44px #9f82e307;}
+.admin{border-radius:14px;box-shadow:0 0 35px #6433c74d;}
+.output{border-radius:13px;background:#28272c;}
+.outputIcon{border-radius:50%;background:#3b3053;color:#d9cbff;}
+.output[data-done=true] .outputIcon{background:var(--acid);color:var(--charcoal);}
+.tabs button[aria-pressed=true]{border-radius:9px;}
+@media(max-width:700px){.board{border-radius:15px;padding-inline:12px;}.network:before{display:none;}.section{padding-block:40px;}.heading h2{font-size:clamp(34px,9vw,44px);}.kicker{margin-bottom:9px;}.diagram{background:none;}}

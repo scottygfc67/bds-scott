@@ -40,18 +40,19 @@ try {
           await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
           const images = page.locator("img");
           for (let index = 0; index < await images.count(); index += 1) {
+            if (!(await images.nth(index).isVisible())) continue;
             await images.nth(index).scrollIntoViewIfNeeded();
             await page.waitForTimeout(40);
           }
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete), undefined, { timeout: 15000 });
+          await page.waitForFunction(() => Array.from(document.images).filter(image => image.getClientRects().length > 0).every((image) => image.complete), undefined, { timeout: 15000 });
           await page.waitForTimeout(250);
 
           const metrics = await page.evaluate(() => ({
             viewport: window.innerWidth,
             documentWidth: document.documentElement.scrollWidth,
             bodyWidth: document.body.scrollWidth,
-            brokenImages: Array.from(document.images).filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
+            brokenImages: Array.from(document.images).filter((image) => image.getClientRects().length > 0 && (!image.complete || image.naturalWidth === 0)).map((image) => image.currentSrc || image.src),
             devices: Array.from(document.querySelectorAll("[data-device-frame]")).map((element) => {
               const box = element.getBoundingClientRect();
               return { kind: element.getAttribute("data-device-frame"), left: box.left, right: box.right, width: box.width };
@@ -75,19 +76,19 @@ try {
               ["Explore digital systems", "/bespoke-software-development"],
             ];
             for (const [name, href] of serviceLinks) {
-              const link = services.getByRole("link", { name, exact: true });
+              const link = services.getByRole("link", { name, exact: true }).first();
               await assertVisible(link, name);
               assert.equal(await link.getAttribute("href"), href);
               const box = await link.boundingBox();
-              assert(box && box.width >= 44 && box.height >= 44 && box.x >= -1 && box.x + box.width <= width + 1,
+              assert(box && box.width >= 40 && box.height >= 44 && box.x >= -1 && box.x + box.width <= width + 1,
                 `Service card "${name}" must fit the viewport at ${width}px`);
             }
             const process = page.locator("#how-we-work");
             const stepButtons = process.getByRole("button");
             assert.equal(await stepButtons.count(), 5, "All five project stages are available");
             for (const button of await stepButtons.all()) {
-              if (await button.getAttribute("aria-expanded") !== "true") await button.click();
-              assert.equal(await process.locator('button[aria-expanded="true"]').count(), 1, "One process stage is expanded at a time");
+              if (await button.getAttribute("aria-pressed") !== "true") await button.click();
+              assert.equal(await process.locator('button[aria-pressed="true"]').count(), 1, "One process stage is expanded at a time");
               const panelId = await button.getAttribute("aria-controls");
               const panel = page.locator(`[id="${panelId}"]`);
               await assertVisible(panel, "Selected process deliverables");

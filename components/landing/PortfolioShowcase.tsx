@@ -136,7 +136,7 @@ export function PortfolioShowcase() {
           </div>
           <button type="button" onClick={() => step(1)} aria-label="Next project"><ArrowRight size={21} aria-hidden="true"/></button>
         </div>
-        <DemoStage key={project.slug} project={project} demo={demo}/>
+        <div className={styles.cinematicStage}><DemoStage key={project.slug} project={project} demo={demo}/></div>
         <div className={styles.projectActions}><a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.liveLink}>Live website <ArrowUpRight size={15} aria-hidden="true"/></a><Link href={caseStudyPath(project)} className={styles.explore}>Explore project <ArrowUpRight size={19} aria-hidden="true"/></Link></div>
       </div>
     </section>
