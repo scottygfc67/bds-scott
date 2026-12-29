@@ -1,0 +1,2 @@
+# One-screen homepage preview
+The homepage uses available small viewport height (svh) to set vertical rhythm and image dimensions, without mandatory snap scrolling, fixed-height clipping, or scaled-down text. Mobile management controls share the same state as desktop and offer a compact editor / website preview switch. The network reflows into two connected nodes above a three-tool row. The enquiry keeps all fields, with compact selection controls for homepage use. Extra content, validation errors, accessibility zoom and very short screens are allowed to grow naturally.

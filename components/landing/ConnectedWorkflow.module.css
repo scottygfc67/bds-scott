@@ -225,3 +225,114 @@
 .output[data-done=true] .outputIcon{background:var(--acid);color:var(--charcoal);}
 .tabs button[aria-pressed=true]{border-radius:9px;}
 @media(max-width:700px){.board{border-radius:15px;padding-inline:12px;}.network:before{display:none;}.section{padding-block:40px;}.heading h2{font-size:clamp(34px,9vw,44px);}.kicker{margin-bottom:9px;}.diagram{background:none;}}
+
+/* Responsive compact network: source and management system share one row
+   on phones, with three connected outputs below instead of a tall stack. */
+.section{padding-block:clamp(20px,3.5svh,50px);}
+.heading{margin-bottom:clamp(14px,2.7svh,30px);}
+.heading h2{font-size:clamp(32px,min(4.5vw,7.8svh),68px);}
+.controls,.diagram{padding-block:clamp(15px,2.5svh,32px);}
+.network{--diagram-height:clamp(225px,37svh,340px);}
+.status{margin-top:clamp(9px,2svh,22px);}
+.note{margin-top:10px;}
+@media(max-width:1100px){
+ .controls{padding-block:12px;gap:8px 12px;}
+ .diagram{padding-block:12px;}
+ .network{--diagram-height:250px;row-gap:10px;}
+}
+@media(max-width:700px){
+ .section{padding-block:clamp(16px,3svh,25px);}
+ .heading{gap:7px;margin-bottom:12px;}
+ .heading h2{font-size:clamp(31px,8vw,42px);}
+ .kicker{font-size:10px;margin-bottom:6px;}
+ .intro{font-size:13px;line-height:1.35;}
+ .board{padding-inline:8px;}
+ .controls{display:grid;grid-template-columns:1fr;gap:5px;padding:8px 0;}
+ .controls h3{font-size:12px;margin:0;}
+ .tabs button{min-height:40px;font-size:11px;padding:5px 4px;}
+ .controls>p{font-size:12px;line-height:1.35;margin:0;}
+ .run{width:100%;min-height:40px;padding:6px;font-size:12px;}
+ .diagram{padding:9px 0;}
+ .network{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-rows:auto auto 14px auto auto;gap:5px 0;max-width:100%;align-items:stretch;}
+ .network>h3{font-size:9px;line-height:1.25;margin:0;align-self:end;}
+ .sourceLabel{grid-area:1/1;}
+ .adminLabel{grid-area:1/3;}
+ .source{grid-area:2/1;width:100%;min-height:0;align-content:center;padding:7px;gap:6px;}
+ .sourceHeading{padding-bottom:6px;gap:5px;}
+ .sourceHeading strong{font-size:12px;line-height:1.2;}
+ .sourceHeading svg{height:18px;width:18px;}
+ .selectWrap select{font-size:12px;padding:6px 17px 6px 5px;min-height:34px;}
+ .selectWrap svg{right:3px;width:12px;}
+ .sourceAction{font-size:11px;min-height:36px;padding:6px 3px;}
+ .sourceWire{grid-area:2/2;height:100%;}
+ .sourceWire .horizontalWire{display:block;}
+ .sourceWire .verticalWire{display:none;}
+ .admin{grid-area:2/3;width:100%;padding:7px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+ .adminHeading{min-height:0;margin-bottom:5px;gap:4px;}
+ .adminHeading strong{font-size:13px;}
+ .adminHeading svg{width:17px;height:17px;}
+ .adminHeading .adminFilter{display:none;}
+ .record{padding:6px;gap:4px;min-height:0;}
+ .recordLabel{font-size:9px;}
+ .recordName{font-size:13px;}
+ .recordDetail{font-size:11px;}
+ .recordStatus{font-size:10px;padding:4px 5px;}
+ .branchWire{grid-area:3/3;height:14px;}
+ .toolsLabel{grid-area:4/1/5/4;}
+ .outputs{grid-area:5/1/6/4;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:4px;padding-left:0;height:auto;position:relative;}
+ .outputs:before{display:none;}
+ .outputSlot{align-items:stretch;}
+ .output{flex-direction:column;justify-content:center;align-items:center;min-height:73px;padding:5px 3px;gap:4px;text-align:center;border-radius:8px;}
+ .output:before,.output:after,.outputPort{display:none!important;}
+ .outputIcon{width:25px;height:25px;}
+ .outputCopy{gap:2px;}
+ .outputCopy strong{font-size:11px;line-height:1.12;}
+ .outputCopy small{font-size:10px;line-height:1.13;}
+ .status{font-size:11px;min-height:25px;margin-top:7px;gap:6px;}
+ .statusIcon{width:20px;height:20px;}
+ .note{font-size:10px;line-height:1.3;margin-top:6px;}
+}
+@media(max-width:700px){
+ .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 7px;}
+ .controls h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .controls .tabs{grid-column:1/-1;}
+ .controls>p{grid-column:1;grid-row:2;align-self:center;}
+ .controls .run{grid-column:2;grid-row:2;align-self:stretch;}
+ .heading{margin-bottom:9px;}
+ .output{min-height:65px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .section{padding-block:12px;}
+ .heading h2{font-size:28px;}
+ .heading .intro{font-size:12px;}
+ .controls>p{font-size:11px;}
+ .controls .run{font-size:11px;}
+ .network{gap:3px 0;grid-template-rows:auto auto 10px auto auto;}
+ .source,.admin{padding:5px;}
+ .sourceHeading{min-height:0;padding-bottom:3px;}
+ .record{padding:5px;}
+ .output{min-height:60px;}
+ .diagram{padding-block:6px;}
+}
+@media(max-width:700px){
+ .network>.sourceLabel{grid-area:1/1;}
+ .network>.adminLabel{grid-area:1/3;}
+ .network>.toolsLabel{grid-area:4/1/5/4;}
+ .network>h3{justify-self:center;text-align:center;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .heading h2{font-size:27px;}
+ .heading .intro{font-size:12px;line-height:1.3;}
+ .heading{gap:5px;margin-bottom:6px;}
+ .section{padding-block:10px;}
+ .network>.toolsLabel{font-size:9px;}
+ .outputIcon{width:21px;height:21px;}
+ .output{min-height:55px;}
+ .note{margin-top:4px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .controls{padding-block:5px;gap:3px 6px;}
+ .diagram{padding-block:3px;}
+ .heading{margin-bottom:4px;}
+ .status{margin-top:4px;}
+}

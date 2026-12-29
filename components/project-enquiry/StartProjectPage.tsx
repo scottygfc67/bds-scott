@@ -99,7 +99,7 @@ function StepHeader({ step, onPrevious, onNext }: { step: Step; onPrevious: () =
   );
 }
 
-function ProjectForm() {
+function ProjectForm({compact = false}: {compact?: boolean} = {}) {
   const [step, setStep] = useState<Step>(1);
   const [data, setData] = useState<ProjectEnquiry>(emptyProjectEnquiry);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -209,8 +209,8 @@ function ProjectForm() {
 
           {step === 3 && <>
             <div className={styles.practicalsGrid}>
-              <ChoiceGroup name="budget" legend="What level of investment are you considering?" options={budgetOptions} selected={data.budget} onSelect={(value) => update("budget", value)} />
-              <ChoiceGroup name="timeline" legend="When would you ideally like to get started?" options={timelineOptions} selected={data.timeline} onSelect={(value) => update("timeline", value)} />
+              <ChoiceGroup name="budget" legend="What level of investment are you considering?" options={budgetOptions} compact={compact} selected={data.budget} onSelect={(value) => update("budget", value)} />
+              <ChoiceGroup name="timeline" legend="When would you ideally like to get started?" options={timelineOptions} compact={compact} selected={data.timeline} onSelect={(value) => update("timeline", value)} />
             </div>
             {status === "error" && <div className={styles.submitError} role="alert">Something went wrong sending your project details. Please try again or email <a href={CONTACT_EMAIL_HREF}>{CONTACT_EMAIL}</a>.</div>}
             <div className={styles.formActions}><button type="button" className={styles.backButton} onClick={() => moveTo(2)}><ArrowLeft aria-hidden="true" /> Back</button><button type="submit" className={styles.primaryButton} disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send Project Details"} <ArrowRight aria-hidden="true" /></button></div>
@@ -221,7 +221,8 @@ function ProjectForm() {
   );
 }
 
-function ChoiceGroup({ name, legend, options, selected, onSelect }: { name: "budget" | "timeline"; legend: string; options: readonly string[]; selected: string; onSelect: (value: string) => void }) {
+function ChoiceGroup({ name, legend, options, selected, onSelect, compact = false }: { name: "budget" | "timeline"; legend: string; options: readonly string[]; selected: string; onSelect: (value: string) => void; compact?: boolean }) {
+  if (compact) return <div className={styles.field}><label htmlFor={name}>{legend}</label><select id={name} name={name} value={selected} onChange={event=>onSelect(event.target.value)}><option value="">Select an option (optional)</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select></div>;
   return <fieldset className={styles.choiceGroup}><legend>{legend}</legend><div>{options.map((option) => <label className={styles.compactChoice} key={option}><input type="radio" name={name} value={option} checked={selected === option} onChange={() => onSelect(option)} /><span>{option}</span><i aria-hidden="true">{selected === option && <Check />}</i></label>)}</div></fieldset>;
 }
 
@@ -247,14 +248,14 @@ export function ProjectContactSection({ homepage = false, showDiscovery = true }
         </div>
       </div>
     </section>}
-    <section id="project-form" className={styles.projectSection+" "+styles.enquiryBand} aria-labelledby="enquiry-heading">
+    <section id="project-form" className={styles.projectSection+" "+styles.enquiryBand+(homepage ? " "+styles.enquiryHome : "")} aria-labelledby="enquiry-heading">
       <div className={styles.projectShell+" "+styles.enquiryShell}>
         <div className={styles.enquiryIntro}>
           <div className={styles.bookingLabel}><MessageSquareText aria-hidden="true" /> PROJECT ENQUIRY</div>
           <h2 id="enquiry-heading">Prefer to write to us?</h2>
-          <p>Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required.</p>
+          <p>{homepage ? "Send your project details and we’ll get back to you directly." : "Send your project details using the form below. We’ll review your enquiry and get back to you directly. No call booking required."}</p>
         </div>
-        <div className={styles.enquiryOption}><ProjectForm /></div>
+        <div className={styles.enquiryOption}><ProjectForm compact={homepage} /></div>
       </div>
     </section>
   </>;

@@ -73,7 +73,7 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><StudioHero /><PortfolioShowcase /><StudioServices /><WebsiteAdminDemo neutral studio /><ConnectedWorkflow /><StudioProcess /><StudioCTA /><ProjectContactSection homepage showDiscovery={false} /></main><SiteFooter /></>;
+  return <><main data-studio-home><StudioHero /><PortfolioShowcase /><StudioServices /><WebsiteAdminDemo neutral studio /><ConnectedWorkflow /><StudioProcess /><StudioCTA /><ProjectContactSection homepage showDiscovery={false} /></main><SiteFooter /></>;
 }
 
 

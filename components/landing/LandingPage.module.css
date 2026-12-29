@@ -1236,3 +1236,35 @@
   .heroTitle { margin-bottom: clamp(26px, 4.2vh, 40px); }
   .heroHighlight { margin-top: .055em; top: 9px; }
 }
+
+/* Compact homepage footer, with the same links and contact options. */
+:global(main[data-studio-home]) + .footer .footerInner{padding-block:clamp(22px,3svh,45px);}
+:global(main[data-studio-home]) + .footer .footerDirectory{padding-block:clamp(15px,2.4svh,30px);gap:clamp(14px,2.4svh,30px);}
+:global(main[data-studio-home]) + .footer .footerWordmark{font-size:clamp(70px,min(22vw,27svh),360px);}
+@media(max-width:767px){
+ :global(main[data-studio-home]) + .footer .footerTop{margin-bottom:12px;gap:0;}
+ :global(main[data-studio-home]) + .footer .footerSignoff{font-size:clamp(22px,6vw,29px);}
+ :global(main[data-studio-home]) + .footer .footerDirectory{gap:13px;}
+ :global(main[data-studio-home]) + .footer .footerGroup h2{margin-bottom:8px;}
+ :global(main[data-studio-home]) + .footer .footerGroup ul{gap:5px;}
+ :global(main[data-studio-home]) + .footer .footerContactGroup{padding-top:11px;}
+ :global(main[data-studio-home]) + .footer .footerContactGroup p{margin-top:8px;}
+ :global(main[data-studio-home]) + .footer .footerBottom{padding-top:9px;gap:8px;}
+}
+@media(max-width:767px){
+ :global(main[data-studio-home]) + .footer .footerSignoff{font-size:clamp(20px,5.5vw,26px);letter-spacing:.03em;line-height:1.3;padding:0;margin-bottom:4px;}
+ :global(main[data-studio-home]) + .footer .footerTop{gap:4px;}
+ :global(main[data-studio-home]) + .footer .footerGroup a{font-size:12px;}
+ :global(main[data-studio-home]) + .footer .footerBottom{margin-top:9px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ :global(main[data-studio-home]) + .footer .footerInner{padding-block:16px;}
+ :global(main[data-studio-home]) + .footer .footerDirectory{gap:9px;padding-block:11px;}
+ :global(main[data-studio-home]) + .footer .footerBooking{padding:9px 13px;min-height:44px;}
+ :global(main[data-studio-home]) + .footer .footerWordmark{font-size:65px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ :global(main[data-studio-home]) + .footer .footerSignoff{font-size:19px;}
+ :global(main[data-studio-home]) + .footer .footerInner{padding-block:13px;}
+ :global(main[data-studio-home]) + .footer .footerBottom{margin-top:5px;}
+}

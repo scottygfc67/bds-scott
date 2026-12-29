@@ -123,7 +123,7 @@ export function ConnectedWorkflow() {
             <p className={styles.kicker}>Integrations &amp; automation</p>
             <h2 id={title}>Everything works together.</h2>
           </div>
-          <p className={styles.intro}>Your website, management system and everyday tools. Connected around the way your business works.</p>
+          <p className={styles.intro}>Connect your website, management system and tools.</p>
         </header>
 
         <div className={styles.board}>
@@ -204,7 +204,7 @@ export function ConnectedWorkflow() {
             </p>
           </div>
         </div>
-        <p className={styles.note}>Choose which tools to connect, then run the example. All actions are simulated.</p>
+        <p className={styles.note}>Choose connected tools and run the simulation.</p>
       </div>
     </section>
   );

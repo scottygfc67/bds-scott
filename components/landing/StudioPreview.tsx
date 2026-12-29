@@ -35,7 +35,7 @@ export function StudioHero() {
           <h1 id="studio-title">WEB DESIGN<br/>THAT DOES <span className={styles.highlight}>MORE</span></h1>
         </div>
         <div className={styles.heroActions}>
-          <p>We’re a Belfast web design and development agency building bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.</p>
+          <p>Belfast-based web design and development. Bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.</p>
           <div className={styles.buttonRow}>
             <DiscoveryCallLink className={`${styles.button} ${styles.primary}`}>Book a Call <ArrowUpRight size={20} aria-hidden="true"/></DiscoveryCallLink>
             <Link href={links.work} className={`${styles.button} ${styles.outline}`}>View Our Work <ArrowUpRight size={20} aria-hidden="true"/></Link>

@@ -331,3 +331,49 @@
  .discoveryShell .contactHeading,.enquiryShell .enquiryIntro h2{font-size:clamp(36px,3.7vw,56px);line-height:1.1;}
  .enquiryShell .formPanel{width:100%;max-width:880px;justify-self:end;}
 }
+
+/* Fit the homepage enquiry's current step in a single view where possible.
+   The standalone enquiry page keeps its existing spacious layout. */
+.enquiryHome .enquiryShell{padding-block:clamp(18px,3svh,44px);gap:clamp(12px,3vw,40px);}
+.enquiryHome .enquiryIntro{gap:6px;}
+.enquiryHome .formPanel{padding:clamp(12px,2svh,22px);}
+.enquiryHome .stepHeader{padding-bottom:12px;}
+.enquiryHome .stepHeader>p{margin:6px 0 10px;}
+.enquiryHome .detailsGrid{gap:10px;}
+.enquiryHome .field label{margin-bottom:4px;}
+.enquiryHome .field input{height:44px;padding-inline:9px;}
+.enquiryHome .field textarea{min-height:86px;padding:8px;}
+.enquiryHome .projectGrid{gap:5px;margin-bottom:10px;}
+.enquiryHome .projectOption{min-height:44px;padding:6px 8px;}
+.enquiryHome .practicalsGrid{gap:10px;}
+@media(max-width:767px){
+ .enquiryHome .enquiryIntro h2{font-size:clamp(28px,7.5vw,36px);}
+ .enquiryHome .enquiryIntro p{font-size:13px;line-height:1.4;}
+ .enquiryHome .detailsGrid{grid-template-columns:1fr;}
+ .enquiryHome .field label{font-size:12px;}
+ .enquiryHome .stepHeader>p{max-width:none;font-size:12px;}
+ .enquiryHome .projectGrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .enquiryHome .projectOption{gap:6px;font-size:11px;}
+ .enquiryHome .projectOption svg{width:16px;height:16px;flex:none;}
+ .enquiryHome .practicalsGrid{grid-template-columns:1fr;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .enquiryHome .enquiryShell{padding-block:14px;gap:9px;}
+ .enquiryHome .formPanel{padding:9px;}
+ .enquiryHome .detailsGrid{gap:6px;}
+ .enquiryHome .field input{height:40px;}
+}
+.enquiryHome .field select{width:100%;min-height:44px;border:1px solid #18181838;background:var(--paper-bright);border-radius:5px;padding:9px;color:var(--ink);font:inherit;font-size:16px;}
+.enquiryHome .formActions{margin-top:12px;padding-top:10px;}
+.enquiryHome .projectOption>span{padding-right:17px;font-size:11px;}
+.enquiryHome .projectOption i{right:5px;width:14px;height:14px;}
+@media(max-width:767px){
+ .enquiryHome .detailsGrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .enquiryHome .detailsGrid>.field:nth-child(-n+2){grid-column:1/-1;}
+ .enquiryHome .detailsGrid>.field:nth-child(n+3){display:flex;flex-direction:column;justify-content:flex-end;}
+ .enquiryHome .stepTopline{gap:8px;}
+ .enquiryHome .stepHeader{padding-bottom:8px;}
+ .enquiryHome .stepHeader>p{margin-block:5px 7px;}
+ .enquiryHome .field input{min-width:0;}
+ .enquiryHome .fullButton{margin-top:0;}
+}

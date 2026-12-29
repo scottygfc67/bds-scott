@@ -180,3 +180,100 @@
  .actionWell .button{font-size:14px;min-height:46px;padding-inline:13px;}
 }
 @media(max-width:350px){.heroStatement h1{font-size:37px;}.hero .kicker{font-size:9px;}.heroActions .button{padding-inline:8px;}.serviceRow button{font-size:19px;}.ctaPanel{padding-inline:14px;}.actionWell{padding-inline:9px;}}
+
+/* Screen-sized composition: natural height, never scroll locking or clipping. */
+.hero{padding-bottom:clamp(18px,3svh,34px);}
+.header{padding-block:clamp(13px,2.3svh,23px);}
+.heroIntro{margin-block:clamp(20px,3.5svh,45px) clamp(18px,2.8svh,32px);}
+.heroStatement h1{font-size:clamp(42px,min(5.3vw,10svh),92px);}
+.heroActions p{margin-bottom:16px;}
+.heroScene{height:clamp(230px,44svh,465px);}
+.services,.process{padding-block:clamp(23px,4svh,55px);}
+.sectionHeading{margin-bottom:clamp(16px,3svh,30px);}
+.sectionHeading h2{font-size:clamp(34px,min(4.5vw,8.3svh),68px);}
+.serviceVisual{width:100%;max-width:calc(min(100%, 53svh * 1.58));justify-self:center;}
+.serviceImage{aspect-ratio:1.58;}
+.serviceRow{min-height:clamp(56px,9svh,88px);}
+.serviceCopy{min-height:0;margin-top:16px;}
+.stageButton{min-height:clamp(75px,12svh,112px);}
+.stepPanel{padding:clamp(17px,3svh,35px);}
+.ctaSection{padding-bottom:clamp(22px,3svh,42px);}
+@media(max-width:900px){
+ .heroStatement h1{font-size:clamp(40px,min(8.3vw,7.8svh),68px);}
+ .heroScene{height:auto;--photo-height:clamp(115px,27svh,300px);}
+ .heroPhoto{aspect-ratio:auto;height:var(--photo-height);}
+ .sceneArrow{top:calc(var(--photo-height) - 40px);}
+ .heroIntro{gap:15px;}
+ .proofRail{padding-top:13px;}
+ .sectionHeading{gap:8px;margin-bottom:14px;}
+ .sectionHeading>div:last-child p{margin-bottom:5px;}
+ .servicesLayout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:15px;}
+ .serviceVisual{max-width:none;}
+ .serviceRow{min-height:58px;}
+ .serviceRow button{font-size:clamp(20px,3vw,27px);}
+ .serviceCopy{margin-top:11px;margin-bottom:0;}
+}
+@media(max-width:600px){
+ .hero{padding-bottom:13px;}
+ .header{padding-block:12px 9px;}
+ .wordmark{width:138px;}
+ .heroIntro{gap:11px;margin-block:17px 13px;}
+ .hero .kicker{margin-bottom:8px;}
+ .heroStatement h1{font-size:clamp(33px,min(10vw,6.6svh),49px);}
+ .highlight{margin-top:4px;}
+ .heroActions p{font-size:14px;line-height:1.43;margin-bottom:12px;}
+ .heroActions .button{min-height:44px;}
+ .heroScene{--photo-height:clamp(100px,23svh,176px);}
+ .sceneArrow{top:calc(var(--photo-height) - 34px);}
+ .proofRail{padding-top:11px;gap:7px;}
+ .services,.process{padding-block:clamp(17px,3svh,27px);}
+ .sectionHeading h2,.ctaCopy h2{font-size:clamp(30px,min(9vw,5.6svh),40px);}
+ .sectionHeading .kicker{font-size:10px;margin-bottom:7px;}
+ .sectionHeading>div:last-child p{font-size:14px;line-height:1.35;}
+ .services .sectionHeading .textLink{min-height:36px;}
+ .servicesLayout{grid-template-columns:1fr;gap:9px;}
+ .serviceRow{grid-template-columns:minmax(0,1fr) 40px;min-height:44px;}
+ .serviceRow button{font-size:clamp(18px,5vw,23px);padding-block:8px;}
+ .serviceCopy{font-size:13px;line-height:1.35;margin-top:9px;}
+ .serviceCopy .serviceCaption{font-size:14px;}
+ .serviceCopy p{margin-bottom:3px;}
+ .serviceVisual{padding:6px 6px 0;}
+ .serviceImage{aspect-ratio:auto;height:clamp(104px,23svh,195px);}
+ .visualLink{min-height:40px;}
+ .process .timing{font-size:12px!important;margin:7px 0 0!important;}
+ .stageButton{min-height:54px;gap:5px;padding:7px 3px;}
+ .stepPanel{padding:12px;margin-top:6px;}
+ .stepDetails{gap:9px;}
+ .stepDetails h3{margin-bottom:5px;font-size:20px;}
+ .stepDetails p{font-size:13px;line-height:1.42;}
+ .deliverables{padding:9px 11px;}
+ .deliverables h4{margin-bottom:6px;}
+ .deliverables ul{gap:5px;}
+ .deliverables li{font-size:12px;line-height:1.3;gap:7px;}
+ .deliverables li svg{width:15px;height:15px;}
+ .process .textLink{margin-top:5px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .heroStatement h1{font-size:33px;}
+ .heroScene{--photo-height:100px;}
+ .heroActions p{font-size:13px;}
+ .heroIntro{margin-block:13px 10px;gap:10px;}
+ .proofRail strong{font-size:10.5px;}
+ .proofRail small{font-size:9px;}
+ .sectionHeading h2{font-size:30px;}
+ .services .sectionHeading>div:last-child p{font-size:13px;}
+ .services .sectionHeading{margin-bottom:8px;}
+ .serviceImage{height:105px;}
+ .serviceCopy{font-size:12px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .services,.process{padding-block:12px;}
+ .sectionHeading{gap:5px;}
+ .services .sectionHeading .textLink{min-height:30px;}
+ .serviceImage{height:98px;}
+ .process .timing{margin-top:4px!important;}
+ .stepDetails p{font-size:12px;}
+ .deliverables{padding:7px 9px;}
+ .deliverables ul{gap:4px;}
+ .process .textLink{min-height:36px;margin-top:2px;}
+}
