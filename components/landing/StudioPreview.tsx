@@ -22,7 +22,7 @@ export function StudioHero() {
     <div className={styles.frame}>
       <header className={styles.header}>
         <Link href="/" aria-label="Briggs Digital Solutions — home" className={styles.wordmark}>
-          <Image src="/briggs-wordmark-light.png" alt="Briggs Digital Solutions" width={1436} height={396} sizes="(max-width: 900px) 155px, 200px" preload />
+          <Image src="/briggs-wordmark-dark.png" alt="Briggs Digital Solutions" width={1436} height={396} sizes="(max-width: 900px) 155px, 185px" preload />
         </Link>
         <nav className={styles.navRail} aria-label="Primary"><SiteNavigation /></nav>
         <DiscoveryCallLink className={`${styles.button} ${styles.primary} ${styles.headerCta}`}>Book a Call <ArrowUpRight size={19} aria-hidden="true" /></DiscoveryCallLink>
@@ -35,7 +35,7 @@ export function StudioHero() {
           <h1 id="studio-title">WEB DESIGN<br/>THAT DOES <span className={styles.highlight}>MORE</span></h1>
         </div>
         <div className={styles.heroActions}>
-          <p>Belfast-based web design and development. Bespoke websites, custom software and management systems for businesses across Northern Ireland, the UK and Ireland.</p>
+          <p>Bespoke websites, custom software and management systems built around your business.</p>
           <div className={styles.buttonRow}>
             <DiscoveryCallLink className={`${styles.button} ${styles.primary}`}>Book a Call <ArrowUpRight size={20} aria-hidden="true"/></DiscoveryCallLink>
             <Link href={links.work} className={`${styles.button} ${styles.outline}`}>View Our Work <ArrowUpRight size={20} aria-hidden="true"/></Link>
@@ -58,7 +58,7 @@ export function StudioHero() {
           </defs>
         </svg>
         <div className={styles.heroPhoto}>
-          <Image src="/hero.png" alt="Belfast skyline and Harland and Wolff cranes at dusk" fill preload sizes="(max-width: 900px) 94vw, 94vw" />
+          <Image src="/hero.png" alt="Belfast skyline and Harland and Wolff cranes at dusk" fill preload sizes="(max-width: 900px) 94vw, (max-width: 1400px) 90vw, 1280px" />
         </div>
         <a href="#work" aria-label="Scroll to selected work" className={styles.sceneArrow}><ArrowDown size={22} aria-hidden="true"/></a>
         <div className={styles.proofRail}>

@@ -277,3 +277,87 @@
  .deliverables ul{gap:4px;}
  .process .textLink{min-height:36px;margin-top:2px;}
 }
+
+/* Bright editorial hero: reduce the text footprint, preserve the landscape.
+   A narrower frame at shorter desktop heights avoids an ultra-wide crop. */
+.hero {
+  color:var(--brand-charcoal);
+  background:#fff;
+  border-bottom:1px solid #18181812;
+  padding-bottom:clamp(18px,2.6svh,28px);
+}
+.hero>.frame{max-width:1400px;}
+.hero .header{border-bottom-color:#18181816;padding-block:clamp(12px,1.9svh,20px);}
+.hero .wordmark{width:clamp(153px,13vw,185px);}
+.hero .navRail{font-size:14px;}
+.hero .navRail>div>a:hover,.hero .navRail>div>div>button:hover,.hero .navRail>div>div>button[aria-expanded=true]{
+  background:#6433c710;color:var(--brand-violet);
+}
+.hero .header>button{color:var(--brand-charcoal);background:#fff;border-color:#1818182d;}
+.hero .headerCta{font-size:13px;min-height:42px;}
+.hero .heroIntro{
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  align-items:end;gap:clamp(24px,4vw,56px);
+  margin-block:clamp(19px,3svh,33px) clamp(18px,2.7svh,27px);
+}
+.hero .kicker{color:#55534f;font-size:10px;letter-spacing:.09em;margin-bottom:9px;}
+.hero .locationDot{background:var(--brand-violet);width:7px;height:7px;}
+.hero .heroStatement h1{font-size:clamp(42px,min(4.35vw,8.5svh),69px);line-height:1.065;letter-spacing:-.055em;}
+.hero .highlight{color:white;padding:.065em .12em .075em;}
+.hero .heroActions p{font-size:clamp(14px,1.04vw,16px);line-height:1.5;color:#51514d;max-width:45ch;margin-bottom:13px;}
+.hero .heroActions .button{min-height:46px;padding:10px 17px;font-size:14px;gap:10px;}
+.hero .outline{color:var(--brand-charcoal);border-color:#18181846;background:#fff;}
+.hero .outline:hover{background:var(--brand-violet);border-color:var(--brand-violet);color:white;}
+.hero .heroScene{height:clamp(245px,min(calc(78svh - 140px),35vw),530px);}
+.hero .heroPhoto img{object-fit:cover;object-position:center 57%;filter:none;}
+.hero .proofRail{height:22%;padding-left:14px;}
+.hero .proofRail>div{border-color:#18181825;}
+.hero .proofRail strong{font-size:clamp(12px,1.05vw,15px);line-height:1.25;}
+.hero .proofRail small{font-size:11px;color:#5d5d58;}
+.hero .sceneArrow{width:44px;height:44px;background:white;box-shadow:0 3px 12px #18181822;}
+.hero :focus-visible{outline-color:var(--brand-violet);}
+@media(min-width:901px) and (max-height:780px){
+ .hero>.frame{max-width:clamp(980px,175svh,1400px);}
+ .hero .heroPhoto{border-radius:22px;}
+}
+@media(min-width:901px) and (max-width:1150px){
+ .hero .navRail{font-size:13px;}
+ .hero .headerCta{padding-inline:11px;}
+ .hero .heroIntro{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;}
+ .hero .heroActions .button{font-size:13px;padding-inline:11px;}
+}
+@media(max-width:900px){
+ .hero .wordmark{width:150px;}
+ .hero .heroIntro{grid-template-columns:1fr;gap:13px;}
+ .hero .heroStatement h1{font-size:clamp(38px,min(7.8vw,7.3svh),62px);}
+ .hero .heroScene{height:auto;--photo-height:clamp(165px,min(46vw,36svh),325px);}
+ .hero .heroPhoto{height:var(--photo-height);aspect-ratio:auto;}
+ .hero .sceneArrow{top:calc(var(--photo-height) - 38px);width:38px;height:38px;}
+ .hero .proofRail{height:auto;padding:11px 0 0;}
+ .hero .proofRail strong{font-size:12px;}
+ .hero .proofRail small{font-size:10px;}
+}
+@media(max-width:600px){
+ .hero{padding-bottom:15px;}
+ .hero .header{padding-block:12px 10px;}
+ .hero .wordmark{width:140px;}
+ .hero .heroIntro{margin-block:15px 12px;gap:10px;}
+ .hero .kicker{font-size:9px;letter-spacing:.045em;margin-bottom:8px;}
+ .hero .heroStatement h1{font-size:clamp(32px,min(9.5vw,6.7svh),47px);line-height:1.05;}
+ .hero .highlight{margin-top:4px;}
+ .hero .heroActions p{font-size:14px;line-height:1.42;margin-bottom:11px;}
+ .hero .heroActions .button{min-height:44px;font-size:12px;padding-inline:10px;gap:6px;}
+ .hero .heroScene{--photo-height:clamp(135px,calc((100vw - 2 * var(--frame-gutter)) / 1.85),215px);}
+ .hero .heroPhoto img{object-position:center 56%;}
+ .hero .sceneArrow{top:calc(var(--photo-height) - 34px);width:34px;height:34px;}
+ .hero .proofRail strong{font-size:11px;}
+ .hero .proofRail small{font-size:10px;}
+}
+@media(max-width:370px) and (max-height:620px){
+ .hero .heroStatement h1{font-size:31px;}
+ .hero .heroActions p{font-size:13px;}
+ .hero .heroIntro{margin-block:13px 10px;gap:9px;}
+ .hero .heroScene{--photo-height:135px;}
+ .hero .proofRail strong{font-size:10.5px;}
+ .hero .proofRail small{font-size:9px;}
+}
