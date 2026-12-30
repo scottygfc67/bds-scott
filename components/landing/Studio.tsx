@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShoppingBag, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { featuredProject, otherProjects, caseStudyPath } from "@/lib/portfolio";
 import { offers } from "@/lib/offers";
 import s from "./Studio.module.css";
@@ -48,11 +48,7 @@ export function ServiceArt({index}:{index:number}){
   return <div className={s.art} data-art={index} aria-hidden="true">
     {index===0?<Image src={featuredProject.desktopImage} width={1440} height={900} alt="" sizes="40vw"/>:
     index===1?<Image src="/briggs-wordmark-light.png" alt="" width={1436} height={396} sizes="30vw"/>:
-    <div className={s.shop}>
-      <div className={s.product}>B<span>.</span></div>
-      {index===3&&<Play fill="white" className={s.play}/>}
-      <div><ShoppingBag size={17}/>{index===2?"Add to bag":"Shop now"}</div>
-    </div>}
+    <Image src={index===2?"/service-ecommerce.webp":"/service-tiktok.webp"} width={1080} height={1080} alt="" sizes="(max-width:760px) 90vw, 40vw"/>}
   </div>
 }
 
@@ -70,6 +66,7 @@ export function StudioServices(){
         <div>{offers.map((o,i)=><Link key={o.href} href={o.href} className={s.row}
           data-current={active===i} onFocus={()=>setActive(i)}
           onPointerEnter={e=>{if(e.pointerType==="mouse")setActive(i)}}>
+          <ServiceArt index={i}/>
           <div><h3>{o.name}</h3><p>{o.detail}</p></div><ArrowUpRight aria-hidden="true"/>
         </Link>)}</div>
       </div>
