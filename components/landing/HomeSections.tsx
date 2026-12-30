@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock3, Video, MapPin } from "lucide-react";
-import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
+import { ArrowUpRight, MessagesSquare, ClipboardList, PanelsTopLeft, Rocket, Clock3, Video } from "lucide-react";
+import { DISCOVERY_CALL_URL } from "@/lib/site";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 import { portfolioProjects, caseStudyPath } from "@/lib/portfolio";
 import s from "./HomeSections.module.css";
 
@@ -32,44 +36,59 @@ export function WhyBriggs() {
 }
 
 const stages = [
-  ["Discovery","Tell us what your customers need and what takes up your time."],
-  ["Project plan","We agree the scope, cost and launch date before work starts."],
-  ["Design & build","Review a working preview and give feedback directly to the team."],
-  ["Launch & handover","We run final checks, go live and show you how to make updates."],
+  {id:"discovery", Icon:MessagesSquare, title:"Discovery", copy:"We talk through your goals and what your customers need."},
+  {id:"plan", Icon:ClipboardList, title:"Project plan", copy:"We agree the scope, cost and launch date before work starts."},
+  {id:"design", Icon:PanelsTopLeft, title:"Design & build", copy:"Review a working preview and give feedback directly to the team."},
+  {id:"launch", Icon:Rocket, title:"Launch & handover", copy:"We run final checks, go live and show you how to make updates."},
 ];
 
 export function ProjectTimeline(){
+  const rail = useRef<HTMLOListElement>(null);
+  const reduced = useReducedMotion();
+  const {scrollYProgress} = useScroll({target:rail,offset:["start 78%","end 70%"]});
   return <section className={s.process} id="how-we-work" aria-labelledby="timeline-heading">
     <div className={s.frame}>
       <h2 id="timeline-heading">How we work<span>.</span></h2>
-      <ol className={s.track}>
-        {stages.map(([title,copy],i)=><li key={title}>
-          <span className={s.node} aria-hidden="true">0{i+1}</span>
-          <div><h3>{title}</h3><p>{copy}</p></div>
+      <ol className={s.track} ref={rail}>
+        {stages.map(({id,Icon,title,copy},index)=><li key={id}>
+          {index===0 && <span aria-hidden="true" className={s.line}>
+            <motion.span style={{scaleY:reduced?1:scrollYProgress}}/>
+          </span>}
+          <span className={s.node} aria-hidden="true"><Icon strokeWidth={1.65}/></span>
+          <div className={s.copy}><h3>{title}</h3><p>{copy}</p></div>
+          <div className={s.photo}><div><Image src={"/process-"+id+".webp"} alt="" fill sizes="(max-width:760px) 28vw, 320px"/></div></div>
         </li>)}
       </ol>
     </div>
   </section>;
 }
 
+const calendar = new URL(DISCOVERY_CALL_URL);
+calendar.searchParams.set("hide_event_type_details","1");
+calendar.searchParams.set("primary_color","6433c7");
+calendar.searchParams.set("text_color","181818");
+
 export function BookCall(){
   return <section id="project-form" className={s.booking} aria-labelledby="call-heading">
     <div className={s.frame}>
-      <div className={s.city}>
-        <Image src="/hero.png" alt="" fill sizes="(max-width:760px) 95vw, 44vw"/>
-        <span><MapPin size={17} aria-hidden="true"/> Belfast, Northern Ireland</span>
+      <div className={s.host}>
+        <Image src="/booking-studio.webp" alt="" fill sizes="(max-width:760px) 100vw, 42vw"/>
+        <div><strong>Scott Briggs</strong><span>Briggs Digital Solutions</span></div>
       </div>
       <div className={s.schedule}>
-        <h2 id="call-heading">Book a call<span>.</span></h2>
-        <p>Talk through your idea with Scott Briggs and work out what to build first.</p>
-        <div className={s.event}>
-          <CalendarDays aria-hidden="true"/>
-          <div><h3>Discovery call</h3>
-            <div className={s.meta}><Clock3 size={16}/> 30 minutes <Video size={17}/> Video call</div>
-          </div>
+        <div className={s.intro}>
+          <h2 id="call-heading">Book a call<span>.</span></h2>
+          <p>Pick a time to talk through your project with Scott.</p>
+          <p className={s.compact}>Scott Briggs · 30-minute video call</p>
         </div>
-        <DiscoveryCallLink className={s.book}>Choose a time <ArrowUpRight/></DiscoveryCallLink>
-        <Link className={s.enquire} href="/start-a-project#project-form">Send an enquiry instead <ArrowUpRight size={17}/></Link>
+        <div className={s.cardShell}>
+          <div className={s.meta}><Clock3 size={16}/> 30 minutes <Video size={18}/> Video call</div>
+          <iframe loading="lazy" title="Select a date and time for a discovery call with Scott Briggs" src={calendar.href} referrerPolicy="strict-origin-when-cross-origin"/>
+        </div>
+        <div className={s.options}>
+          <Link href="/start-a-project#project-form">Send an enquiry</Link>
+          <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Open Calendly <ArrowUpRight size={15}/></a>
+        </div>
       </div>
     </div>
   </section>;

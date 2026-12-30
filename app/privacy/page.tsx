@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         </ul>
         <p>Business name, existing website, investment range and timeline may be left blank. If you email Briggs directly, Briggs receives the information you include in that correspondence.</p>
         <h3>Discovery call bookings</h3>
-        <p>When you open our booking calendar, an embedded scheduling page provided by Calendly loads. If you book a call, Calendly collects the details you provide, such as your name, email address and selected appointment time, and makes the booking details available to Briggs. We use these to arrange and conduct your requested call and communicate about your project. Read <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer">Calendly’s privacy notice</a> for information about its processing.</p>
+        <p>Our homepage includes a Calendly scheduling page that loads automatically as you approach the booking section. Our booking buttons also open Calendly. If you book a call, Calendly collects the details you provide, such as your name, email address and selected appointment time, and makes the booking details available to Briggs. We use these to arrange and conduct your requested call and communicate about your project. Read <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer">Calendly’s privacy notice</a> for information about its processing.</p>
         <h3>Technical information</h3>
         <p>The website is hosted by Vercel. Like other hosting platforms, Vercel processes technical request information needed to deliver and protect the website. This may include an IP address, request time, requested page, browser or device information, response status and error or security logs. The Briggs application does not add visitor analytics or behavioural tracking.</p>
       </LegalSection>
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
         <p>Personal information is not sold. It is available to Briggs and may be processed by service infrastructure needed to run the website and deliver the enquiry:</p>
         <ul>
           <li><strong>Vercel</strong>, which hosts the website and executes the server-side enquiry route;</li>
-          <li><strong>Calendly</strong>, which provides discovery call scheduling when you open the calendar; and</li>
+          <li><strong>Calendly</strong>, which provides our embedded discovery call calendar; and</li>
           <li><strong>Briggs-controlled Postal and business email infrastructure</strong>, which sends and receives the enquiry notification.</li>
         </ul>
         <p>Information may also be disclosed where required by law or where reasonably necessary to establish, exercise or defend legal rights. The public repository does not identify a separate CRM, enquiry database or marketing processor.</p>
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="cookies" title="Cookies, storage and analytics">
-        <p>The Briggs website application does not set its own analytics or advertising cookies or use Google Analytics. The Calendly booking calendar is loaded only when you choose to open it, not when you first visit the page. Calendly may process technical information and use cookies or similar technologies as described in its privacy information. Its own cookie controls are not hidden.</p>
+        <p>The Briggs website application does not set its own analytics or advertising cookies or use Google Analytics. Your browser may contact Calendly on the homepage before you select a date or click a booking button. Calendly may process technical information and use cookies or similar technologies as described in its privacy information. Its own cookie controls are not hidden.</p>
         <p>You can use our project enquiry form instead of Calendly. Infrastructure used to deliver or protect the website may process ordinary request data as described above. We will review consent controls if non-essential storage or tracking is added to the Briggs website.</p>
       </LegalSection>
 
