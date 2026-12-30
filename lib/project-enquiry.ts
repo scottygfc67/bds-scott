@@ -4,6 +4,9 @@ export const projectTypes = [
   "Website + management system",
   "Bookings / payments / online functionality",
   "Integrations / automation",
+  "Branding",
+  "Ecommerce",
+  "TikTok Shop",
   "Something more custom",
   "I’m not sure yet",
 ] as const;

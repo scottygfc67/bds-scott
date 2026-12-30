@@ -162,3 +162,17 @@
 .compactCase .narrative.darkBand { padding-block:clamp(24px,3.2vw,44px); margin-bottom:0; }
 
 .button{background:var(--cta-bg);color:var(--cta-ink);}.button:hover{background:var(--cta-hover);color:var(--cta-ink);}
+
+.compactCase .detailHero{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);margin-block:clamp(40px,6vw,96px)}
+.featureRow{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:clamp(32px,6vw,102px);padding-block:clamp(52px,7vw,118px);border-top:1px solid #2222}
+.featureRow h2{font-size:clamp(32px,3.8vw,64px);line-height:1.05;letter-spacing:-.05em;font-weight:600;margin:0 0 20px}
+.featureRow p:not(.caseLabel),.moreScreens p{font-size:clamp(16px,1.25vw,20px);line-height:1.6;max-width:58ch}
+.featureRow li{padding:16px 0;border-top:1px solid #2223}
+.featureRow h3,.moreScreens h3{font-size:20px;font-weight:600}
+.featureRow a,.moreScreens a{display:block;min-width:0;font-weight:550;font-size:15px}
+.featureRow a img,.moreScreens img{width:100%;height:auto;border-radius:10px;margin-bottom:16px;box-shadow:0 14px 40px #15151513}
+.featureRow svg,.moreScreens svg{display:inline}
+.moreScreens{border-block:1px solid #2223;padding:24px 0}
+.moreScreens summary{cursor:pointer;font-size:clamp(18px,2vw,28px);font-weight:600}
+.moreScreens a{max-width:1080px;margin:52px auto}
+@media(max-width:900px){.compactCase .detailHero,.featureRow{grid-template-columns:minmax(0,1fr)}}

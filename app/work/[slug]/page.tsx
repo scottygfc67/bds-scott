@@ -23,6 +23,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = portfolioProjects.find(item => item.caseSlug === slug);
   if (!project) notFound();
   const admin = publishedAdminScreens(project);
+  const primary = admin.find(screen=>screen.output==="lustra-admin-treatments.jpg") ?? admin[0];
   const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{ "@type":"ListItem",position:1,name:"Home",item:absoluteUrl("/") },{ "@type":"ListItem",position:2,name:"Our Work",item:absoluteUrl("/work") },{ "@type":"ListItem",position:3,name:project.name,item:absoluteUrl(caseStudyPath(project)) }]};
   return <>
     <div className={styles.canvas}>
@@ -46,18 +47,47 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </div>
         </div>
-        <div className={styles.projectFacts}><div><span>Sector & location</span><strong>{project.category}</strong></div><div><span>Delivered</span><strong>{project.year}</strong></div><div><span>Solution</span><strong>Website + custom management system</strong></div></div>
-          <div className={styles.narrative+" "+styles.darkBand}>
-            <section><h2>The brief.</h2><p>{project.brief}</p></section>
-            <section><h2>Our approach.</h2><p>{project.approach}</p></section>
-            <section><h2>The public experience.</h2><p>{project.publicExperience}</p></section>
+        <section className={styles.featureRow}>
+          <div>
+            <p className={styles.caseLabel}>The brief</p>
+            <h2>What the site needed to do.</h2>
+            <p>{project.brief}</p>
           </div>
-        <section className={styles.detailSection}>
-          <p className={styles.caseLabel}>Behind the website</p><h2>The custom management system.</h2><p>{project.caseStudy.intro}</p>
-          {admin.length>0 && <div className={styles.adminShowcase}><span className={styles.visualLabel}>Inside the system / Actual admin screens</span><div className={styles.adminGrid}>{admin.map(screen=><a key={screen.id} href={`/work/${screen.output}`} target="_blank" rel="noopener noreferrer" className={styles.adminScreen} data-device-frame="admin" aria-label={`View full-size ${project.name} ${screen.label}`}><div className={styles.browser} aria-hidden="true"><i/><i/><i/></div><div className={styles.screen}><Image src={`/work/${screen.output}`} alt={`${project.name} ${screen.label} admin interface`} fill sizes="(max-width:767px) 90vw, 45vw"/></div><span>{screen.label}</span></a>)}</div></div>}
-          <div className={styles.modules}>{project.caseStudy.modules.map(module=><div key={module.title}><h3>{module.title}</h3><p>{module.body}</p></div>)}</div>
+          <div>
+            <p className={styles.caseLabel}>Public website</p>
+            <h2>For visitors.</h2>
+            <p>{project.publicExperience}</p>
+          </div>
         </section>
-        <section className={styles.detailSection+" "+styles.darkBand}><p className={styles.caseLabel}>Day-to-day operations</p><h2>How it works in practice.</h2><p>{project.example}</p><ol className={styles.workflow}>{project.caseStudy.workflow.map((step,i)=><li key={step.title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol></section>
+        <section className={styles.featureRow+" "+styles.darkBand}>
+          <div>
+            <p className={styles.caseLabel}>Behind the website</p>
+            <h2>The management system.</h2>
+            <p>{project.caseStudy.intro}</p>
+          </div>
+          {primary ? <a href={"/work/"+primary.output} target="_blank" rel="noopener noreferrer" data-device-frame="admin">
+            <Image src={"/work/"+primary.output} width={1440} height={900} sizes="(max-width:850px) 92vw, 55vw" alt={project.name+" "+primary.label}/>
+            {primary.label} <ArrowUpRight size={18}/>
+          </a> : <p>{project.approach}</p>}
+        </section>
+        <section className={styles.featureRow}>
+          <div><p className={styles.caseLabel}>From dashboard to website</p>
+            <h2>How it works in practice.</h2>
+            <p>{project.example}</p>
+          </div>
+          {project.secondaryImage ? <a href={project.secondaryImage} target="_blank" rel="noopener noreferrer">
+            <Image src={project.secondaryImage} width={1440} height={900} sizes="(max-width:850px) 92vw, 55vw" alt={project.name+" public treatment listings"}/>
+            View the treatment directory <ArrowUpRight size={18}/>
+          </a> : <ol>{project.caseStudy.workflow.map(step=><li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>}
+        </section>
+        <details className={styles.moreScreens}>
+          <summary>Explore all features{admin.length>1?" and screenshots":""}</summary>
+          <div className={styles.modules}>{project.caseStudy.modules.map(module=><div key={module.title}><h3>{module.title}</h3><p>{module.body}</p></div>)}</div>
+          {admin.filter(screen=>screen!==primary).map(screen=><a key={screen.id} href={"/work/"+screen.output} target="_blank" rel="noopener noreferrer" data-device-frame="admin">
+            <Image src={"/work/"+screen.output} width={1440} height={900} sizes="(max-width:850px) 92vw, 75vw" alt={project.name+" "+screen.label}/>
+            {screen.label} <ArrowUpRight size={18}/>
+          </a>)}
+        </details>
         <div className={styles.outcomeGrid}>
         <section className={styles.detailSection}><p className={styles.caseLabel}>Connected technology</p><h2>Integrations & infrastructure.</h2><p>{project.integrations}</p></section>
         <section className={styles.detailSection}><p className={styles.caseLabel}>Business value</p><h2>What this means for the business.</h2><p>{project.outcome}</p><p>{project.caseStudy.benefit}</p></section>

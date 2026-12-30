@@ -18,6 +18,7 @@ import {
   Mail,
   MapPin,
   Monitor,
+  Palette, ShoppingBag, Video,
   PanelsTopLeft,
   Shapes,
   X,
@@ -38,7 +39,7 @@ import styles from "./StartProjectPage.module.css";
 type Step = 1 | 2 | 3;
 type FieldErrors = Partial<Record<keyof ProjectEnquiry, string>>;
 
-const typeIcons = [Monitor, PanelsTopLeft, Database, CreditCard, Zap, Shapes, CircleHelp];
+const typeIcons = [Monitor, PanelsTopLeft, Database, CreditCard, Zap, Palette, ShoppingBag, Video, Shapes, CircleHelp];
 
 const faqs = [
   { question: "Do I need a fully defined brief?", answer: "No. An idea, problem or goal is enough to start. We can work through the structure, functionality and technical requirements with you before anything moves into development." },

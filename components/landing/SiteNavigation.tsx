@@ -4,8 +4,10 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./SiteNavigation.module.css";
 
+import { offers } from "@/lib/offers";
+
 const groups = [
-  { label:"Services", links:[["What we build","/what-we-build"],["Website design","/small-business-web-design"],["E-commerce","/ecommerce-web-design"],["Custom software","/bespoke-software-development"],["How we work","/how-we-work"]] },
+  { label:"Services", links:[["What we build","/what-we-build"],...offers.map(o=>[o.name,o.href]),["Custom software","/bespoke-software-development"],["How we work","/how-we-work"]] },
   { label:"Industries", links:[["Explore all industries","/industries"],["Trades","/industries/tradesmen"],["Construction","/industries/construction"],["Aesthetic clinics","/industries/aesthetics"]] },
   { label:"Resources", links:[["All resources","/resources"],["Business grants","/business-grants"]] },
 ] as const;
