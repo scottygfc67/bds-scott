@@ -2,35 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessagesSquare, ClipboardList, PanelsTopLeft, Rocket, Clock3, Video } from "lucide-react";
+import { ArrowUpRight, FileCheck2, Workflow, SlidersHorizontal, MessagesSquare, ClipboardList, PanelsTopLeft, Rocket, Clock3, Video } from "lucide-react";
 import { DISCOVERY_CALL_URL } from "@/lib/site";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
-import { portfolioProjects, caseStudyPath } from "@/lib/portfolio";
 import s from "./HomeSections.module.css";
 
-const examples = [
-  {slug:"arbworx", title:"Built around your work", body:"ArbWorx turns signed applications into course registers.", image:"/work/arbworx-admin-courses.jpg"},
-  {slug:"lustra", title:"Changes you control", body:"Lustra updates prices on the website from one dashboard.", image:"/work/lustra-treatments.jpg"},
-  {slug:"dbm", title:"Less repeat admin", body:"David schedules a run of gigs at once and can edit any date.", image:"/work/dbm-desktop.jpg"},
+const reasons = [
+  {Icon: FileCheck2, title: "Know what you’re paying for", body: "We agree the features, cost and launch date with you before work starts."},
+  {Icon: Workflow, title: "Enter details once", body: "We can connect your forms, bookings and payments so you don’t have to copy customer details between systems."},
+  {Icon: SlidersHorizontal, title: "Make everyday changes yourself", body: "We build controls for the things you change most, like prices or availability, and show you how to use them."},
 ];
 
 export function WhyBriggs() {
   return <section className={s.why} aria-labelledby="why-briggs">
     <div className={s.frame}>
-      <h2 id="why-briggs">Why Briggs<span>.</span></h2>
-      <div className={s.cards}>
-        {examples.map(({slug,title,body,image})=>{
-          const project=portfolioProjects.find(p=>p.slug===slug);
-          if(!project) return null;
-          return <Link key={slug} href={caseStudyPath(project)} className={s.card}>
-            <div className={s.shot}><Image src={image} width={1440} height={900} alt="" sizes="(max-width:760px) 28vw, 30vw"/></div>
-            <div><h3>{title}</h3><p>{body}</p>
-              <span>{project.name} <ArrowUpRight size={16} aria-hidden="true"/></span>
-            </div>
-          </Link>;
-        })}
-      </div>
+      <header>
+        <h2 id="why-briggs">Why Briggs<span>.</span></h2>
+        <p className={s.promise}>Work directly with the people <strong>building your site.</strong></p>
+      </header>
+      <ul className={s.reasons}>
+        {reasons.map(({Icon, title, body}) => (
+          <li key={title}>
+            <Icon aria-hidden="true" strokeWidth={1.7} />
+            <div><h3>{title}</h3><p>{body}</p></div>
+          </li>
+        ))}
+      </ul>
+      <a className={s.talk} href="#project-form">Talk to Scott <ArrowUpRight size={19} aria-hidden="true" /></a>
     </div>
   </section>;
 }
