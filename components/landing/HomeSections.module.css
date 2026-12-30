@@ -34,6 +34,12 @@
  .reasons li{padding:10px 0}
  .reasons p{font-size:14px;line-height:1.35;margin-top:4px}
 }
+@media(min-width:1000px) and (min-height:600px){
+ .why .frame{padding-block:clamp(42px,8svh,104px);row-gap:clamp(24px,3.6svh,44px)}
+ .why .promise{margin-top:16px}
+ .reasons li{padding-block:clamp(16px,2.9svh,38px)}
+ .reasons p{margin-top:8px}
+}
 @media(max-height:650px) and (max-width:519px){
  .reasons li{display:block;padding:7px 0}
  .reasons svg{display:none}
