@@ -36,27 +36,35 @@ export function WhyBriggs() {
 }
 
 const stages = [
-  {id:"discovery", Icon:MessagesSquare, title:"Discovery", copy:"We talk through your goals and what your customers need."},
-  {id:"plan", Icon:ClipboardList, title:"Project plan", copy:"We agree the scope, cost and launch date before work starts."},
-  {id:"design", Icon:PanelsTopLeft, title:"Design & build", copy:"Review a working preview and give feedback directly to the team."},
-  {id:"launch", Icon:Rocket, title:"Launch & handover", copy:"We run final checks, go live and show you how to make updates."},
+  {id:"discovery", Icon:MessagesSquare, title:"Discovery", copy:"Show us how customers find you, ask questions and place orders. We’ll agree what the website needs to do."},
+  {id:"plan", Icon:ClipboardList, title:"Project plan", copy:"We map out the pages, features and milestones. You’ll know the cost and launch date before we start."},
+  {id:"design", Icon:PanelsTopLeft, title:"Design & build", copy:"Try the first designs on your phone and desktop. Share feedback directly with the people building your site."},
+  {id:"launch", Icon:Rocket, title:"Launch & handover", copy:"We test the site, connect your domain and go live. Then we walk you through everyday updates."},
 ];
 
 export function ProjectTimeline(){
   const rail = useRef<HTMLOListElement>(null);
   const reduced = useReducedMotion();
-  const {scrollYProgress} = useScroll({target:rail,offset:["start 78%","end 70%"]});
+  const {scrollYProgress} = useScroll({target:rail,offset:["start 65%","end 65%"]});
   return <section className={s.process} id="how-we-work" aria-labelledby="timeline-heading">
-    <div className={s.frame}>
-      <h2 id="timeline-heading">How we work<span>.</span></h2>
+    <div className={s.timeline}>
+      <header className={s.timelineIntro}>
+        <span><Rocket size={15} aria-hidden="true"/> How we work</span>
+        <h2 id="timeline-heading">From first call to launch</h2>
+        <p>Here’s when you’ll see the first designs, give feedback and take control of your new website.</p>
+      </header>
       <ol className={s.track} ref={rail}>
         {stages.map(({id,Icon,title,copy},index)=><li key={id}>
           {index===0 && <span aria-hidden="true" className={s.line}>
             <motion.span style={{scaleY:reduced?1:scrollYProgress}}/>
           </span>}
-          <span className={s.node} aria-hidden="true"><Icon strokeWidth={1.65}/></span>
+          <motion.span className={s.node} aria-hidden="true" initial={reduced?false:{opacity:0,scale:0.8}}
+            whileInView={{opacity:1, scale:1}} viewport={{margin:"0px 0px -20% 0px",once:true}}
+            transition={{duration:reduced?0:0.35}}>
+            <Icon strokeWidth={1.65}/>
+          </motion.span>
           <div className={s.copy}><h3>{title}</h3><p>{copy}</p></div>
-          <div className={s.photo}><div><Image src={"/process-"+id+".webp"} alt="" fill sizes="(max-width:760px) 28vw, 320px"/></div></div>
+          <div className={s.photo}><div><Image src={"/process-"+id+".webp"} alt="" fill sizes="(max-width:640px) 72vw, 320px"/></div></div>
         </li>)}
       </ol>
     </div>
