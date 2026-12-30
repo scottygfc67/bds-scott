@@ -49,7 +49,8 @@
 .booking{background:#fff}
 .booking .frame{display:grid;grid-template-columns:.87fr 1.13fr;gap:clamp(30px,5vw,76px);padding-block:clamp(16px,4svh,58px);max-width:1320px}
 .host{position:relative;isolation:isolate;display:flex;align-items:end;padding:clamp(22px,3vw,52px);overflow:hidden;background:#181818;border-radius:16px;color:white}
-.host img{z-index:-2}
+.portrait{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.portrait img{object-position:48% 41%}
 .host:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000e);z-index:-1}
 .host strong{display:block;font-size:clamp(26px,2.8vw,46px);line-height:1.1;letter-spacing:-.05em}
 .host span{font-size:15px;color:#eee}
@@ -98,13 +99,14 @@
 @media(max-width:760px) and (min-height:501px), (max-width:519px){
  .booking .frame{position:relative;display:block;padding-block:10px 0}
  .host{border-radius:12px 12px 0 0;height:clamp(68px,12svh,105px);padding:0}
- .host img{object-position:50% 64%}
- .host:before{background:linear-gradient(90deg,#000d,#0004)}
- .host>div,.meta,.intro p{display:none}
- .intro{position:absolute;top:10px;height:clamp(68px,12svh,105px);display:flex;flex-direction:column;justify-content:center;padding-left:16px;color:white}
+ .host{--size:clamp(52px,9svh,76px)}
+ .portrait{inset:50% auto auto 12px;transform:translateY(-50%);width:var(--size);height:var(--size);border-radius:50%}
+ .portrait img{transform:scale(1.85);transform-origin:47% 42%;object-position:48% 38%}
+ .host:before,.host>div:last-child,.meta,.intro p{display:none}
+ .intro{position:absolute;top:10px;height:clamp(68px,12svh,105px);display:flex;flex-direction:column;justify-content:center;padding-left:calc(clamp(52px,9svh,76px) + 24px);color:white}
  .intro h2{font-size:26px}
  .intro h2 span{color:var(--brand-acid)}
- .intro .compact{display:block;font-size:13px;color:white;margin-top:3px}
+ .intro .compact{display:block;font-size:clamp(12px,3.5vw,13px);color:white;margin-top:3px}
  .cardShell{margin:0;border-radius:0 0 12px 12px;border-inline:0}
  .cardShell iframe{height:min(595px,calc(100svh - clamp(68px,12svh,105px) - 60px))}
 }
