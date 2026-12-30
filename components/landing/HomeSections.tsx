@@ -2,16 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FileCheck2, Workflow, SlidersHorizontal, MessagesSquare, ClipboardList, PanelsTopLeft, Rocket, Clock3, Video } from "lucide-react";
+import { ArrowUpRight, CodeXml, PenTool, Store, TrendingUp, MessagesSquare, ClipboardList, PanelsTopLeft, Rocket, Clock3, Video } from "lucide-react";
 import { DISCOVERY_CALL_URL } from "@/lib/site";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
 import s from "./HomeSections.module.css";
 
 const reasons = [
-  {Icon: FileCheck2, title: "Know what you’re paying for", body: "We agree the features, cost and launch date with you before work starts."},
-  {Icon: Workflow, title: "Enter details once", body: "We can connect your forms, bookings and payments so you don’t have to copy customer details between systems."},
-  {Icon: SlidersHorizontal, title: "Make everyday changes yourself", body: "We build controls for the things you change most, like prices or availability, and show you how to use them."},
+  {Icon: CodeXml, title: "More than web designers.", body: "We’re software engineers too. From bespoke booking systems to automated workflows, we can build what your business actually needs."},
+  {Icon: PenTool, title: "Built from scratch.", body: "Every website is designed and developed around your business, your customers and your goals. No recycled templates."},
+  {Icon: Store, title: "A business owner’s perspective.", body: "We’ve built and run our own ecommerce businesses. We understand the challenges of attracting customers, converting sales and managing orders firsthand."},
+  {Icon: TrendingUp, title: "Built to grow with you.", body: "Start with what you need today. Add online payments, new services, customer portals and automation as your business grows."},
 ];
 
 export function WhyBriggs() {
@@ -19,7 +20,7 @@ export function WhyBriggs() {
     <div className={s.frame}>
       <header>
         <h2 id="why-briggs">Why Briggs<span>.</span></h2>
-        <p className={s.promise}>Work directly with the people <strong>building your site.</strong></p>
+        <p className={s.promise}>Web designers who think like <strong>business owners.</strong></p>
       </header>
       <ul className={s.reasons}>
         {reasons.map(({Icon, title, body}) => (
