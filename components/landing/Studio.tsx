@@ -44,11 +44,11 @@ export function SelectedWork(){
   </section>
 }
 
+const serviceImages = ["/service-web.webp", "/service-branding.webp", "/service-ecommerce.webp", "/service-tiktok.webp"];
+
 export function ServiceArt({index}:{index:number}){
-  return <div className={s.art} data-art={index} aria-hidden="true">
-    {index===0?<Image src={featuredProject.desktopImage} width={1440} height={900} alt="" sizes="40vw"/>:
-    index===1?<Image src="/briggs-wordmark-light.png" alt="" width={1436} height={396} sizes="30vw"/>:
-    <Image src={index===2?"/service-ecommerce.webp":"/service-tiktok.webp"} width={1080} height={1080} alt="" sizes="(max-width:760px) 90vw, 40vw"/>}
+  return <div className={s.art} aria-hidden="true">
+    <Image src={serviceImages[index]} width={1080} height={1080} alt="" sizes="(max-width:760px) 90vw, 40vw"/>
   </div>
 }
 
