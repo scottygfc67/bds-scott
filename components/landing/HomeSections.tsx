@@ -80,8 +80,7 @@ export function BookCall(){
   return <section id="project-form" className={s.booking} aria-labelledby="call-heading">
     <div className={s.frame}>
       <div className={s.host}>
-        <div className={s.portrait}><Image src="/scott-briggs.webp" alt="Scott Briggs" fill sizes="(max-width:760px) 144px, 42vw"/></div>
-        <div><strong>Scott Briggs</strong><span>Briggs Digital Solutions</span></div>
+        <Image src="/briggs-vertical.svg" width={1000} height={1120} alt="Briggs Digital Solutions" unoptimized />
       </div>
       <div className={s.schedule}>
         <div className={s.intro}>
