@@ -2,7 +2,7 @@
 
 import { DiscoveryCallLink } from "@/components/booking/DiscoveryBooking";
 import { SelectedWork, StudioServices } from "./Studio";
-import studio from "./Studio.module.css";
+import { WhyBriggs, ProjectTimeline, BookCall } from "./HomeSections";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -15,7 +15,6 @@ import styles from "./LandingPage.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNavigation } from "./SiteNavigation";
 import { MobileSiteNavigation } from "./MobileSiteNavigation";
-import { ProjectContactSection } from "@/components/project-enquiry/StartProjectPage";
 import { ProcessTimeline } from "./ProcessTimeline";
 
 const easing = [0.22, 1, 0.36, 1] as const;
@@ -137,20 +136,15 @@ export function HowWeWorkSection({ homepage = false }: { homepage?: boolean } = 
 }
 
 export function LandingPage() {
-  return <><main><HeroSection /><SelectedWork /><StudioServices />
-  <section className={studio.paper} aria-labelledby="why-briggs">
-    <div className={studio.inner}>
-      <div className={studio.heading}><h2 id="why-briggs">Why Briggs<span>.</span></h2></div>
-      <div className={studio.split}>
-        <div><h3>Work directly with your designer and developer.</h3><p>Show us how you take bookings, sell products or handle enquiries. We design around the way you work.</p></div>
-        <div><h3>Keep everyday changes in your hands.</h3><p>With a custom dashboard, your team can change a price or publish a course date without waiting for a developer.</p></div>
-      </div>
-      <div id="how-we-work" className={studio.steps}>
-        <h2>How we work<span>.</span></h2>
-        <ol>{["Talk through your goals","Agree the scope and timeline","Design and build together","Review, launch and hand over"].map((title,i)=><li key={title}><span>0{i+1}</span>{title}</li>)}</ol>
-      </div>
-    </div>
-  </section><ProjectContactSection homepage /></main><SiteFooter /></>;
+  return <>
+    <main className={styles.home}>
+      <HeroSection />
+      <SelectedWork />
+      <StudioServices />
+      <WhyBriggs />
+      <ProjectTimeline />
+      <BookCall />
+    </main>
+    <SiteFooter />
+  </>;
 }
-
-

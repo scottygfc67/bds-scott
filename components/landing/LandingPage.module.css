@@ -1236,3 +1236,34 @@
   .heroTitle { margin-bottom: clamp(26px, 4.2vh, 40px); }
   .heroHighlight { margin-top: .055em; top: 9px; }
 }
+
+.home + .footer .footerTop{display:none}
+.home + .footer .footerDirectory{margin:0;border-top:0;padding-top:0}
+.home + .footer .footerWordmark{font-size:min(22vw,34svh,365px)}
+@media(max-width:767px){
+ .home + .footer .footerInner{padding-block:26px}
+ .home + .footer .footerDirectory{gap:18px 12px;padding-bottom:24px}
+ .home + .footer .footerGroup h2{margin-bottom:8px}
+ .home + .footer .footerGroup ul{gap:5px}
+ .home + .footer .footerBottom{margin-top:16px;padding-top:12px;gap:6px}
+ .home + .footer .footerContactGroup p{margin-top:7px}
+}
+@media(max-width:767px) and (max-height:600px){
+ .home .heroProof{padding-block:16px}
+ .home .heroContent{padding-top:14px}
+}
+@media(min-width:520px) and (max-height:500px){
+ .home .hero{min-height:0}
+ .home .hero>.header{padding-block:8px}
+ .home .heroContent{padding-block:6px}
+ .home .heroTitle{font-size:32px;margin:4px 0 12px}
+ .home .heroHighlight{top:4px;margin-top:0}
+ .home .heroCopy{font-size:14px;line-height:1.35;margin-bottom:12px}
+ .home .heroProof{padding-block:10px}
+ .home .heroActions a{min-height:40px;height:40px;padding-block:5px}
+ .home + .footer .footerInner{padding-block:14px}
+ .home + .footer .footerDirectory{grid-template-columns:1fr 1fr 1.55fr;gap:12px;padding-bottom:10px}
+ .home + .footer .footerContactGroup{grid-column:auto}
+ .home + .footer .footerWordmark{font-size:19svh}
+ .home + .footer .footerBottom{display:flex;gap:8px;margin-top:12px;padding-top:10px}
+}
