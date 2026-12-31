@@ -82,7 +82,7 @@ export function ProjectTimeline(){
             <Icon strokeWidth={1.65}/>
           </motion.span>
           <div className={s.copy}><h3>{title}</h3><p>{copy}</p></div>
-          <div className={s.photo}><div><Image src={"/process-"+id+".webp"} alt="" fill sizes="(max-width:640px) 72vw, 320px"/></div></div>
+          <div className={s.photo}><div><Image src={"/process-"+id+".webp"} alt="" fill sizes="(max-width:640px) 78vw, (max-width: 1680px) 34vw, 520px"/></div></div>
         </li>)}
       </ol>
     </div>
@@ -92,6 +92,7 @@ export function ProjectTimeline(){
 const calendar = new URL(DISCOVERY_CALL_URL);
 calendar.searchParams.set("hide_event_type_details","1");
 calendar.searchParams.set("primary_color","6433c7");
+calendar.searchParams.set("background_color","f7f7f2");
 calendar.searchParams.set("text_color","181818");
 
 export function BookCall(){
