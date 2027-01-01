@@ -6,7 +6,6 @@ type Guide = {
   question: string;
   features: [string, string][];
   faq: [string, string][];
-  related: string[];
 };
 export const guides = {
   web: {
@@ -44,7 +43,6 @@ export const guides = {
         "For a redesign we review the existing URLs, keep useful addresses and redirect moved pages to their closest match. We check the links after launch.",
       ],
     ],
-    related: ["branding", "cms", "shop"],
   },
   branding: {
     path: "/branding",
@@ -81,7 +79,6 @@ export const guides = {
         "Yes. We can test the identity on a homepage and a mobile screen while the brand is still in development.",
       ],
     ],
-    related: ["web", "shop"],
   },
   shop: {
     path: "/ecommerce-web-design",
@@ -118,7 +115,6 @@ export const guides = {
         "Yes, where your store setup supports it. We can configure pickup locations, preparation times and collection instructions.",
       ],
     ],
-    related: ["tiktok", "branding", "software"],
   },
   tiktok: {
     path: "/tiktok-shop",
@@ -155,7 +151,6 @@ export const guides = {
         "Yes. We can hand over the verified setup, product listing process and fulfilment checks for your team to manage.",
       ],
     ],
-    related: ["shop", "branding"],
   },
   software: {
     path: "/bespoke-software-development",
@@ -192,7 +187,6 @@ export const guides = {
         "Yes. We agree who can view, change, approve and export records, then test those actions with each role.",
       ],
     ],
-    related: ["training", "cms", "web"],
   },
   cms: {
     path: "/custom-cms-development",
@@ -229,7 +223,6 @@ export const guides = {
         "We plan handover around actual tasks, such as adding a service, changing an image and checking the result on a phone.",
       ],
     ],
-    related: ["web", "software"],
   },
   training: {
     path: "/solutions/course-management",
@@ -266,7 +259,6 @@ export const guides = {
         "We agree when to release the place, who gets notified and whether a replacement learner needs to submit a new form.",
       ],
     ],
-    related: ["software", "cms"],
   },
   hub: {
     path: "/what-we-build",
@@ -286,7 +278,6 @@ export const guides = {
         "Yes. We can plan the identity and website together, then apply the same colours, type and logo files across your store and social channels.",
       ],
     ],
-    related: [],
   },
 } satisfies Record<string, Guide>;
 export type ServiceKey = keyof typeof guides;

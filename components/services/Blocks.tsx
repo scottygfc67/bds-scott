@@ -24,7 +24,7 @@ import { Safari } from "./magic/safari";
 import { BentoGrid } from "./magic/bento-grid";
 import b from "./Blocks.module.css";
 
-type DetailKey = Exclude<ServiceKey, "hub">;
+import { Example, Plan } from "./Journey";
 function art(file: string, alt = "") {
   return (
     <Image
@@ -157,7 +157,7 @@ const visual = {
   shop: [
     "process-launch.webp",
     "Shopify website design",
-    "Design the whole order.",
+    "From product page to delivery.",
   ],
 } as const;
 function Deliverables({ id }: { id: keyof typeof visual }) {
@@ -215,14 +215,14 @@ function Deliverables({ id }: { id: keyof typeof visual }) {
 }
 function Store() {
   return (
-    <section className={b.wrap + " " + b.split}>
+    <section className={b.wrap + " " + b.split + " " + b.order}>
       <div>
-        <small>Example order · Headphones</small>
-        <h2>After the customer pays.</h2>
+        <small>Shopify fulfilment · Example</small>
+        <h2>Order #1042 reaches your team.</h2>
         <p>
-          A successful checkout is the start of your team’s work. We test what
-          happens to stock, who gets the order and when the customer receives
-          tracking details.
+          The black pair comes off the stock count. Your team sees what to pack
+          and where to send it. Dispatching the order triggers the tracking
+          email.
         </p>
       </div>
       <div className={b.receipt}>
@@ -273,7 +273,7 @@ function Routing({ id }: { id: "software" | "tiktok" }) {
 }
 function Publishing() {
   return (
-    <section className={b.wrap}>
+    <section className={b.wrap + " " + b.publishParent}>
       <small>Lustra Beauty Clinic · Custom CMS development</small>
       <h2>One edit, both sides of the website.</h2>
       <div className={b.publish}>
@@ -342,7 +342,7 @@ const proof = {
 function Project({ id }: { id: keyof typeof proof }) {
   const [name, slug, url, file, title, desc] = proof[id];
   return (
-    <section className={id === "software" ? b.violet : undefined}>
+    <section className={id === "software" ? b.violet : b.project}>
       <div className={b.wrap + " " + b.split}>
         <div className={b.browser}>
           <Safari
@@ -429,12 +429,12 @@ function Questions({ id }: { id: ServiceKey }) {
         ))}
       </div>
       <aside>
-        {art("process-discovery.webp")}
         <div>
-          <h3>Ask Scott</h3>
+          <small>Planning a project?</small>
+          <h3>Talk it through with Scott.</h3>
           <p>{briefs[id]}</p>
           <Link className={b.text} href="/start-a-project#project-form">
-            Send an enquiry <ArrowUpRight />
+            Send a brief <ArrowUpRight />
           </Link>
         </div>
       </aside>
@@ -451,44 +451,6 @@ const briefs = {
   branding: "Show us where you plan to use your logo.",
   hub: "Tell us what you want to change in your business.",
 };
-const next: { [K in DetailKey]: string } = {
-  web: "service-web.webp",
-  shop: "service-ecommerce.webp",
-  tiktok: "service-tiktok.webp",
-  training: "work/arbworx-desktop.jpg",
-  software: "process-plan.webp",
-  cms: "work/lustra-admin-treatments.jpg",
-  branding: "service-branding.webp",
-};
-function Related({ id }: { id: ServiceKey }) {
-  const links =
-    id === "hub"
-      ? [
-          ["/industries", "Industries", "work/arbworx-desktop.jpg"],
-          ["/resources", "Resources", "process-plan.webp"],
-          ["/work", "Selected work", "work/lustra-desktop.jpg"],
-        ]
-      : guides[id].related.map((k) => {
-          const key = k as DetailKey;
-          return [guides[key].path, guides[key].name, next[key]];
-        });
-  return (
-    <nav aria-label="Explore further" className={b.dark}>
-      <div className={b.wrap + " " + b.more}>
-        <h2>{id === "hub" ? "Explore Briggs." : "Related services."}</h2>
-        <div>
-          {links.map(([path, title, file]) => (
-            <Link href={path} key={path}>
-              {art(file)}
-              {title}
-              <ArrowUpRight />
-            </Link>
-          ))}
-        </div>
-      </div>
-    </nav>
-  );
-}
 export function Blocks({ id }: { id: ServiceKey }) {
   return (
     <>
@@ -499,6 +461,7 @@ export function Blocks({ id }: { id: ServiceKey }) {
       ) : (
         <Deliverables id={id} />
       )}
+      {id !== "hub" && id !== "branding" && <Example id={id} />}
       {id === "shop" ? (
         <Store />
       ) : id === "cms" ? (
@@ -512,8 +475,9 @@ export function Blocks({ id }: { id: ServiceKey }) {
         id === "software" ||
         id === "training" ||
         id === "hub") && <Project id={id} />}
+      {id === "branding" && <Example id="branding" />}
+      <Plan id={id} />
       <Questions id={id} />
-      <Related id={id} />
     </>
   );
 }
