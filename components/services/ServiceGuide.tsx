@@ -229,25 +229,6 @@ export function ServiceGuide({ id }: { id: ServiceKey }) {
               <em>.</em>
             </h1>
             <p>{g.intro}</p>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "BreadcrumbList",
-                  itemListElement: [
-                    ["Home", SITE_ORIGIN],
-                    ["Services", absoluteUrl("/what-we-build")],
-                    ...(hub ? [] : [[g.name, absoluteUrl(g.path)]]),
-                  ].map(([name, item], i) => ({
-                    "@type": "ListItem",
-                    name,
-                    item,
-                    position: i + 1,
-                  })),
-                }),
-              }}
-            />
             {!hub && (
               <div className={s.actions}>
                 <a href="#project-form">
