@@ -1,5 +1,11 @@
-import type { Metadata } from "next";
-import { DirectoryHub } from "@/components/seo/DirectoryHub";
+import { Industries } from "@/components/industries/Industry";
 import { createPageMetadata } from "@/lib/seo";
-export const metadata:Metadata=createPageMetadata({title:"Industries | Websites for Your Business",description:"Explore Briggs website design and digital systems for trades, construction, healthcare, professional services and other industries.",path:"/industries"});
-export default function Page(){return <DirectoryHub type="industries"/>;}
+export const metadata = createPageMetadata({
+  title: "Web Design by Industry | Belfast & UK",
+  description:
+    "Explore 16 industries, from building contractors and clinics to musicians and restaurants. See how Briggs designs websites for each business.",
+  path: "/industries",
+});
+export default function Page() {
+  return <Industries />;
+}

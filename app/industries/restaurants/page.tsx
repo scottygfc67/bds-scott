@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
-import { ServiceLanding } from "@/components/seo/ServiceLanding";
-import { seoPage } from "@/lib/seo-pages";
-import { createPageMetadata } from "@/lib/seo";
-const page = seoPage("/industries/restaurants");
-export const metadata: Metadata = createPageMetadata({title:page.title,description:page.description,path:page.path});
-export default function Page(){return <ServiceLanding page={page}/>;}
+import { Industry, sectorMeta } from "@/components/industries/Industry";
+export const metadata = sectorMeta("restaurants");
+export default function Page() {
+  return <Industry id="restaurants" />;
+}
