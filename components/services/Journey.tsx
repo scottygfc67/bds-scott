@@ -34,10 +34,10 @@ type Step = [
 ];
 const plans: Record<ServiceKey, [string, Step, Step, Step]> = {
   shop: [
-    "Moving an existing shop to Shopify?",
+    "Getting ready to launch on Shopify.",
     [
-      "Bring over the catalogue",
-      "Match your SKUs, variants and photos to the new store. Check product links and redirects before switching domains.",
+      "Prepare your catalogue",
+      "Match product codes to variants and photos. If you’re moving an existing store, redirect old product links.",
       "branding",
       "Product branding",
     ],
@@ -296,7 +296,7 @@ const examples = {
   ],
   software: [
     "Process review",
-    "Where is the same job done twice?",
+    "Where does work get repeated?",
     "Take a course application. When staff copy a name from email into a spreadsheet and then onto a register, every correction has to happen in three places.",
   ],
   branding: [
@@ -390,7 +390,10 @@ export function Example({ id }: { id: keyof typeof examples }) {
   const [label, title, desc] = examples[id],
     phone = id === "shop" || id === "tiktok";
   return (
-    <section className={b.wrap + " " + b.split + " " + j.example}>
+    <section
+      data-kind={id}
+      className={b.wrap + " " + b.split + " " + j.example}
+    >
       <div>
         <small>{label} · Example</small>
         <h2>{title}</h2>

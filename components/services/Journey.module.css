@@ -283,3 +283,22 @@
     margin-top: 16px;
   }
 }
+@media (max-width: 360px) and (max-height: 640px) {
+  .plan li {
+    padding-bottom: 8px;
+  }
+  .plan li:last-child {
+    padding-bottom: 0;
+  }
+  .plan li p {
+    line-height: 1.32;
+  }
+  .plan small {
+    margin-bottom: 4px;
+  }
+}
+@media (min-width: 761px) {
+  .example[data-kind="branding"] .stage {
+    grid-area: 1/1;
+  }
+}

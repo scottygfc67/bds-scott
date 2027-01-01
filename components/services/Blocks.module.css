@@ -705,3 +705,8 @@
     padding-block: 5px;
   }
 }
+@media (min-width: 761px) {
+  .split > .network {
+    grid-area: 1/1;
+  }
+}
