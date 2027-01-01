@@ -1,23 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Plus,
-  FilePenLine,
-  ClipboardCheck,
-  Users,
-  ShoppingBag,
-  PackageCheck,
-  Truck,
-  Store,
-  Smartphone,
-  Palette,
-  Monitor,
-  Layers,
-  CreditCard,
-  CalendarDays,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, CalendarDays } from "lucide-react";
+import { Blocks } from "./Blocks";
 import { BookCall } from "../landing/HomeSections";
 import { LightSiteHeader } from "../landing/LightSiteHeader";
 import { SiteFooter } from "../landing/SiteFooter";
@@ -33,7 +17,19 @@ import s from "./Guide.module.css";
 
 export function guideMetadata(key: ServiceKey) {
   const { title, path, intro } = guides[key];
-  return createPageMetadata({ title, path, description: intro });
+  const searchTitles: Partial<Record<ServiceKey, string>> = {
+    shop: "Ecommerce Web Design Belfast & Shopify",
+    branding: "Branding Agency Belfast | Logo Design",
+    training: "Training Course Booking Systems",
+    hub: "Web Design Services Belfast, Branding & Software",
+    tiktok: "TikTok Shop Setup & Shopify Integration UK",
+    software: "Bespoke Software Development UK",
+  };
+  return createPageMetadata({
+    title: searchTitles[key] ?? title,
+    path,
+    description: intro,
+  });
 }
 function picture(src: string, alt: string) {
   return (
@@ -151,136 +147,6 @@ function HeroArt({ id }: { id: ServiceKey }) {
     </figure>
   );
 }
-const cases = {
-  web: [
-    "Lustra Beauty Clinic",
-    "From treatment to enquiry",
-    "A visitor can browse by treatment, check the price and message the clinic. The team can update the same information in their dashboard.",
-    "lustra-treatments",
-    "lustra-beauty-clinic",
-  ],
-  cms: [
-    "Lustra Beauty Clinic",
-    "Edit a price once",
-    "The clinic manages treatments and prices in its dashboard. Customers see those details in the treatment list on the public site.",
-    "lustra-treatments",
-    "lustra-beauty-clinic",
-  ],
-  training: [
-    "ArbWorx NI",
-    "From signed form to register",
-    "ArbWorx uses signed applications to prepare course registers. Staff can manage each course without copying learner details into another list.",
-    "arbworx-admin-courses",
-    "arbworx-ni",
-  ],
-  software: [
-    "ArbWorx NI",
-    "One record for each learner",
-    "A signed application supplies the details for the course register. The training team can manage the course from its own dashboard.",
-    "arbworx-desktop",
-    "arbworx-ni",
-  ],
-};
-const flows = {
-  shop: {
-    nodes: [ShoppingBag, CreditCard, PackageCheck, Truck],
-    labels: ["Basket", "Payment", "Stock", "Dispatch"],
-    heading: "One pair of headphones. One order.",
-    body: "In this example, a shopper buys one pair for £89. The order arrives in the packing queue and available stock drops from eight to seven. Dispatch triggers the tracking email.",
-  },
-  tiktok: {
-    nodes: [Store, Smartphone],
-    labels: ["Shopify", "TikTok Shop"],
-    heading: "Two shops, one stock count.",
-    body: "With a compatible connector, product details and availability travel from Shopify to TikTok Shop. Orders come back to your team for fulfilment. We test the path with one SKU first.",
-  },
-  software: {
-    nodes: [FilePenLine, ClipboardCheck, Users],
-    labels: ["Application", "Approval", "Register"],
-    heading: "Follow one application.",
-    body: "A learner submits their details. A coordinator checks the form. Once approved, the learner appears on the register for the chosen course.",
-  },
-};
-function Flow({ id }: { id: keyof typeof flows }) {
-  const { nodes, labels, heading, body } = flows[id];
-  return (
-    <section className={s.frame + " " + s.flow}>
-      <small>Example workflow</small>
-      <h2>{heading}</h2>
-      <div className={s.beam}>
-        {nodes.map((Icon, i) => (
-          <div key={labels[i]}>
-            <span>
-              <Icon />
-            </span>
-            {labels[i]}
-          </div>
-        ))}
-        {id === "tiktok" && (
-          <aside>
-            Products &amp; stock →<br />← Orders
-          </aside>
-        )}
-      </div>
-      <p>{body}</p>
-    </section>
-  );
-}
-function Evidence({ id }: { id: ServiceKey }) {
-  if (id === "shop" || id === "tiktok") return <Flow id={id} />;
-  if (id === "branding")
-    return (
-      <section className={s.frame + " " + s.identity}>
-        <div>
-          <small>Inside the Briggs identity</small>
-          <h2>One mark, at every size.</h2>
-          <p>
-            Our full wordmark sits across a website header. The compact B still
-            reads when the space shrinks to a browser tab.
-          </p>
-        </div>
-        <div className={s.board}>
-          {picture("/briggs-wordmark-light.png", "Briggs horizontal wordmark")}
-          {picture("/briggs-monogram-3d.webp", "Purple interlocking B")}
-          <div>
-            {["#181818", "#F7F7F2", "#6433C7", "#C6F24E"].map((c) => (
-              <i key={c} style={{ backgroundColor: c }} title={c} />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  if (id === "hub") return null;
-  const [name, heading, body, file, slug] = cases[id];
-  return (
-    <>
-      <section className={s.frame + " " + s.case}>
-        <div className={s.pair}>
-          {(id === "cms" || id === "web") &&
-            picture(
-              "/work/" +
-                (id === "cms" ? "lustra-admin-treatments" : "lustra-mobile") +
-                ".jpg",
-              id === "cms" ? "Treatment editor" : "Mobile website",
-            )}
-          {picture("/work/" + file + ".jpg", name + " · " + heading)}
-        </div>
-        <div>
-          <small>{name}</small>
-          <h2>
-            {heading}
-            <em>.</em>
-          </h2>
-          <p>{body}</p>
-          <Link href={"/work/" + slug}>
-            Explore {name} <ArrowUpRight />
-          </Link>
-        </div>
-      </section>
-      {id === "software" && <Flow id="software" />}
-    </>
-  );
-}
 function Directory() {
   return (
     <section id="services-and-industries" className={s.directory}>
@@ -301,53 +167,6 @@ function Directory() {
     </section>
   );
 }
-const systems = [
-  ["software", Layers, "Connect forms, decisions and day-to-day work."],
-  ["cms", Monitor, "Give staff control of content and prices."],
-  ["training", CalendarDays, "Manage course dates, learners and registers."],
-] as const;
-function Details({ id }: { id: ServiceKey }) {
-  const hub = id === "hub",
-    g = guides[id];
-  return (
-    <section className={s.dark}>
-      <div className={s.frame}>
-        <small>{hub ? "Business systems" : "What we build"}</small>
-        <h2>{hub ? "Behind the website." : g.question}</h2>
-        <div className={s.columns}>
-          {hub
-            ? systems.map(([key, Icon, desc]) => (
-                <Link key={key} href={guides[key].path}>
-                  <Icon />
-                  <h3>
-                    {guides[key].name} <ArrowUpRight />
-                  </h3>
-                  <p>{desc}</p>
-                </Link>
-              ))
-            : g.features.map(([title, body], i) => {
-                const Icon = ({
-                  branding: [Palette, Layers, FilePenLine],
-                  shop: [ShoppingBag, CreditCard, Truck],
-                  tiktok: [Store, Smartphone, PackageCheck],
-                }[id as "branding" | "shop" | "tiktok"] ?? [
-                  Monitor,
-                  ClipboardCheck,
-                  Layers,
-                ])[i];
-                return (
-                  <article key={title}>
-                    <Icon />
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
-                );
-              })}
-        </div>
-      </div>
-    </section>
-  );
-}
 export function ServiceGuide({ id }: { id: ServiceKey }) {
   const g = guides[id],
     hub = id === "hub";
@@ -355,6 +174,25 @@ export function ServiceGuide({ id }: { id: ServiceKey }) {
     <>
       <LightSiteHeader compact active={hub ? "what-we-build" : undefined} />
       <main className={s.main} data-page={id}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                ["Home", SITE_ORIGIN],
+                ["Services", absoluteUrl("/what-we-build")],
+                ...(hub ? [] : [[g.name, absoluteUrl(g.path)]]),
+              ].map(([name, item], i) => ({
+                "@type": "ListItem",
+                name,
+                item,
+                position: i + 1,
+              })),
+            }),
+          }}
+        />
         {!hub && (
           <script
             type="application/ld+json"
@@ -379,15 +217,37 @@ export function ServiceGuide({ id }: { id: ServiceKey }) {
             {hub ? (
               <small>Briggs Digital Solutions</small>
             ) : (
-              <Link className={s.back} href="/what-we-build">
-                All services <ArrowRight /> {g.name}
-              </Link>
+              <div className={s.back}>
+                <Link href="/what-we-build">All services</Link>{" "}
+                <span className={s.current}>
+                  <ArrowRight /> {g.name}
+                </span>
+              </div>
             )}
             <h1>
               {g.title}
               <em>.</em>
             </h1>
             <p>{g.intro}</p>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    ["Home", SITE_ORIGIN],
+                    ["Services", absoluteUrl("/what-we-build")],
+                    ...(hub ? [] : [[g.name, absoluteUrl(g.path)]]),
+                  ].map(([name, item], i) => ({
+                    "@type": "ListItem",
+                    name,
+                    item,
+                    position: i + 1,
+                  })),
+                }),
+              }}
+            />
             {!hub && (
               <div className={s.actions}>
                 <a href="#project-form">
@@ -401,56 +261,7 @@ export function ServiceGuide({ id }: { id: ServiceKey }) {
           </div>
           {hub ? <Directory /> : <HeroArt id={id} />}
         </section>
-        <Details id={id} />
-        <Evidence id={id} />
-        <section className={s.frame + " " + s.faq}>
-          <div>
-            <small>{g.name}</small>
-            <h2>
-              Questions<em>?</em>
-            </h2>
-            <Link href="/start-a-project#project-form">
-              Ask about {g.name.toLowerCase()} <ArrowUpRight />
-            </Link>
-          </div>
-          <div>
-            {g.faq.map(([q, a]) => (
-              <details key={q} name="questions">
-                <summary>
-                  {q}
-                  <Plus />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        <nav aria-label="Explore further" className={s.dark}>
-          <div className={s.frame + " " + s.links}>
-            {hub ? (
-              <>
-                <Link href="/industries">
-                  Industries <ArrowUpRight />
-                </Link>
-                <Link href="/resources">
-                  Resources <ArrowUpRight />
-                </Link>
-                <Link href="/work">
-                  Selected work <ArrowUpRight />
-                </Link>
-              </>
-            ) : (
-              g.related.map((k) => {
-                const other = guides[k as ServiceKey];
-                return (
-                  <Link key={k} href={other.path}>
-                    {other.name} <ArrowUpRight />
-                  </Link>
-                );
-              })
-            )}
-          </div>
-        </nav>
+        <Blocks id={id} />
         <BookCall />
       </main>
       <SiteFooter />
