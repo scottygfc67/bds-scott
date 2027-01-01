@@ -99,7 +99,12 @@ export function Scene({ id }: { id: Sector }) {
             </div>
             <div className={s.week}>
               {["M", "T", "W", "T", "F"].map((v, i) => (
-                <div key={i}>
+                <div
+                  key={i}
+                  data-selected={
+                    i === (id === "education" ? 3 : id === "dentists" ? 0 : 2)
+                  }
+                >
                   {v}
                   <b>{8 + i}</b>
                 </div>

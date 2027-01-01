@@ -1,3 +1,4 @@
+import { Example } from "./Example";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Plus, ChevronRight } from "lucide-react";
 import { LightSiteHeader } from "../landing/LightSiteHeader";
@@ -56,7 +57,7 @@ function Pathway({ id }: { id: Sector }) {
   return (
     <section className={s.dark}>
       <div className={s.wrap}>
-        <small>Customer journey</small>
+        <small>How the website works</small>
         <h2>{heading}</h2>
         <ol className={s.path}>
           {steps.map((item, i) => {
@@ -168,6 +169,7 @@ export function Industry({ id }: { id: Sector }) {
             ))}
           </div>
         </section>
+        <Example id={id} />
         {sample && project && (
           <section className={s.case}>
             <div className={s.wrap + " " + s.split}>

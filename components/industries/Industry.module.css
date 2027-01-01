@@ -205,7 +205,7 @@
   border-radius: 1.6cqw;
   font-size: 2.3cqw;
 }
-.week > div:nth-child(3) {
+.week > div[data-selected="true"] {
   background: var(--v);
   color: var(--p);
 }
@@ -718,5 +718,156 @@
   .directory > div:first-child > a {
     padding: 12px 0;
     font-size: 17px;
+  }
+}
+.rows summary {
+  padding-right: 6px;
+}
+.demo {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border-radius: 18px;
+  padding: 26px;
+  gap: 6px;
+  background: var(--p);
+  color: var(--c);
+  box-shadow: 0 18px 55px #18181825;
+  border: 0;
+}
+.demo legend {
+  float: left;
+  font-weight: 600;
+  font-size: 14px;
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  color: var(--v);
+}
+.demo > div {
+  flex: 1;
+  min-width: 0;
+  padding-top: 34px;
+  padding-bottom: 196px;
+}
+.demo input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.demo label {
+  display: grid;
+  cursor: pointer;
+  min-height: 46px;
+  text-align: center;
+  place-items: center;
+  line-height: 1.15;
+  border-radius: 8px;
+  background: #6433c710;
+  font-weight: 600;
+  padding: 6px;
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.demo input:checked + label {
+  background: var(--c);
+  color: var(--a);
+}
+.demo input:focus-visible + label {
+  outline: 2px solid var(--v);
+  outline-offset: 2px;
+}
+.result {
+  display: none;
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  height: 178px;
+  align-content: center;
+}
+.demo input:checked ~ .result {
+  display: grid;
+}
+.result strong {
+  font-size: clamp(22px, 2.3vw, 37px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  margin-bottom: 18px;
+}
+.result span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #18181833;
+  line-height: 1.25;
+  padding: 12px 0;
+  font-size: clamp(15px, 1.2vw, 19px);
+}
+.result svg {
+  color: var(--v);
+  width: 20px;
+  flex: none;
+}
+.demo[data-demo="restaurants"] .result {
+  font-family: Georgia, serif;
+}
+.demo[data-demo="restaurants"] .result strong {
+  font-style: italic;
+  font-weight: 400;
+}
+.demo[data-demo="restaurants"] .result span {
+  font-size: 20px;
+  border-top: 1px dashed #18181855;
+}
+.demo[data-demo="restaurants"] .result svg {
+  display: none;
+}
+@media (max-width: 760px) {
+  .demo {
+    padding: 16px;
+  }
+  .demo legend {
+    top: 14px;
+    left: 16px;
+  }
+  .demo > div {
+    padding-top: 30px;
+    padding-bottom: 156px;
+  }
+  .result {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    height: 148px;
+  }
+  .result strong {
+    margin-bottom: 12px;
+  }
+  .result span {
+    padding: 9px 0;
+  }
+}
+@media (max-height: 690px) and (max-width: 760px) {
+  .features {
+    padding-block: 16px;
+    gap: 10px;
+  }
+  .features h2 {
+    font-size: 24px;
+  }
+  .features summary {
+    padding-block: 9px;
+    font-size: 16px;
+  }
+  .features p {
+    line-height: 1.29;
+  }
+  .features .rows p {
+    margin: 0 0 8px;
+  }
+  .features small {
+    margin-bottom: 6px;
   }
 }
