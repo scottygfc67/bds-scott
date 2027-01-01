@@ -44,10 +44,6 @@ const examples: Partial<Record<Sector, string>> = {
     "David Browne Murray can publish gig dates, share releases and collect mailing list sign-ups from one site.",
   aesthetics:
     "Lustra Beauty Clinic keeps treatment information and prices up to date through its own dashboard.",
-  construction:
-    "ArbWorx NI is an arboriculture training provider. Its application and course records show how an enquiry can move from a public website into a private workspace.",
-  tradesmen:
-    "ArbWorx NI runs training for the arboriculture sector. Its site connects course applications with a private register for staff.",
   "beauty-salons":
     "Lustra Beauty Clinic manages its treatment menu and prices in one place. The same approach works for a salon’s service list.",
 };
