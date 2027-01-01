@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
-import { ServiceLanding } from "@/components/seo/ServiceLanding";
-import { seoPage } from "@/lib/seo-pages";
-import { createPageMetadata } from "@/lib/seo";
-const page = seoPage("/custom-cms-development");
-export const metadata: Metadata = createPageMetadata({title:page.title,description:page.description,path:page.path});
-export default function Page(){return <ServiceLanding page={page}/>;}
+import {
+  ServiceGuide,
+  guideMetadata,
+} from "@/components/services/ServiceGuide";
+export const metadata = guideMetadata("cms");
+export default function Page() {
+  return <ServiceGuide id="cms" />;
+}
