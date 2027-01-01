@@ -19,7 +19,7 @@ export function guideMetadata(key: ServiceKey) {
   const { title, path, intro } = guides[key];
   const searchTitles: Partial<Record<ServiceKey, string>> = {
     shop: "Ecommerce Web Design Belfast & Shopify",
-    branding: "Branding Agency Belfast | Logo Design",
+    branding: "Branding Agency Belfast & Logo Design",
     training: "Training Course Booking Systems",
     hub: "Web Design Services Belfast, Branding & Software",
     tiktok: "TikTok Shop Setup & Shopify Integration UK",

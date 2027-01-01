@@ -535,20 +535,6 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .feature,
-  .timeline {
-    grid-template-areas: "title" "image" "items";
-  }
-  .canvas img,
-  .canvas img[src*="work"] {
-    height: min(45vw, 23svh);
-    object-fit: contain;
-    background: var(--v);
-    padding: 0;
-  }
-  .canvas img[src*="work"] {
-    padding: 2%;
-  }
   .steps article,
   .timeline .steps article {
     padding: 12px 0;
@@ -678,10 +664,6 @@
   .wrap p {
     font-size: 14px;
   }
-  .canvas img,
-  .canvas img[src*="work"] {
-    height: 15svh;
-  }
   .steps article,
   .timeline .steps article {
     padding: 8px 0;
@@ -697,5 +679,67 @@
   }
   .publish img {
     height: 14svh;
+  }
+}
+@media (max-width: 760px) {
+  .feature,
+  .timeline {
+    grid-template-areas: "title image" "items items";
+    grid-template-columns: minmax(0, 1fr) 32%;
+    column-gap: 12px;
+  }
+  .canvas {
+    border-radius: 12px;
+  }
+  .canvas img,
+  .canvas img[src*="work"] {
+    height: auto;
+    aspect-ratio: 1;
+    width: 100%;
+    object-fit: cover;
+    object-position: top left;
+    padding: 0;
+  }
+  .head {
+    align-self: center;
+  }
+  .head h2 {
+    font-size: clamp(26px, 7.3vw, 38px);
+  }
+}
+@media (max-width: 360px) {
+  .kit article,
+  .kit article:first-child {
+    display: block;
+  }
+  .kit article > div,
+  .kit article:first-child > div {
+    float: right;
+    width: 18%;
+    margin-left: 10px;
+  }
+  .kit img + img {
+    display: none;
+  }
+  .kit article > div strong {
+    font-size: 23px;
+  }
+  .kit svg {
+    height: 30px;
+  }
+  .kit h3 {
+    font-size: 18px;
+  }
+  .steps article,
+  .timeline .steps article {
+    gap: 8px;
+  }
+  .timeline .steps span {
+    height: 26px;
+    width: 26px;
+  }
+  .timeline .steps article:not(:last-child):before {
+    left: 12px;
+    top: 34px;
   }
 }

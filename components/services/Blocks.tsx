@@ -325,10 +325,10 @@ const proof = {
   software: [
     "ArbWorx NI",
     "arbworx-ni",
-    "ArbWorx NI • Administration",
-    "arbworx-admin-courses",
-    "The course dashboard.",
-    "We built ArbWorx NI a workspace for its training team. Staff can manage course dates and use signed applications to prepare registers.",
+    "arbworxni.com",
+    "arbworx-desktop",
+    "From the website to the training team.",
+    "Learners start on the public course website. Behind it, staff manage course dates and use signed applications to prepare registers in the dashboard.",
   ],
   hub: [
     "School of Thought NI",

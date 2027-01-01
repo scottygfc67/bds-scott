@@ -236,7 +236,7 @@ export const guides = {
     name: "Course management",
     title: "A training course booking system built for you",
     intro:
-      "Manage dates, signed forms and attendance in one system built for your training business.",
+      "A bespoke course booking system for training providers. Manage dates, signed applications and attendance registers in one place.",
     question: "How does a booking become a register?",
     features: [
       [
@@ -273,7 +273,7 @@ export const guides = {
     name: "Our services",
     title: "Web design, branding and software services in Belfast",
     intro:
-      "Explore our services for businesses across Northern Ireland, the UK and Ireland.",
+      "Explore Belfast web design, branding, Shopify stores, TikTok Shop setup and bespoke software for businesses across the UK and Ireland.",
     question: "Which service fits your project?",
     features: [],
     faq: [
