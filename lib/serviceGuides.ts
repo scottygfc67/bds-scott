@@ -51,7 +51,7 @@ export const guides = {
     name: "Branding",
     title: "Branding agency in Belfast",
     intro:
-      "We design logos and visual identities that work on a shop sign, a phone screen and everything in between. Our brand identity design services include the files and guidance to use them.",
+      "Our logo and brand identity design services cover everything from the sign above your door to the icon on a phone screen.",
     question: "What’s in your brand kit?",
     features: [
       [
@@ -236,7 +236,7 @@ export const guides = {
     name: "Course management",
     title: "A training course booking system built for you",
     intro:
-      "We build bespoke booking systems for training providers. Manage dates, signed forms and attendance together, from the first company enquiry to the final register.",
+      "Manage dates, signed forms and attendance in one system built for your training business.",
     question: "How does a booking become a register?",
     features: [
       [
@@ -273,7 +273,7 @@ export const guides = {
     name: "Our services",
     title: "Web design, branding and software services in Belfast",
     intro:
-      "Start with the part of your business you want to improve. We work with businesses across Northern Ireland, the UK and Ireland.",
+      "Explore our services for businesses across Northern Ireland, the UK and Ireland.",
     question: "Which service fits your project?",
     features: [],
     faq: [

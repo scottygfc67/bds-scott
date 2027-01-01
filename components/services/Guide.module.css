@@ -678,3 +678,124 @@
     margin-top: 14px;
   }
 }
+@media (min-width: 761px) and (max-height: 830px) {
+  .main[data-page="hub"] .hero {
+    padding-block: 24px;
+  }
+  .directory img {
+    height: min(18vw, 28svh);
+  }
+}
+@media (max-width: 760px) and (max-height: 820px) {
+  .hero {
+    padding-block: 10px 20px;
+    gap: 18px;
+  }
+  .schedule {
+    padding: 12px;
+  }
+  .schedule small {
+    margin-bottom: 4px;
+  }
+  .slot {
+    padding: 8px 0;
+  }
+  .week {
+    margin: 8px 0;
+  }
+  .week span {
+    padding-block: 3px;
+  }
+  .directory a {
+    grid-template-columns: 58px 1fr;
+    padding-block: 7px;
+  }
+  .main[data-page="hub"] h1,
+  .frame h1,
+  .main[data-page="web"] h1 {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+  .poster {
+    min-height: 0;
+    height: 32svh;
+  }
+  .columns {
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .columns > * {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .columns > * {
+    display: block;
+  }
+  .columns > * > svg {
+    float: left;
+    margin-right: 8px;
+    width: 20px;
+    height: 20px;
+  }
+  .columns p {
+    margin-top: 5px;
+  }
+  .dark .frame {
+    padding-block: 22px;
+  }
+  .frame p {
+    font-size: 14px;
+  }
+  .directory p {
+    display: none;
+  }
+  .directory a {
+    grid-template-columns: 48px 1fr;
+    align-content: center;
+  }
+  .directory h2 {
+    grid-row: span 2;
+  }
+  .schedule small {
+    display: inline;
+    margin-right: 10px;
+    font-size: 11px;
+  }
+  .schedule strong {
+    font-size: 14px;
+  }
+  .schedule strong svg {
+    display: none;
+  }
+  .slot {
+    padding: 4px 0;
+  }
+  .week {
+    margin: 4px 0;
+  }
+  .actions {
+    margin-top: 12px;
+  }
+  .frame .back {
+    margin-bottom: 6px;
+  }
+  .frame h2 {
+    font-size: 28px;
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .strip a {
+    animation: drift 4s ease-in-out alternate 1;
+  }
+  .strip a:nth-child(2) {
+    animation-direction: reverse;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
